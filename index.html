@@ -1829,3 +1829,32 @@
   <script src="4_admin_panel.js?v=5" defer></script>
 </body>
 </html>
+
+<script>
+  (function () {
+    var src = document.querySelector('.site-header .brand-logo-img');
+    var dst = document.getElementById('preloaderLogoImg');
+    if (src && dst && src.getAttribute('src') && !dst.getAttribute('src')) {
+      dst.src = src.getAttribute('src');
+    }
+
+    var pre = document.getElementById('cabaniPreloader');
+    var hideNow = function () {
+      if (!pre || pre.classList.contains('hidden')) return;
+      pre.classList.add('hidden');
+      try { localStorage.setItem('cabani_seen_v5', '1'); } catch (e) {}
+      setTimeout(function () { try { pre.remove(); } catch (e) {} }, 750);
+    };
+    window.__cabaniForceHidePreloader = hideNow;
+
+    var seenBefore = false;
+    try { seenBefore = localStorage.getItem('cabani_seen_v5') === '1'; } catch (e) {}
+
+    setTimeout(hideNow, seenBefore ? 450 : 3200);
+
+    window.addEventListener('error', function (ev) {
+      console.error('CABANI load error:', ev && ev.message);
+      setTimeout(hideNow, 200);
+    });
+  })();
+</script>
