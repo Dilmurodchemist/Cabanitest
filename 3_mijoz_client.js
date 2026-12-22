@@ -2232,6 +2232,8 @@ function setLanguage(lang) {
   applyLanguageUI();
   renderPromoBanner();
   renderHeroSlider();
+  renderHero3DShowcase();
+  renderHomeTryLookCarousel();
   renderTryLookEntry();
   renderCategories();
   renderPersonalBar();
@@ -2846,7 +2848,7 @@ async function shareProduct(p) {
   showToast(t('copiedShare'));
 }
 
-function toggleDemoMode(enable) { state.demoMode = typeof enable === 'boolean' ? enable : !state.demoMode; renderTryLookEntry(); renderCategories(); renderProducts(); }
+function toggleDemoMode(enable) { state.demoMode = typeof enable === 'boolean' ? enable : !state.demoMode; renderHero3DShowcase(); renderHomeTryLookCarousel(); renderTryLookEntry(); renderCategories(); renderProducts(); }
 
 function resetAllToHome() {
   state.activeCategory = 'all'; state.searchQuery = '';
@@ -5364,6 +5366,447 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+
+// ============================================================================
+// CABANI SHOES — 3D HERO SHOWCASE & HOME TRY-THE-LOOK CAROUSEL (v5+)
+// ============================================================================
+
+const hero3dState = {
+  index: 0,
+  colorMap: {},
+  dragStartX: 0,
+  dragging: false,
+  bound: false
+};
+
+const homeTryLookState = {
+  index: 0,
+  dragStartX: 0,
+  dragging: false,
+  bound: false
+};
+
+function getHero3DProducts() {
+  const real = (Array.isArray(state.products) ? state.products : []).filter(p => p && p.is_active !== false);
+  if (real.length > 0) return real;
+  return Array.isArray(DEMO_PRODUCTS) ? DEMO_PRODUCTS : [];
+}
+
+function getHero3DActiveColor(p) {
+  if (!p) return null;
+  const cols = getProductColorsFor(p);
+  if (!cols.length) return null;
+  const savedId = hero3dState.colorMap[p.id];
+  return cols.find(c => String(c.id) === String(savedId)) || cols.find(c => c.in_stock !== false) || cols[0];
+}
+
+function getHero3DPositionClass(idx, activeIdx, total) {
+  if (total <= 0) return 'is-hidden';
+  let diff = idx - activeIdx;
+  if (total > 2) {
+    const half = Math.floor(total / 2);
+    if (diff > half) diff -= total;
+    if (diff < -half) diff += total;
+  }
+  if (diff === 0) return 'is-center';
+  if (diff === -1) return 'is-left-1';
+  if (diff === 1) return 'is-right-1';
+  if (diff === -2) return 'is-left-2';
+  if (diff === 2) return 'is-right-2';
+  return 'is-hidden';
+}
+
+function getHero3DSizes(p, activeCol) {
+  if (!p || isUnsizedAccessory(p)) return [];
+  let vars = activeCol ? getVariantsFor(p.id, activeCol.id) : [];
+  if (!vars.length && Array.isArray(activeCol?.sizes)) {
+    vars = activeCol.sizes.map(s => ({ size: String(s.size), physical_qty: Number(s.qty ?? s.physical_qty ?? 0) }));
+  }
+  if (vars.length > 0) {
+    return vars
+      .filter(v => !isNoSizeToken(v.size))
+      .map(v => ({ size: String(v.size), qty: Math.max(0, Number(v.physical_qty ?? v.qty) || 0) }))
+      .sort((a, b) => Number(a.size) - Number(b.size));
+  }
+  if (Array.isArray(p.sizes)) {
+    return p.sizes
+      .filter(s => !isNoSizeToken(s))
+      .map(s => ({ size: String(s), qty: 5 }))
+      .sort((a, b) => Number(a.size) - Number(b.size));
+  }
+  return [];
+}
+
+function hero3DStep(delta) {
+  const list = getHero3DProducts();
+  if (!list.length) return;
+  hero3dState.index = (hero3dState.index + delta + list.length) % list.length;
+  updateHero3DDOM();
+}
+
+function hero3DGoTo(idx) {
+  const list = getHero3DProducts();
+  if (!list.length) return;
+  const n = Math.max(0, Math.min(list.length - 1, Number(idx) || 0));
+  hero3dState.index = n;
+  updateHero3DDOM();
+}
+
+function hero3DSelectColor(productId, colorId) {
+  hero3dState.colorMap[productId] = colorId;
+  updateHero3DDOM();
+}
+
+function hero3DQuickAddToCart(productId, sizeVal) {
+  const list = getHero3DProducts();
+  const p = list.find(x => String(x.id) === String(productId));
+  if (!p) return;
+  const col = getHero3DActiveColor(p);
+  const unsized = isUnsizedAccessory(p);
+  const sz = unsized ? ONE_SIZE_TOKEN : String(sizeVal || '');
+  if (!unsized && !sz) {
+    openProductDetail(p.id);
+    return;
+  }
+  let maxQty = 50;
+  if (col && !unsized) {
+    const mv = getVariantsFor(p.id, col.id).find(v => String(v.size) === sz);
+    if (mv) {
+      maxQty = Math.max(0, Number(mv.physical_qty) || 0);
+      if (maxQty === 0) { showToast(t('outOfStock')); return; }
+    }
+  } else if (unsized) {
+    const st = getAccessoryColorStock(p, col ? col.id : null);
+    if (st === 0) { showToast(t('outOfStock')); return; }
+    if (st !== null) maxQty = st;
+  }
+  const photo = getExactColorPhotoUrl(p, col ? col.id : null, col ? getColorName(col) : null);
+  const key = `${p.id}__${col ? col.id : 'default'}__${sz}`;
+  const now = Date.now();
+  const ex = state.cart.find(c => c.key === key);
+  if (ex) {
+    ex.qty = maxQty ? Math.min(maxQty, ex.qty + 1) : (ex.qty + 1);
+    ex.checked = true;
+    ex.addedAt = now;
+  } else {
+    state.cart.unshift({
+      key,
+      productId: p.id,
+      productType: getProductMeta(p).product_type,
+      title: getLoc(p, 'name'),
+      article: p.article || '',
+      price: Number(p.price) || 0,
+      image: photo,
+      colorId: col ? col.id : null,
+      colorName: col ? getColorName(col) : '',
+      colorHex: col ? (col.hex || '#111111') : '#111111',
+      size: sz,
+      qty: 1,
+      maxQty,
+      checked: true,
+      addedAt: now
+    });
+  }
+  saveCartToStorage();
+  const centerImg = document.querySelector('#showcase3dSection .showcase3d-card.is-center img');
+  playFlyToBagAnimation(centerImg);
+  showToast(getCartText().addedToCart);
+}
+
+function updateHero3DDOM() {
+  const sec = document.getElementById('showcase3dSection');
+  if (!sec) return;
+  const list = getHero3DProducts();
+  if (!list.length) return;
+  const total = list.length;
+  hero3dState.index = ((hero3dState.index % total) + total) % total;
+  const active = list[hero3dState.index];
+  const activeCol = getHero3DActiveColor(active);
+  const l = state.lang || 'ru';
+
+  const cards = sec.querySelectorAll('.showcase3d-card');
+  cards.forEach((card, i) => {
+    const cls = getHero3DPositionClass(i, hero3dState.index, total);
+    card.classList.remove('is-center', 'is-left-1', 'is-right-1', 'is-left-2', 'is-right-2', 'is-hidden');
+    card.classList.add(cls);
+    const p = list[i];
+    if (p) {
+      const col = getHero3DActiveColor(p);
+      const imgUrl = getExactColorPhotoUrl(p, col ? col.id : null, null);
+      const imgEl = card.querySelector('img');
+      if (imgEl && imgUrl && imgEl.getAttribute('src') !== imgUrl) imgEl.setAttribute('src', imgUrl);
+    }
+  });
+
+  const ruler = sec.querySelector('.showcase3d-ruler-input');
+  if (ruler) ruler.value = String(hero3dState.index);
+
+  const infoWrap = sec.querySelector('.showcase3d-info');
+  if (infoWrap && active) {
+    const title = getLoc(active, 'name');
+    const hasDisc = active.old_price && Number(active.old_price) > Number(active.price);
+    const cols = getProductColorsFor(active);
+    const sizes = getHero3DSizes(active, activeCol);
+    const unsized = isUnsizedAccessory(active);
+    const viewDetailsTxt = l === 'uz' ? 'Batafsil →' : l === 'en' ? 'View details →' : 'Подробнее →';
+    const addCartTxt = t('addToCartShort');
+    const quickSizeTxt = l === 'uz' ? 'O‘lchamni bosib savatga qo‘shing' : l === 'en' ? 'Tap a size to quick-add' : 'Нажмите размер для добавления в корзину';
+
+    const colorsHtml = cols.length ? `
+      <div class="showcase3d-colors">
+        ${cols.map(c => {
+          const isAct = activeCol && String(c.id) === String(activeCol.id);
+          const out = c.in_stock === false;
+          return `<button type="button" class="showcase3d-color-btn ${isAct ? 'active' : ''} ${out ? 'out' : ''}" style="background:${escapeHtml(c.hex || '#111')};" title="${escapeHtml(getColorName(c))}" aria-label="${escapeHtml(getColorName(c))}" onclick="hero3DSelectColor('${escapeHtml(active.id)}','${escapeHtml(c.id)}')"></button>`;
+        }).join('')}
+        ${activeCol ? `<span class="showcase3d-color-name">${escapeHtml(getColorName(activeCol))}</span>` : ''}
+      </div>` : '';
+
+    const sizesHtml = unsized
+      ? `<div class="showcase3d-sizes"><button type="button" class="showcase3d-size-btn showcase3d-add-btn" onclick="hero3DQuickAddToCart('${escapeHtml(active.id)}','${ONE_SIZE_TOKEN}')">${escapeHtml(addCartTxt)}</button></div>`
+      : (sizes.length ? `
+        <div class="showcase3d-size-hint">${quickSizeTxt}</div>
+        <div class="showcase3d-sizes">
+          ${sizes.map(s => `<button type="button" class="showcase3d-size-btn ${s.qty <= 0 ? 'out' : ''}" ${s.qty <= 0 ? 'disabled' : ''} onclick="hero3DQuickAddToCart('${escapeHtml(active.id)}','${escapeHtml(s.size)}')">${escapeHtml(s.size)}</button>`).join('')}
+        </div>` : '');
+
+    infoWrap.innerHTML = `
+      <div class="showcase3d-cat">${escapeHtml(getCategoryLabel(active))}</div>
+      <h3 class="showcase3d-title">${escapeHtml(title)}</h3>
+      <div class="showcase3d-price-row">
+        <span class="showcase3d-price">${formatPrice(active.price)}</span>
+        ${hasDisc ? `<span class="showcase3d-old-price">${formatPrice(active.old_price)}</span>` : ''}
+      </div>
+      ${colorsHtml}
+      ${sizesHtml}
+      <div class="showcase3d-actions">
+        <button type="button" class="showcase3d-detail-btn" onclick="openProductDetail('${escapeHtml(active.id)}')">${viewDetailsTxt}</button>
+      </div>`;
+  }
+}
+
+function bindHero3DEvents() {
+  const sec = document.getElementById('showcase3dSection');
+  if (!sec || sec.dataset.bound3d === '1') return;
+  sec.dataset.bound3d = '1';
+
+  const getStage = () => sec.querySelector('.showcase3d-stage');
+  sec.addEventListener('touchstart', (e) => {
+    if (!e.target.closest('.showcase3d-stage')) return;
+    hero3dState.dragStartX = e.touches[0]?.clientX || 0;
+    hero3dState.dragging = true;
+  }, { passive: true });
+  sec.addEventListener('touchend', (e) => {
+    if (!hero3dState.dragging) return;
+    hero3dState.dragging = false;
+    const dx = (e.changedTouches[0]?.clientX || 0) - hero3dState.dragStartX;
+    if (Math.abs(dx) > 40) hero3DStep(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  sec.addEventListener('mousedown', (e) => {
+    if (!e.target.closest('.showcase3d-stage') || e.target.closest('button')) return;
+    hero3dState.dragStartX = e.clientX;
+    hero3dState.dragging = true;
+    getStage()?.classList.add('dragging');
+  });
+  window.addEventListener('mouseup', (e) => {
+    if (!hero3dState.dragging) return;
+    hero3dState.dragging = false;
+    getStage()?.classList.remove('dragging');
+    const dx = e.clientX - hero3dState.dragStartX;
+    if (Math.abs(dx) > 45) hero3DStep(dx < 0 ? 1 : -1);
+  });
+}
+
+function renderHero3DShowcase() {
+  const sec = document.getElementById('showcase3dSection');
+  if (!sec) return;
+  const list = getHero3DProducts();
+  if (!list.length) { sec.innerHTML = ''; return; }
+  if (hero3dState.index >= list.length) hero3dState.index = 0;
+
+  const total = list.length;
+  const cardsHtml = list.map((p, i) => {
+    const col = getHero3DActiveColor(p);
+    const imgUrl = getExactColorPhotoUrl(p, col ? col.id : null, null);
+    const cls = getHero3DPositionClass(i, hero3dState.index, total);
+    const title = getLoc(p, 'name');
+    return `
+      <div class="showcase3d-card ${cls}" data-idx="${i}" onclick="if(${i}===hero3dState.index){openProductDetail('${escapeHtml(p.id)}');}else{hero3DGoTo(${i});}">
+        <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(title)}" draggable="false" loading="lazy" />
+      </div>`;
+  }).join('');
+
+  const ticksHtml = list.map((_, i) => `<span class="showcase3d-tick" onclick="hero3DGoTo(${i})"></span>`).join('');
+
+  sec.innerHTML = `
+    <div class="showcase3d-wrap">
+      <div class="showcase3d-stage">
+        <button type="button" class="showcase3d-arrow prev" aria-label="Prev" onclick="hero3DStep(-1)">‹</button>
+        <div class="showcase3d-track">${cardsHtml}</div>
+        <button type="button" class="showcase3d-arrow next" aria-label="Next" onclick="hero3DStep(1)">›</button>
+      </div>
+      <div class="showcase3d-info"></div>
+      <div class="showcase3d-ruler">
+        <div class="showcase3d-ticks">${ticksHtml}</div>
+        <input type="range" class="showcase3d-ruler-input" min="0" max="${Math.max(0, total - 1)}" value="${hero3dState.index}" oninput="hero3DGoTo(this.value)" />
+      </div>
+    </div>`;
+
+  bindHero3DEvents();
+  updateHero3DDOM();
+}
+
+function getHomeTryLooksList() {
+  const active = getActiveTryLooks();
+  const src = active.length > 0 ? active : (Array.isArray(DEMO_TRY_LOOKS) ? DEMO_TRY_LOOKS : []);
+  return src.map(lk => {
+    const norm = normalizeTryLookRecord(lk);
+    if (!norm) return null;
+    if (!norm.coverImage && Array.isArray(norm.items) && norm.items.length) {
+      norm.coverImage = norm.items[0].image || '';
+    }
+    return norm;
+  }).filter(Boolean);
+}
+
+function homeTryLookStep(delta) {
+  const list = getHomeTryLooksList();
+  if (!list.length) return;
+  homeTryLookState.index = (homeTryLookState.index + delta + list.length) % list.length;
+  updateHomeTryLookDOM();
+}
+
+function homeTryLookGoTo(idx) {
+  const list = getHomeTryLooksList();
+  if (!list.length) return;
+  homeTryLookState.index = ((Number(idx) || 0) % list.length + list.length) % list.length;
+  updateHomeTryLookDOM();
+}
+
+function openHomeTryLookItem(lookId) {
+  if (lookId) state.tryLookState.outfitId = lookId;
+  if (state.settings?.try_look_enabled === false) {
+    state.settings.try_look_enabled = true;
+  }
+  openTryLookModal();
+}
+
+function updateHomeTryLookDOM() {
+  const sec = document.getElementById('homeTryLookSection');
+  if (!sec) return;
+  const list = getHomeTryLooksList();
+  if (!list.length) return;
+  const total = list.length;
+  homeTryLookState.index = ((homeTryLookState.index % total) + total) % total;
+  const active = list[homeTryLookState.index];
+  const l = state.lang || 'ru';
+
+  const cards = sec.querySelectorAll('.home-tl-card');
+  cards.forEach((card, i) => {
+    const cls = getHero3DPositionClass(i, homeTryLookState.index, total);
+    card.classList.remove('is-center', 'is-left-1', 'is-right-1', 'is-left-2', 'is-right-2', 'is-hidden');
+    card.classList.add(cls);
+  });
+
+  const panel = sec.querySelector('.home-tl-panel');
+  if (panel && active) {
+    const inLookTitle = l === 'uz' ? 'Ushbu obrazda:' : l === 'en' ? 'In this look:' : 'В этом образе:';
+    const viewBtnTxt = l === 'uz' ? 'KO‘RISH' : l === 'en' ? 'VIEW' : 'СМОТРЕТЬ';
+    const itemsHtml = (active.items || []).map(it => {
+      const clickAttr = it.product ? `onclick="openProductDetail('${escapeHtml(it.product.id)}')"` : '';
+      return `
+        <div class="home-tl-item" ${clickAttr}>
+          ${it.image ? `<img src="${escapeHtml(it.image)}" alt="${escapeHtml(it.title)}" loading="lazy" />` : '<span class="home-tl-item-ph">👞</span>'}
+          <div class="home-tl-item-info">
+            <div class="home-tl-item-title">${escapeHtml(it.title)}</div>
+            ${it.price > 0 ? `<div class="home-tl-item-price">${formatPrice(it.price)}</div>` : ''}
+          </div>
+        </div>`;
+    }).join('');
+
+    panel.innerHTML = `
+      <div class="home-tl-panel-head">
+        <div class="home-tl-kicker">${inLookTitle}</div>
+        <h4 class="home-tl-look-title">${escapeHtml(active.title)}</h4>
+      </div>
+      <div class="home-tl-items-list">${itemsHtml}</div>
+      <button type="button" class="home-tl-view-btn" onclick="openHomeTryLookItem('${escapeHtml(active.id)}')">${viewBtnTxt}</button>`;
+  }
+}
+
+function bindHomeTryLookEvents() {
+  const sec = document.getElementById('homeTryLookSection');
+  if (!sec || sec.dataset.boundTl === '1') return;
+  sec.dataset.boundTl = '1';
+
+  sec.addEventListener('touchstart', (e) => {
+    if (!e.target.closest('.home-tl-stage')) return;
+    homeTryLookState.dragStartX = e.touches[0]?.clientX || 0;
+    homeTryLookState.dragging = true;
+  }, { passive: true });
+  sec.addEventListener('touchend', (e) => {
+    if (!homeTryLookState.dragging) return;
+    homeTryLookState.dragging = false;
+    const dx = (e.changedTouches[0]?.clientX || 0) - homeTryLookState.dragStartX;
+    if (Math.abs(dx) > 40) homeTryLookStep(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  sec.addEventListener('mousedown', (e) => {
+    if (!e.target.closest('.home-tl-stage') || e.target.closest('button')) return;
+    homeTryLookState.dragStartX = e.clientX;
+    homeTryLookState.dragging = true;
+  });
+  window.addEventListener('mouseup', (e) => {
+    if (!homeTryLookState.dragging) return;
+    homeTryLookState.dragging = false;
+    const dx = e.clientX - homeTryLookState.dragStartX;
+    if (Math.abs(dx) > 45) homeTryLookStep(dx < 0 ? 1 : -1);
+  });
+}
+
+function renderHomeTryLookCarousel() {
+  const sec = document.getElementById('homeTryLookSection');
+  if (!sec) return;
+  const list = getHomeTryLooksList();
+  if (!list.length) { sec.innerHTML = ''; return; }
+  if (homeTryLookState.index >= list.length) homeTryLookState.index = 0;
+
+  const l = state.lang || 'ru';
+  const heading = l === 'uz' ? 'Obrazni sinab ko‘ring.' : l === 'en' ? 'Try the Look.' : 'Примерьте образ.';
+  const viewBtnTxt = l === 'uz' ? 'KO‘RISH' : l === 'en' ? 'VIEW' : 'СМОТРЕТЬ';
+
+  const cardsHtml = list.map((lk, i) => {
+    const cls = getHero3DPositionClass(i, homeTryLookState.index, list.length);
+    return `
+      <div class="home-tl-card ${cls}" data-idx="${i}" onclick="if(${i}===homeTryLookState.index){openHomeTryLookItem('${escapeHtml(lk.id)}');}else{homeTryLookGoTo(${i});}">
+        ${lk.coverImage ? `<img src="${escapeHtml(lk.coverImage)}" alt="${escapeHtml(lk.title)}" draggable="false" loading="lazy" />` : '<div class="home-tl-ph">✨</div>'}
+        <div class="home-tl-card-overlay">
+          <div class="home-tl-card-title">${escapeHtml(lk.title)}</div>
+          <button type="button" class="home-tl-card-view" onclick="event.stopPropagation();openHomeTryLookItem('${escapeHtml(lk.id)}')">${viewBtnTxt}</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  sec.innerHTML = `
+    <div class="home-tl-wrap">
+      <div class="home-tl-header">
+        <h2 class="home-tl-heading">${heading}</h2>
+      </div>
+      <div class="home-tl-grid">
+        <div class="home-tl-stage">
+          <button type="button" class="home-tl-arrow prev" aria-label="Prev" onclick="homeTryLookStep(-1)">‹</button>
+          <div class="home-tl-track">${cardsHtml}</div>
+          <button type="button" class="home-tl-arrow next" aria-label="Next" onclick="homeTryLookStep(1)">›</button>
+        </div>
+        <div class="home-tl-panel"></div>
+      </div>
+    </div>`;
+
+  bindHomeTryLookEvents();
+  updateHomeTryLookDOM();
+}
+
 Object.assign(window, {
   db, STORAGE_BUCKET, ALL_SIZES, ACC_SIZES_PRESET, CHAT_REACTIONS, NINETY_DAYS_MS, ONE_SIZE_TOKEN, SAMARKAND_BRANCHES,
   COLOR_PALETTE, SHOE_SPECS_CATALOG, CABANI_ACC_SPECS_CATALOG, SPEC_SVG_ICONS, DESIGN_TEMPLATES, HEADER_PRESETS, ACCENT_PRESETS, RADIUS_PRESETS, I18N,
@@ -5390,6 +5833,8 @@ Object.assign(window, {
   addSelectedCombosToCart, openCabaniCartModal, closeCabaniCartModal, toggleCartItemCheck, toggleCartSelectAll, stepCartItemQty, removeCartItem, clearCabaniCart,
   openCheckoutForItems, closeCheckoutModal, setCheckoutDelivery, selectCheckoutBranch, enableCheckoutProfileEdit, checkTypedAddressOnMap, detectGpsLocationForCheckout, checkoutCheckedCartItems, submitTelegramOrder, finalizeCheckoutOrder,
   openPaymentModal, renderPaymentModalUI, copyPaymentField, showReceiptUploadStep, handleReceiptFileSelected, cancelUnpaidOrder, openChatWithOrderContext,
+  renderHero3DShowcase, hero3DStep, hero3DGoTo, hero3DSelectColor, hero3DQuickAddToCart, hero3dState,
+  renderHomeTryLookCarousel, homeTryLookStep, homeTryLookGoTo, openHomeTryLookItem, homeTryLookState,
   renderTryLookEntry, openTryLookModal, closeTryLookModal, selectTryLookGender, selectTryLookCategory, selectTryLookOutfit, renderTryLookModal, addTryLookBundleToCart, askTryLookInChat,
   askProductInTelegram, openCustomerChatModal, closeCustomerChatModal, submitChatIntroGate, toggleReactionPopover, toggleChatReaction,
   renderCustomerChatMessages, sendCustomerChatMessage, handleCustomerChatPhotoSelected, clearCustomerOwnChatHistory, editChatMsg, deleteChatMsg, pushAutomatedChatNotice, respondToPurchaseOffer,
@@ -5419,7 +5864,7 @@ async function initApp() {
     const deepId = new URLSearchParams(window.location.search).get('product');
     if (deepId?.startsWith('demo-') && state.products.length === 0) state.demoMode = true;
 
-    renderPromoBanner(); renderHeroSlider(); renderTryLookEntry(); renderCategories(); renderPersonalBar();
+    renderPromoBanner(); renderHeroSlider(); renderHero3DShowcase(); renderHomeTryLookCarousel(); renderTryLookEntry(); renderCategories(); renderPersonalBar();
     renderProducts(); renderRecentlyViewed(); renderCabaniSizeChart(); updateCartBadges();
 
     if (deepId) { const f = getSourceProducts().find(x => x.id === deepId); if (f) openProductDetail(f.id); }

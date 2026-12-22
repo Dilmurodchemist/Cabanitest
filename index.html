@@ -147,6 +147,93 @@
       <div id="heroDots" class="hero-dots"></div>
     </div>
 
+    <!-- ================= 3D ROTATING SHOWCASE (ARC / DIAGONAL) ================= -->
+    <section id="showcase3dSection" class="showcase3d-section" aria-label="3D Showcase">
+      <div class="showcase3d-bg-glow"></div>
+      <div class="showcase3d-layout">
+        <!-- Chap panel: katta sarlavha, narx, batafsil tugmasi -->
+        <div class="showcase3d-left">
+          <div id="s3dEyebrow" class="s3d-eyebrow">CABANI COLLECTION</div>
+          <h2 id="s3dTitle" class="s3d-title">—</h2>
+          <div id="s3dPriceRow" class="s3d-price-row">
+            <span id="s3dPriceCurrent" class="s3d-price-current">0</span>
+            <span id="s3dPriceOld" class="s3d-price-old"></span>
+          </div>
+          <button type="button" id="s3dViewDetailsBtn" class="s3d-details-btn">
+            <span data-i18n="viewDetailsArrow">View details →</span>
+          </button>
+        </div>
+
+        <!-- Markaziy sahna: yoy bo'ylab aylanadigan 3D poyabzal vitrinasi -->
+        <div class="showcase3d-center">
+          <div id="s3dStage" class="s3d-stage" aria-live="polite">
+            <div id="s3dTrack" class="s3d-track"></div>
+          </div>
+          <!-- Pastki boshqaruv: ruler-slayder va chap/o'ng strelkalar -->
+          <div class="s3d-controls">
+            <button type="button" id="s3dPrevBtn" class="s3d-arrow-btn" aria-label="Previous model">‹</button>
+            <div class="s3d-ruler-wrap">
+              <div id="s3dRuler" class="s3d-ruler" role="slider" aria-label="Showcase slider" tabindex="0">
+                <div id="s3dRulerTicks" class="s3d-ruler-ticks"></div>
+                <div id="s3dRulerThumb" class="s3d-ruler-thumb"></div>
+              </div>
+              <div id="s3dCounter" class="s3d-counter">1 / 1</div>
+            </div>
+            <button type="button" id="s3dNextBtn" class="s3d-arrow-btn" aria-label="Next model">›</button>
+          </div>
+        </div>
+
+        <!-- O'ng panel: o'lcham tanlab darrov savatga qo'shish -->
+        <div class="showcase3d-right">
+          <div class="s3d-quick-card">
+            <div class="s3d-quick-head">
+              <span data-i18n="selectSize">Выберите размер</span>
+              <span id="s3dSelectedSizeLabel" class="s3d-selected-size-lbl">—</span>
+            </div>
+            <div id="s3dColorDots" class="s3d-color-dots"></div>
+            <div id="s3dSizesGrid" class="s3d-sizes-grid"></div>
+            <button type="button" id="s3dQuickAddBtn" class="btn-primary s3d-quick-add-btn">
+              <span data-i18n="addToCartShort">В корзину</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOME "TRY THE LOOK." CAROUSEL ================= -->
+    <section id="homeTryLookSection" class="home-tl-section" aria-label="Try the Look">
+      <div class="home-tl-head">
+        <h2 class="home-tl-title">Try the Look.</h2>
+        <button type="button" id="homeTlOpenAllBtn" class="btn-mini gold" onclick="openTryLookModal()" data-i18n="tryLookOpenBtn">Открыть →</button>
+      </div>
+      <div class="home-tl-layout">
+        <!-- 5 ta obraz yonma-yon karusel -->
+        <div class="home-tl-carousel-wrap">
+          <button type="button" id="homeTlPrevBtn" class="home-tl-nav prev" aria-label="Previous look">‹</button>
+          <div id="homeTlStage" class="home-tl-stage">
+            <div id="homeTlTrack" class="home-tl-track"></div>
+          </div>
+          <button type="button" id="homeTlNextBtn" class="home-tl-nav next" aria-label="Next look">›</button>
+          <div class="home-tl-bottom-action">
+            <button type="button" id="homeTlViewBtn" class="home-tl-view-btn">VIEW</button>
+          </div>
+        </div>
+
+        <!-- O'ng panel: "In this look" ro'yxati -->
+        <aside class="home-tl-sidebar">
+          <div class="home-tl-sidebar-head">
+            <h3 class="home-tl-sidebar-title">In this look</h3>
+            <span id="homeTlLookName" class="home-tl-look-name">—</span>
+          </div>
+          <div id="homeTlItemsList" class="home-tl-items-list"></div>
+          <div class="home-tl-sidebar-footer">
+            <span id="homeTlTotalPrice" class="home-tl-total-price">0</span>
+            <button type="button" id="homeTlAddBundleBtn" class="btn-primary home-tl-bundle-btn" data-i18n="tlAddBundleBtn">🛒 Весь образ в корзину</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <section id="tryLookEntrySection" class="try-look-entry" style="display:none;">
       <div class="tl-entry-info">
         <strong data-i18n="tryLookEntryTitle">✨ Try the Look — Создайте образ</strong>
@@ -155,23 +242,29 @@
       <button type="button" class="btn-primary" onclick="openTryLookModal()" data-i18n="tryLookOpenBtn">Открыть →</button>
     </section>
 
-    <div id="categoriesStrip" class="categories-strip"></div>
+    <!-- ================= ALL MODELS CATALOG SECTION ================= -->
+    <section id="allModelsSection" class="all-models-section">
+      <div class="section-head all-models-head">
+        <h2 data-i18n="allModelsTitle">Barcha modellar</h2>
+      </div>
+      <div id="categoriesStrip" class="categories-strip"></div>
 
-    <div class="catalog-toolbar">
-      <button class="filter-trigger" onclick="openFilterModal()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="4" y1="6" x2="20" y2="6"></line>
-          <line x1="7" y1="12" x2="17" y2="12"></line>
-          <line x1="10" y1="18" x2="14" y2="18"></line>
-        </svg>
-        <span data-i18n="filterAndSort">Фильтр и сортировка</span>
-        <span id="filterActiveDot" class="filter-dot"></span>
-      </button>
-      <div id="productsMeta" class="products-meta">0</div>
-    </div>
+      <div class="catalog-toolbar">
+        <button class="filter-trigger" onclick="openFilterModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+            <line x1="10" y1="18" x2="14" y2="18"></line>
+          </svg>
+          <span data-i18n="filterAndSort">Фильтр и сортировка</span>
+          <span id="filterActiveDot" class="filter-dot"></span>
+        </button>
+        <div id="productsMeta" class="products-meta">0</div>
+      </div>
 
-    <div id="productGrid" class="product-grid"></div>
-    <div id="emptyStateMount"></div>
+      <div id="productGrid" class="product-grid"></div>
+      <div id="emptyStateMount"></div>
+    </section>
 
     <section id="recentSection" class="recent-section">
       <div class="section-head">
@@ -1857,34 +1950,4 @@
       setTimeout(hideNow, 200);
     });
   })();
-</script>
-
-<script>
-  window.__cabaniErrs = [];
-  window.addEventListener('error', function (e) {
-    window.__cabaniErrs.push('ERR: ' + (e.message || 'unknown') + ' @ ' + (e.filename || '') + ':' + (e.lineno || ''));
-    renderCabaniDiag();
-  });
-  window.addEventListener('unhandledrejection', function (e) {
-    window.__cabaniErrs.push('PROMISE: ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
-    renderCabaniDiag();
-  });
-  function renderCabaniDiag() {
-    var box = document.getElementById('__cabaniDiag');
-    if (!box) {
-      box = document.createElement('div');
-      box.id = '__cabaniDiag';
-      box.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#111;color:#fff;border:2px solid #D4AF37;border-radius:12px;padding:10px 12px;font:12px/1.45 monospace;max-height:55vh;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.6);';
-      document.body.appendChild(box);
-    }
-    var rows = [
-      'Supabase CDN: ' + (window.supabase ? '✅ OK' : '❌ YOQ'),
-      '3_mijoz_client.js (setLanguage): ' + (typeof window.setLanguage === 'function' ? '✅ OK' : '❌ ISHLAMADI'),
-      '4_admin_panel.js (openAdminPanel): ' + (typeof window.openAdminPanel === 'function' ? '✅ OK' : '❌ ISHLAMADI'),
-      'state.products: ' + (window.state && window.state.products ? window.state.products.length : 'yoq')
-    ];
-    if (window.__cabaniErrs.length) rows.push('--- XATOLAR ---', window.__cabaniErrs.join('\n'));
-    box.innerHTML = '<div style="display:flex;justify-content:space-between;margin-bottom:4px;"><b style="color:#D4AF37;">CABANI DIAGNOSTIKA</b><button onclick="this.parentNode.parentNode.remove()" style="background:#C93B3B;color:#fff;border:none;border-radius:6px;padding:2px 8px;">X</button></div><pre style="white-space:pre-wrap;margin:0;">' + rows.join('\n') + '</pre>';
-  }
-  setTimeout(renderCabaniDiag, 2500);
 </script>
