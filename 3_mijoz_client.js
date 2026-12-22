@@ -149,24 +149,446 @@ const RADIUS_PRESETS = [
   { id: 'soft', px: '22px', label: { uz: 'Yumshoq', ru: 'Мягкие', en: 'Soft' } }
 ];
 
-const DEMO_PRODUCTS = [{
-  id: 'demo-1', article: 'CB-104',
-  name_ru: 'Cabani Classic Oxford Премиум Кожа', name_uz: 'Cabani Classic Oxford Premium Charm', name_en: 'Cabani Classic Oxford Premium Leather',
-  desc_ru: 'Натуральная телячья кожа премиум-класса, дышащая анатомическая стелька.',
-  desc_uz: 'Premium toifadagi tabiiy buzoq charmi, nafas oluvchi anatomik patak.',
-  desc_en: 'Premium genuine calfskin leather with breathable anatomical insole.',
-  category_id: null, _demoCatNameRu: 'Туфли', _demoCatNameUz: 'Tuflilar', _demoCatNameEn: 'Dress Shoes',
-  price: 680000, old_price: 850000, discount_percent: 20, sizes: [40, 41, 42, 43], low_stock: true,
-  colors: [
-    { hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true },
-    { hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true }
-  ],
-  media: [
-    { type: 'image', url: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85' },
-    { type: 'image', url: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85' }
-  ],
-  created_at: new Date().toISOString()
-}];
+const DEMO_PRODUCTS = [
+  // --- 1-10: OYOQ KIYIMLAR (Shoes) ---
+  {
+    id: 'demo-shoe-1', article: 'CB-101', featured_3d: true,
+    name_ru: 'Cabani Classic Oxford Премиум Кожа', name_uz: 'Cabani Classic Oxford Premium Charm', name_en: 'Cabani Classic Oxford Premium Leather',
+    desc_ru: 'Натуральная телячья кожа премиум-класса, дышащая анатомическая стелька и гибкая подошва.',
+    desc_uz: 'Premium toifadagi tabiiy buzoq charmi, nafas oluvchi anatomik patak va egiluvchan taglik.',
+    desc_en: 'Premium genuine calfskin leather with breathable anatomical insole and flexible sole.',
+    category_id: null, _demoCatNameRu: 'Туфли', _demoCatNameUz: 'Tuflilar', _demoCatNameEn: 'Dress Shoes',
+    price: 720000, old_price: 890000, discount_percent: 19, sizes: [39, 40, 41, 42, 43, 44], low_stock: true,
+    video_url: 'https://assets.mixkit.co/videos/preview/mixkit-man-tying-his-black-leather-shoes-42848-large.mp4',
+    colors: [
+      { id: 'c-s1-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-s1-brn', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-s1-tan', hex: '#C68B59', ru: 'Кэмел', uz: 'Och jigarrang', en: 'Tan', in_stock: true, gallery: ['https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-shoe-2', article: 'CB-102', featured_3d: true,
+    name_ru: 'Cabani Milano Penny Лоферы', name_uz: 'Cabani Milano Penny Lofer', name_en: 'Cabani Milano Penny Loafers',
+    desc_ru: 'Итальянская замша, мягкая посадка без шнуровки, идеальны для делового и повседневного стиля.',
+    desc_uz: 'Italiya zamshasi, bog‘ichsiz qulay qolip, rasmiy va kundalik uslub uchun ideal.',
+    desc_en: 'Italian suede slip-on loafers crafted for effortless business and smart-casual wear.',
+    category_id: null, _demoCatNameRu: 'Лоферы', _demoCatNameUz: 'Loferlar', _demoCatNameEn: 'Loafers',
+    price: 680000, old_price: 820000, discount_percent: 17, sizes: [39, 40, 41, 42, 43, 44], low_stock: false,
+    colors: [
+      { id: 'c-s2-brn', hex: '#5C3A21', ru: 'Тёмно-коричневый', uz: 'To‘q jigarrang', en: 'Dark Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-s2-nvy', hex: '#1B365D', ru: 'Тёмно-синий', uz: 'To‘q ko‘k', en: 'Navy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-s2-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-shoe-3', article: 'CB-103', featured_3d: true,
+    name_ru: 'Cabani Urban White Кожаные Кроссовки', name_uz: 'Cabani Urban White Charm Krossovka', name_en: 'Cabani Urban White Leather Sneakers',
+    desc_ru: 'Минималистичные кожаные кроссовки с ультралёгкой подошвой EVA на каждый день.',
+    desc_uz: 'Kundalik kiyish uchun yengil EVA taglikli minimalist charm krossovkalar.',
+    desc_en: 'Minimalist full-grain leather sneakers with ultra-light EVA outsole.',
+    category_id: null, _demoCatNameRu: 'Кроссовки', _demoCatNameUz: 'Krossovkalar', _demoCatNameEn: 'Sneakers',
+    price: 590000, old_price: 710000, discount_percent: 17, sizes: [38, 39, 40, 41, 42, 43, 44, 45], low_stock: false,
+    video_url: 'https://assets.mixkit.co/videos/preview/mixkit-close-up-of-white-sneakers-walking-42852-large.mp4',
+    colors: [
+      { id: 'c-s3-wht', hex: '#FFFFFF', ru: 'Белый', uz: 'Oq', en: 'White', in_stock: true, gallery: ['https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-s3-blk', hex: '#141414', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-s3-gry', hex: '#8E94A0', ru: 'Серый', uz: 'Kulrang', en: 'Grey', in_stock: true, gallery: ['https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-shoe-4', article: 'CB-104', featured_3d: true,
+    name_ru: 'Cabani Chelsea Heritage Ботинки', name_uz: 'Cabani Chelsea Heritage Botinka', name_en: 'Cabani Chelsea Heritage Boots',
+    desc_ru: 'Классические ботинки Челси из плотной натуральной кожи с эластичными вставками.',
+    desc_uz: 'Elastik qo‘shimchali qalin tabiiy charmdan ishlangan klassik Chelsi botinkalari.',
+    desc_en: 'Classic Chelsea boots crafted from rich leather with elastic side panels.',
+    category_id: null, _demoCatNameRu: 'Ботинки', _demoCatNameUz: 'Botinkalar', _demoCatNameEn: 'Boots',
+    price: 890000, old_price: 1050000, discount_percent: 15, sizes: [40, 41, 42, 43, 44], low_stock: true,
+    colors: [
+      { id: 'c-s4-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-s4-brn', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-shoe-5', article: 'CB-105', featured_3d: true,
+    name_ru: 'Cabani Comfort Мокасины Замша', name_uz: 'Cabani Comfort Zamsha Mokasin', name_en: 'Cabani Comfort Suede Moccasins',
+    desc_ru: 'Лёгкие дышащие мокасины из мягкой замши с нескользящей резиновой подошвой.',
+    desc_uz: 'Sirpanmaydigan rezina taglikli yumshoq zamshadan yengil mokasinlar.',
+    desc_en: 'Breathable soft suede moccasins with flexible anti-slip rubber sole.',
+    category_id: null, _demoCatNameRu: 'Мокасины', _demoCatNameUz: 'Mokasinlar', _demoCatNameEn: 'Moccasins',
+    price: 540000, old_price: 640000, discount_percent: 16, sizes: [39, 40, 41, 42, 43, 44], low_stock: false,
+    colors: [
+      { id: 'c-s5-bge', hex: '#D8C3A5', ru: 'Бежевый', uz: 'Bej', en: 'Beige', in_stock: true, gallery: ['https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-s5-nvy', hex: '#1B365D', ru: 'Тёмно-синий', uz: 'To‘q ko‘k', en: 'Navy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-shoe-6', article: 'CB-106', featured_3d: true,
+    name_ru: 'Cabani Derby Brogue Коньяк', name_uz: 'Cabani Derby Brogue Konyak', name_en: 'Cabani Derby Brogue Cognac',
+    desc_ru: 'Элегантные дерби с декоративной перфорацией из кожи коньячного оттенка.',
+    desc_uz: 'Konyak rangli tabiiy charmdan ishlangan nafis derbi tuflilar.',
+    desc_en: 'Refined cognac leather derby brogues with classic perforations.',
+    category_id: null, _demoCatNameRu: 'Туфли', _demoCatNameUz: 'Tuflilar', _demoCatNameEn: 'Dress Shoes',
+    price: 760000, old_price: 920000, discount_percent: 17, sizes: [40, 41, 42, 43, 44], low_stock: false,
+    colors: [
+      { id: 'c-s6-cog', hex: '#B86B35', ru: 'Коньячный', uz: 'Konyak', en: 'Cognac', in_stock: true, gallery: ['https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-s6-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-shoe-7', article: 'CB-107', featured_3d: false,
+    name_ru: 'Cabani Air Runner Кроссовки', name_uz: 'Cabani Air Runner Krossovka', name_en: 'Cabani Air Runner Sneakers',
+    desc_ru: 'Дышащий верх и амортизирующая подошва для активного ритма города.',
+    desc_uz: 'Shahar ritmi uchun nafas oluvchi ustki qism va yumshoq amortizatsiyali taglik.',
+    desc_en: 'Breathable mesh & leather runner with responsive cushioned sole.',
+    category_id: null, _demoCatNameRu: 'Кроссовки', _demoCatNameUz: 'Krossovkalar', _demoCatNameEn: 'Sneakers',
+    price: 620000, old_price: 0, discount_percent: 0, sizes: [39, 40, 41, 42, 43, 44, 45], low_stock: false,
+    colors: [
+      { id: 'c-s7-red', hex: '#B91C1C', ru: 'Красный', uz: 'Qizil', en: 'Red', in_stock: true, gallery: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-s7-wht', hex: '#F3F4F6', ru: 'Белый', uz: 'Oq', en: 'White', in_stock: true, gallery: ['https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-shoe-8', article: 'CB-108', featured_3d: false,
+    name_ru: 'Cabani Winter Fur Зимние Ботинки', name_uz: 'Cabani Winter Fur Qishki Botinka', name_en: 'Cabani Winter Fur Boots',
+    desc_ru: 'Утеплённые зимние ботинки с натуральным мехом и глубоким протектором.',
+    desc_uz: 'Tabiiy mo‘ynali va sirpanmaydigan chuqur protektorli qishki botinka.',
+    desc_en: 'Insulated winter boots with natural fur lining and rugged grip.',
+    category_id: null, _demoCatNameRu: 'Ботинки', _demoCatNameUz: 'Botinkalar', _demoCatNameEn: 'Boots',
+    price: 940000, old_price: 1120000, discount_percent: 16, sizes: [40, 41, 42, 43, 44], low_stock: true,
+    colors: [
+      { id: 'c-s8-brn', hex: '#4B2E1E', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-s8-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-shoe-9', article: 'CB-109', featured_3d: false,
+    name_ru: 'Cabani Double Monk Ремень Туфли', name_uz: 'Cabani Double Monk Tufli', name_en: 'Cabani Double Monk Strap Shoes',
+    desc_ru: 'Статусные туфли-монки с двойной металлической пряжкой и кожаной подкладкой.',
+    desc_uz: 'Qo‘sh metall tokali va charm astarli zamonaviy monk tuflilar.',
+    desc_en: 'Distinguished double monk strap dress shoes in polished leather.',
+    category_id: null, _demoCatNameRu: 'Туфли', _demoCatNameUz: 'Tuflilar', _demoCatNameEn: 'Dress Shoes',
+    price: 790000, old_price: 0, discount_percent: 0, sizes: [40, 41, 42, 43], low_stock: false,
+    colors: [
+      { id: 'c-s9-brd', hex: '#7A1C1C', ru: 'Бордовый', uz: 'Bordo', en: 'Burgundy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-s9-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-shoe-10', article: 'CB-110', featured_3d: false,
+    name_ru: 'Cabani Summer Slip-On Кеды', name_uz: 'Cabani Summer Slip-On Ked', name_en: 'Cabani Summer Slip-On Sneakers',
+    desc_ru: 'Лёгкие летние слипоны без шнурков для максимального комфорта в жару.',
+    desc_uz: 'Issiq kunlar uchun bog‘ichsiz yengil yozgi slip-on kedlar.',
+    desc_en: 'Lightweight laceless summer slip-ons built for breathable comfort.',
+    category_id: null, _demoCatNameRu: 'Кроссовки', _demoCatNameUz: 'Krossovkalar', _demoCatNameEn: 'Sneakers',
+    price: 490000, old_price: 580000, discount_percent: 16, sizes: [39, 40, 41, 42, 43, 44], low_stock: false,
+    colors: [
+      { id: 'c-s10-gry', hex: '#7D8491', ru: 'Серый', uz: 'Kulrang', en: 'Grey', in_stock: true, gallery: ['https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-s10-wht', hex: '#FFFFFF', ru: 'Белый', uz: 'Oq', en: 'White', in_stock: true, gallery: ['https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+
+  // --- 11-15: KAMARLAR (Belts) ---
+  {
+    id: 'demo-belt-1', article: 'CB-B01', featured_3d: true,
+    name_ru: 'Cabani Classic Ремень Натуральная Кожа', name_uz: 'Cabani Classic Tabiiy Charm Kamar', name_en: 'Cabani Classic Genuine Leather Belt',
+    desc_ru: 'Цельнокроеный кожаный ремень шириной 3.5 см с матовой стальной пряжкой.',
+    desc_uz: '3.5 sm kenglikdagi yaxlit tabiiy charm kamar, zanglamaydigan po‘lat toka.',
+    desc_en: 'Full-grain 3.5cm leather belt with brushed steel buckle.',
+    category_id: null, _demoCatNameRu: 'Ремни', _demoCatNameUz: 'Kamarlar', _demoCatNameEn: 'Belts',
+    price: 210000, old_price: 260000, discount_percent: 19, sizes: ['105', '110', '115', '120', '125'], low_stock: false,
+    specs: [{ _cabani_meta: true, product_type: 'accessory_sized', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
+    colors: [
+      { id: 'c-b1-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-b1-brn', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-belt-2', article: 'CB-B02', featured_3d: false,
+    name_ru: 'Cabani Auto-Lock Ремень Коричневый', name_uz: 'Cabani Auto-Lock Jigarrang Kamar', name_en: 'Cabani Auto-Lock Brown Belt',
+    desc_ru: 'Удобная автоматическая пряжка без отверстий, мягкая телячья кожа.',
+    desc_uz: 'Teshiksiz qulay avtomat tokali yumshoq buzoq charmi kamari.',
+    desc_en: 'Ratchet auto-lock buckle belt in smooth calfskin leather.',
+    category_id: null, _demoCatNameRu: 'Ремни', _demoCatNameUz: 'Kamarlar', _demoCatNameEn: 'Belts',
+    price: 240000, old_price: 0, discount_percent: 0, sizes: ['110', '115', '120', '125'], low_stock: false,
+    specs: [{ _cabani_meta: true, product_type: 'accessory_sized', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
+    colors: [
+      { id: 'c-b2-brn', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-b2-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-belt-3', article: 'CB-B03', featured_3d: false,
+    name_ru: 'Cabani Suede Замшевый Ремень', name_uz: 'Cabani Suede Zamsha Kamar', name_en: 'Cabani Suede Belt',
+    desc_ru: 'Идеально сочетается с замшевыми лоферами и мокасинами CABANI.',
+    desc_uz: 'CABANI zamsha lofer va mokasinlari bilan mukammal uyg‘unlashadi.',
+    desc_en: 'Crafted to pair seamlessly with CABANI suede loafers and moccasins.',
+    category_id: null, _demoCatNameRu: 'Ремни', _demoCatNameUz: 'Kamarlar', _demoCatNameEn: 'Belts',
+    price: 195000, old_price: 230000, discount_percent: 15, sizes: ['105', '110', '115', '120'], low_stock: true,
+    specs: [{ _cabani_meta: true, product_type: 'accessory_sized', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
+    colors: [
+      { id: 'c-b3-nvy', hex: '#1B365D', ru: 'Тёмно-синий', uz: 'To‘q ko‘k', en: 'Navy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-b3-bge', hex: '#D8C3A5', ru: 'Бежевый', uz: 'Bej', en: 'Beige', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-belt-4', article: 'CB-B04', featured_3d: false,
+    name_ru: 'Cabani Reversible Двусторонний Ремень', name_uz: 'Cabani Reversible Ikki Tomonlama Kamar', name_en: 'Cabani Reversible Leather Belt',
+    desc_ru: 'Чёрный с одной стороны, коричневый с другой — поворотная пряжка 2-в-1.',
+    desc_uz: 'Bir tomoni qora, ikkinchi tomoni jigarrang — aylanadigan 2-si-1 da toka.',
+    desc_en: 'Black on one side, brown on the other with twist-buckle mechanism.',
+    category_id: null, _demoCatNameRu: 'Ремни', _demoCatNameUz: 'Kamarlar', _demoCatNameEn: 'Belts',
+    price: 265000, old_price: 0, discount_percent: 0, sizes: ['110', '115', '120', '125'], low_stock: false,
+    specs: [{ _cabani_meta: true, product_type: 'accessory_sized', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
+    colors: [
+      { id: 'c-b4-mix', hex: '#2B1F1A', ru: 'Чёрный / Коричневый', uz: 'Qora / Jigarrang', en: 'Black / Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-belt-5', article: 'CB-B05', featured_3d: false,
+    name_ru: 'Cabani Casual Плетёный Ремень', name_uz: 'Cabani Casual To‘qilgan Kamar', name_en: 'Cabani Casual Braided Belt',
+    desc_ru: 'Стильный кожаный плетёный ремень под джинсы и повседневные образы.',
+    desc_uz: 'Jinsi va kundalik uslub uchun zamonaviy to‘qilgan charm kamar.',
+    desc_en: 'Hand-braided leather belt ideal for jeans and casual outfits.',
+    category_id: null, _demoCatNameRu: 'Ремни', _demoCatNameUz: 'Kamarlar', _demoCatNameEn: 'Belts',
+    price: 225000, old_price: 0, discount_percent: 0, sizes: ['105', '110', '115', '120'], low_stock: false,
+    specs: [{ _cabani_meta: true, product_type: 'accessory_sized', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
+    colors: [
+      { id: 'c-b5-tan', hex: '#C68B59', ru: 'Рыжий / Кэмел', uz: 'Och jigarrang', en: 'Tan', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+
+  // --- 16-20: PORTFELLAR VA SUMKALAR (Briefcases & Bags) ---
+  {
+    id: 'demo-bag-1', article: 'CB-P01', featured_3d: true,
+    name_ru: 'Cabani Executive Кожаный Портфель', name_uz: 'Cabani Executive Charm Portfel', name_en: 'Cabani Executive Leather Briefcase',
+    desc_ru: 'Деловой портфель для ноутбука 15.6" и документов формата A4 со съёмным плечевым ремнём.',
+    desc_uz: '15.6" noutbuk va A4 hujjatlar uchun yechiladigan yelka kamarli biznes portfel.',
+    desc_en: 'Executive leather briefcase fitting 15.6" laptops and A4 documents with detachable strap.',
+    category_id: null, _demoCatNameRu: 'Портфели', _demoCatNameUz: 'Portfellar', _demoCatNameEn: 'Briefcases',
+    price: 1150000, old_price: 1380000, discount_percent: 17, sizes: [ONE_SIZE_TOKEN], low_stock: true,
+    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '40 × 30 × 10 см, A4', dim_uz: '40 × 30 × 10 sm, A4', dim_en: '40 × 30 × 10 cm, A4' }],
+    colors: [
+      { id: 'c-p1-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-p1-brn', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-bag-2', article: 'CB-P02', featured_3d: true,
+    name_ru: 'Cabani Nomad Кожаный Рюкзак', name_uz: 'Cabani Nomad Charm Ryukzak', name_en: 'Cabani Nomad Leather Backpack',
+    desc_ru: 'Городской рюкзак из зернистой кожи с мягким отделением для ноутбука и скрытым карманом.',
+    desc_uz: 'Noutbuk bo‘limi va yashirin cho‘ntakli tabiiy charmdan shahar ryukzagi.',
+    desc_en: 'Pebbled leather city backpack with padded laptop sleeve and hidden pocket.',
+    category_id: null, _demoCatNameRu: 'Сумки', _demoCatNameUz: 'Sumkalar', _demoCatNameEn: 'Bags',
+    price: 980000, old_price: 1150000, discount_percent: 15, sizes: [ONE_SIZE_TOKEN], low_stock: false,
+    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '42 × 31 × 14 см', dim_uz: '42 × 31 × 14 sm', dim_en: '42 × 31 × 14 cm' }],
+    colors: [
+      { id: 'c-p2-brn', hex: '#5C3A21', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-p2-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-bag-3', article: 'CB-P03', featured_3d: false,
+    name_ru: 'Cabani Crossbody Сумка через плечо', name_uz: 'Cabani Crossbody Yelka Sumkasi', name_en: 'Cabani Crossbody Shoulder Bag',
+    desc_ru: 'Компактная мужская сумка через плечо для телефона, документов и ключей.',
+    desc_uz: 'Telefon, hujjat va kalitlar uchun ixcham erkaklar yelka sumkasi.',
+    desc_en: 'Compact leather crossbody bag organized for phone, passport, and keys.',
+    category_id: null, _demoCatNameRu: 'Сумки', _demoCatNameUz: 'Sumkalar', _demoCatNameEn: 'Bags',
+    price: 490000, old_price: 590000, discount_percent: 17, sizes: [ONE_SIZE_TOKEN], low_stock: false,
+    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '24 × 19 × 6 см', dim_uz: '24 × 19 × 6 sm', dim_en: '24 × 19 × 6 cm' }],
+    colors: [
+      { id: 'c-p3-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-bag-4', article: 'CB-P04', featured_3d: false,
+    name_ru: 'Cabani Weekender Дорожная Сумка', name_uz: 'Cabani Weekender Safar Sumkasi', name_en: 'Cabani Weekender Travel Bag',
+    desc_ru: 'Вместительная кожаная дорожная сумка для командировок и выходных.',
+    desc_uz: 'Xizmat safarlari va dam olish kunlari uchun keng charm safar sumkasi.',
+    desc_en: 'Spacious leather weekender duffle bag for business trips and getaways.',
+    category_id: null, _demoCatNameRu: 'Сумки', _demoCatNameUz: 'Sumkalar', _demoCatNameEn: 'Bags',
+    price: 1450000, old_price: 1690000, discount_percent: 14, sizes: [ONE_SIZE_TOKEN], low_stock: true,
+    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '52 × 28 × 24 см', dim_uz: '52 × 28 × 24 sm', dim_en: '52 × 28 × 24 cm' }],
+    colors: [
+      { id: 'c-p4-cog', hex: '#8B5A2B', ru: 'Коньячный', uz: 'Konyak', en: 'Cognac', in_stock: true, gallery: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-bag-5', article: 'CB-P05', featured_3d: false,
+    name_ru: 'Cabani Clutch Барсетка Кожаная', name_uz: 'Cabani Clutch Charm Barsetka', name_en: 'Cabani Leather Clutch Pouch',
+    desc_ru: 'Элегантный клатч-барсетка на молнии с ремешком на запястье.',
+    desc_uz: 'Bilak tasmali zamokli nafis charm barsetka-klatch.',
+    desc_en: 'Zippered leather wrist clutch pouch with internal card organizer.',
+    category_id: null, _demoCatNameRu: 'Сумки', _demoCatNameUz: 'Sumkalar', _demoCatNameEn: 'Bags',
+    price: 380000, old_price: 0, discount_percent: 0, sizes: [ONE_SIZE_TOKEN], low_stock: false,
+    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '22 × 13 × 4 см', dim_uz: '22 × 13 × 4 sm', dim_en: '22 × 13 × 4 cm' }],
+    colors: [
+      { id: 'c-p5-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+
+  // --- 21-24: AKSESSUARLAR (Wallets, Cardholders, Shoe Care) ---
+  {
+    id: 'demo-acc-1', article: 'CB-A01', featured_3d: true,
+    name_ru: 'Cabani Slim Кошелёк Портмоне', name_uz: 'Cabani Slim Charm Hamyon', name_en: 'Cabani Slim Leather Wallet',
+    desc_ru: 'Тонкий кожаный кошелёк на 8 карт и купюры, поставляется в подарочной коробке.',
+    desc_uz: '8 ta karta va naqd pul uchun yupqa charm hamyon, sovg‘a qutisida.',
+    desc_en: 'Slim bifold leather wallet for 8 cards and cash in gift box.',
+    category_id: null, _demoCatNameRu: 'Аксессуары', _demoCatNameUz: 'Aksessuarlar', _demoCatNameEn: 'Accessories',
+    price: 220000, old_price: 270000, discount_percent: 19, sizes: [ONE_SIZE_TOKEN], low_stock: false,
+    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '11 × 9 см', dim_uz: '11 × 9 sm', dim_en: '11 × 9 cm' }],
+    colors: [
+      { id: 'c-a1-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-a1-brn', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-acc-2', article: 'CB-A02', featured_3d: false,
+    name_ru: 'Cabani Cardholder Картхолдер', name_uz: 'Cabani Karta-Holder', name_en: 'Cabani Leather Cardholder',
+    desc_ru: 'Ультратонкий картхолдер из натуральной кожи с RFID-защитой.',
+    desc_uz: 'RFID himoyali tabiiy charmdan ultra-yupqa karta-holder.',
+    desc_en: 'Ultra-slim genuine leather cardholder with RFID protection.',
+    category_id: null, _demoCatNameRu: 'Аксессуары', _demoCatNameUz: 'Aksessuarlar', _demoCatNameEn: 'Accessories',
+    price: 135000, old_price: 0, discount_percent: 0, sizes: [ONE_SIZE_TOKEN], low_stock: false,
+    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
+    colors: [
+      { id: 'c-a2-nvy', hex: '#1B365D', ru: 'Тёмно-синий', uz: 'To‘q ko‘k', en: 'Navy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85'] },
+      { id: 'c-a2-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-acc-3', article: 'CB-A03', featured_3d: false,
+    name_ru: 'Cabani Care Kit Набор по уходу за обувью', name_uz: 'Cabani Care Kit Poyabzal Parvarish To‘plami', name_en: 'Cabani Premium Shoe Care Kit',
+    desc_ru: 'Крем, щётка из конского волоса и водоотталкивающий спрей для кожи и замши.',
+    desc_uz: 'Krem, ot yolidan cho‘tka va charm/zamsha uchun suv o‘tkazmaydigan sprey.',
+    desc_en: 'Polish cream, horsehair brush, and waterproof spray for leather & suede.',
+    category_id: null, _demoCatNameRu: 'Аксессуары', _demoCatNameUz: 'Aksessuarlar', _demoCatNameEn: 'Accessories',
+    price: 160000, old_price: 195000, discount_percent: 18, sizes: [ONE_SIZE_TOKEN], low_stock: false,
+    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
+    colors: [
+      { id: 'c-a3-std', hex: '#B89146', ru: 'Универсальный', uz: 'Universal', en: 'Universal', in_stock: true, gallery: ['https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'demo-acc-4', article: 'CB-A04', featured_3d: false,
+    name_ru: 'Cabani Cedar Формодержатели для обуви', name_uz: 'Cabani Cedar Poyabzal Qolipi', name_en: 'Cabani Cedar Shoe Trees',
+    desc_ru: 'Натуральный кедр сохраняет идеальную форму туфель и впитывает влагу.',
+    desc_uz: 'Tabiiy kedr yog‘ochi tufli shaklini saqlaydi va namlikni shimadi.',
+    desc_en: 'Natural aromatic cedar shoe trees that preserve shape and absorb moisture.',
+    category_id: null, _demoCatNameRu: 'Аксессуары', _demoCatNameUz: 'Aksessuarlar', _demoCatNameEn: 'Accessories',
+    price: 185000, old_price: 0, discount_percent: 0, sizes: ['39-40', '41-42', '43-44'], low_stock: false,
+    specs: [{ _cabani_meta: true, product_type: 'accessory_sized', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
+    colors: [
+      { id: 'c-a4-ced', hex: '#A47148', ru: 'Кедр', uz: 'Kedr', en: 'Cedar', in_stock: true, gallery: ['https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85'] }
+    ],
+    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85' }],
+    created_at: new Date().toISOString()
+  }
+];
+
+// 5 TA TAYYOR TO'PLAM (Kiyim YO'Q — faqat Oyoq kiyim + Kamar + Portfel/Sumka/Hamyon)
+const DEMO_TRY_LOOKS = [
+  {
+    id: 'demo-set-1', is_active: true, gender: 'men',
+    title_ru: '01 Деловой Статус', title_uz: '01 Rasmiy Maqom', title_en: '01 Executive Status',
+    cover_image: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85',
+    discount_percent: 10,
+    items: [
+      { product_id: 'demo-shoe-1', slot: 'shoes' },
+      { product_id: 'demo-belt-1', slot: 'belt' },
+      { product_id: 'demo-bag-1', slot: 'bag' }
+    ]
+  },
+  {
+    id: 'demo-set-2', is_active: true, gender: 'men',
+    title_ru: '02 Итальянский Smart-Casual', title_uz: '02 Italiya Smart-Casual', title_en: '02 Italian Smart-Casual',
+    cover_image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85',
+    discount_percent: 10,
+    items: [
+      { product_id: 'demo-shoe-2', slot: 'shoes' },
+      { product_id: 'demo-belt-3', slot: 'belt' },
+      { product_id: 'demo-acc-1', slot: 'wallet' }
+    ]
+  },
+  {
+    id: 'demo-set-3', is_active: true, gender: 'unisex',
+    title_ru: '03 Городской Минимализм', title_uz: '03 Shahar Minimalizmi', title_en: '03 Urban Minimal',
+    cover_image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85',
+    discount_percent: 8,
+    items: [
+      { product_id: 'demo-shoe-3', slot: 'shoes' },
+      { product_id: 'demo-bag-2', slot: 'bag' },
+      { product_id: 'demo-acc-2', slot: 'wallet' }
+    ]
+  },
+  {
+    id: 'demo-set-4', is_active: true, gender: 'men',
+    title_ru: '04 Командировка Премиум', title_uz: '04 Xizmat Safari Premium', title_en: '04 Business Travel',
+    cover_image: 'https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=85',
+    discount_percent: 12,
+    items: [
+      { product_id: 'demo-shoe-4', slot: 'shoes' },
+      { product_id: 'demo-belt-4', slot: 'belt' },
+      { product_id: 'demo-bag-4', slot: 'bag' }
+    ]
+  },
+  {
+    id: 'demo-set-5', is_active: true, gender: 'men',
+    title_ru: '05 Коньячная Классика', title_uz: '05 Konyak Klassikasi', title_en: '05 Cognac Classic',
+    cover_image: 'https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?auto=format&fit=crop&w=800&q=85',
+    discount_percent: 10,
+    items: [
+      { product_id: 'demo-shoe-6', slot: 'shoes' },
+      { product_id: 'demo-belt-2', slot: 'belt' },
+      { product_id: 'demo-bag-5', slot: 'bag' }
+    ]
+  }
+];
 
 // ================= UNIFIED 100% 3-LANGUAGE DICTIONARY (RU / UZ / EN) =================
 const I18N = {
@@ -182,7 +604,7 @@ const I18N = {
     tryLookEntrySub: 'Обувь, аксессуары и детали стиля в одной композиции',
     tryLookOpenBtn: 'Попробовать образ', tryLookTitle: 'Конструктор образа',
     tlAskChatBtn: 'Спросить по образу', tlAddBundleBtn: 'Добавить образ в корзину',
-    admTabLooks: 'Образы',
+    admTabLooks: 'Комплекты', sc3dTitle: 'Коллекция в фокусе', sc3dSub: 'Вращайте витрину вперёд и назад, выбирайте цвет и смотрите детали.', dragRulerHint: 'DRAG', setTitle: 'Соберите комплект.', setSub: 'Обувь, ремень, портфель и аксессуары в едином стиле.', inThisSet: 'В этом комплекте', completeSetTotal: 'Итого за комплект', addSetToBag: 'Добавить комплект в корзину →',
     contactAdmin: 'Написать администратору', socialMedia: 'Мы в соцсетях',
     branchesTitle: 'Наши филиалы (Самарканд)', creatorCredit: 'Разработка сайта: @dilmurod_tm',
     personalTitle: 'Персональный подбор', personalDesc: 'Настройте каталог под себя. Выбор сохранится на вашем устройстве.',
@@ -209,7 +631,7 @@ const I18N = {
     sizeChartMotto: 'Правильно подобранный размер — залог вашего комфорта!',
     sizeFromPh: 'От (39)', sizeToPh: 'До (42)', priceFromPh: 'От', priceToPh: 'До',
     trustOrig: '100% Оригинал', trustFast: 'Быстрый ответ в TG',
-    addToCartShort: 'В корзину', orderNowShort: '⚡ Заказать в один клик',
+    addToCartShort: 'В корзину', orderNowShort: '⚡ Заказать в одно нажатие',
     similarModels: 'Похожие модели', recentlyViewed: 'Вы недавно смотрели', clear: 'Очистить',
     clearBtnWithIcon: '🗑 Очистить', articlePrefix: 'Арт:',
     savedModalTitle: '🔖 Сохранённые модели', cartModalTitle: '🛒 Корзина',
@@ -319,7 +741,7 @@ const I18N = {
     tryLookEntrySub: 'Poyabzal, aksessuarlar va stil detallari bitta kompozitsiyada',
     tryLookOpenBtn: 'Obrazni sinash', tryLookTitle: 'Obraz konstruktori',
     tlAskChatBtn: 'Obraz bo‘yicha savol', tlAddBundleBtn: 'Obrazni savatga qo‘shish',
-    admTabLooks: 'Obrazlar',
+    admTabLooks: 'To‘plamlar', sc3dTitle: 'Fokusdagi kolleksiya', sc3dSub: 'Vitrinani oldinga va orqaga aylantiring, rang va tafsilotlarni tanlang.', dragRulerHint: 'SURING', setTitle: 'To‘plamni yig‘ing.', setSub: 'Oyoq kiyim, kamar, portfel va aksessuarlar yagona uslubda.', inThisSet: 'Ushbu to‘plamda', completeSetTotal: 'To‘plam jami', addSetToBag: 'To‘plamni savatga qo‘shish →',
     contactAdmin: 'Adminga murojaat', socialMedia: 'Ijtimoiy tarmoqlar',
     branchesTitle: 'Filiallarimiz (Samarqand)', creatorCredit: 'Sayt yaratuvchisi: @dilmurod_tm',
     personalTitle: 'Shaxsiy sozlamalar', personalDesc: 'Katalogni o‘zingizga moslang. Tanlovingiz qurilmangizda saqlanadi.',
@@ -455,7 +877,7 @@ const I18N = {
     tryLookEntrySub: 'Footwear, accessories, and style pieces curated together',
     tryLookOpenBtn: 'Try the Look', tryLookTitle: 'Look Builder',
     tlAskChatBtn: 'Ask about this look', tlAddBundleBtn: 'Add look to cart',
-    admTabLooks: 'Looks',
+    admTabLooks: 'Sets', sc3dTitle: 'Collection in Focus', sc3dSub: 'Rotate forward and back, pick a color, and explore details.', dragRulerHint: 'DRAG', setTitle: 'Complete the Set.', setSub: 'Footwear, belt, briefcase & accessories curated together.', inThisSet: 'In this set', completeSetTotal: 'Complete set total', addSetToBag: 'Add full set to bag →',
     contactAdmin: 'Message Manager', socialMedia: 'Social Media',
     branchesTitle: 'Our Stores (Samarkand)', creatorCredit: 'Developed by @dilmurod_tm',
     personalTitle: 'Personal Preferences', personalDesc: 'Customize your catalog. Preferences are saved on your device.',
@@ -1945,6 +2367,8 @@ function setLanguage(lang) {
   applyLanguageUI();
   renderPromoBanner();
   renderHeroSlider();
+  renderHero3DShowcase();
+  renderHomeTryLookCarousel();
   renderTryLookEntry();
   renderCategories();
   renderPersonalBar();
@@ -2559,7 +2983,7 @@ async function shareProduct(p) {
   showToast(t('copiedShare'));
 }
 
-function toggleDemoMode(enable) { state.demoMode = typeof enable === 'boolean' ? enable : !state.demoMode; renderCategories(); renderProducts(); }
+function toggleDemoMode(enable) { state.demoMode = typeof enable === 'boolean' ? enable : !state.demoMode; renderHero3DShowcase(); renderHomeTryLookCarousel(); renderCategories(); renderProducts(); }
 
 function resetAllToHome() {
   state.activeCategory = 'all'; state.searchQuery = '';
@@ -3471,8 +3895,9 @@ function renderMyOrdersModal() {
 }
 
 // ================= FLY-TO-BAG ANIMATION (CABANI PAPER BAG) =================
-function playFlyToBagAnimation(sourceImgEl) {
-  const layer = document.getElementById('cabaniBagAnimLayer');
+function playFlyToBagAnimation(sourceImgEl, imgUrlOverride) {
+  const fxWrap = document.getElementById('cabaniBagFx');
+  const ghost = document.getElementById('flyingItemGhost');
   const cartBadge = document.getElementById('cartBadge');
   const bumpBadge = () => {
     if (!cartBadge) return;
@@ -3481,55 +3906,60 @@ function playFlyToBagAnimation(sourceImgEl) {
     cartBadge.classList.add('cart-badge-bump');
     setTimeout(() => cartBadge.classList.remove('cart-badge-bump'), 650);
   };
-  if (!layer) { bumpBadge(); return; }
 
-  let imgSrc = '';
-  let startRect = { left: window.innerWidth / 2 - 40, top: window.innerHeight / 2 - 40, width: 80, height: 80 };
-  if (sourceImgEl && sourceImgEl.tagName === 'IMG' && sourceImgEl.src) {
-    imgSrc = sourceImgEl.src;
+  let imgSrc = imgUrlOverride || '';
+  let startRect = { left: window.innerWidth / 2 - 42, top: window.innerHeight / 2 - 42, width: 84, height: 84 };
+  if (sourceImgEl && typeof sourceImgEl.getBoundingClientRect === 'function') {
     startRect = sourceImgEl.getBoundingClientRect();
-  } else if (state.activeDetailProduct) {
+    if (!imgSrc && sourceImgEl.tagName === 'IMG' && sourceImgEl.src) imgSrc = sourceImgEl.src;
+    if (!imgSrc) {
+      const innerImg = sourceImgEl.querySelector?.('img');
+      if (innerImg?.src) imgSrc = innerImg.src;
+    }
+  }
+  if (!imgSrc && state.activeDetailProduct) {
     imgSrc = getExactColorPhotoUrl(state.activeDetailProduct, state.selectedColorId, state.selectedColor);
   }
 
-  layer.innerHTML = `
-    <div class="cabani-bag-stage bag-pop-in">
-      <div class="cabani-paper-bag">
-        <div class="bag-handle"></div>
-        <div class="bag-flap"></div>
-        <div class="bag-body"><span class="bag-logo">CABANI</span></div>
-      </div>
-    </div>`;
-  layer.classList.add('active');
+  if (!fxWrap || !ghost) { bumpBadge(); return; }
 
-  const stage = layer.querySelector('.cabani-bag-stage');
-  const bagRect = stage?.getBoundingClientRect() || { left: window.innerWidth / 2 - 50, top: window.innerHeight - 150, width: 100, height: 110 };
+  fxWrap.classList.remove('is-bounce');
+  fxWrap.classList.add('is-open');
+
+  const bagEl = fxWrap.querySelector('.cabani-paper-bag');
+  const bagRect = bagEl ? bagEl.getBoundingClientRect() : { left: window.innerWidth - 110, top: window.innerHeight - 130, width: 100, height: 120 };
 
   if (imgSrc) {
-    const clone = document.createElement('img');
-    clone.src = imgSrc;
-    clone.className = 'fly-clone-img';
-    Object.assign(clone.style, {
-      left: `${startRect.left}px`, top: `${startRect.top}px`,
-      width: `${Math.max(54, Math.min(140, startRect.width))}px`,
-      height: `${Math.max(54, Math.min(140, startRect.height))}px`
-    });
-    layer.appendChild(clone);
+    ghost.classList.remove('is-flying');
+    ghost.src = imgSrc;
+    ghost.style.transform = `translate3d(${startRect.left}px, ${startRect.top}px, 0) scale(1) rotate(0deg)`;
+    ghost.style.opacity = '1';
+    void ghost.offsetWidth;
+
     requestAnimationFrame(() => {
-      const tx = bagRect.left + bagRect.width / 2 - 22;
-      const ty = bagRect.top + 16;
-      Object.assign(clone.style, {
-        left: `${tx}px`, top: `${ty}px`, width: '44px', height: '44px',
-        transform: 'scale(0.65) rotate(12deg)', opacity: '0.25'
-      });
+      const tx = bagRect.left + bagRect.width / 2 - 42;
+      const ty = bagRect.top + 14;
+      ghost.classList.add('is-flying');
+      ghost.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(0.32) rotate(14deg)`;
+      ghost.style.opacity = '0.18';
     });
-    setTimeout(() => clone.remove(), 680);
+
+    setTimeout(() => {
+      ghost.classList.remove('is-flying');
+      ghost.style.opacity = '0';
+    }, 680);
   }
 
-  setTimeout(() => stage?.classList.add('bag-catch'), 560);
-  setTimeout(() => { bumpBadge(); stage?.classList.remove('bag-pop-in'); stage?.classList.add('bag-exit'); }, 1050);
-  setTimeout(() => { layer.classList.remove('active'); layer.innerHTML = ''; }, 1550);
+  setTimeout(() => {
+    fxWrap.classList.add('is-bounce');
+    bumpBadge();
+  }, 560);
+
+  setTimeout(() => {
+    fxWrap.classList.remove('is-open', 'is-bounce');
+  }, 1450);
 }
+const playAddToBagAnimation = playFlyToBagAnimation;
 
 // ============================================================================
 // CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 11-BLOK)
@@ -4084,7 +4514,7 @@ async function finalizeCheckoutOrder() {
     });
     const groups = Array.from(groupMap.values()).map((g, idx) => ({ ...g, index: idx + 1, specLine: g.isUnsized ? `Кол-во: ${g.groupQty} ${g.ruUnit}` : `Разм: ${Object.entries(g.sizes).sort((a, b) => Number(a[0]) - Number(b[0])).map(([s, q]) => `${s} (${q}x)`).join(', ')}` }));
     const clientLang = l === 'uz' ? "O'zbekcha (UZ)" : l === 'en' ? 'English (EN)' : 'Русский (RU)';
-    const footer = [`Язык клиента: ${clientLang}`, `Клиент: ${prof.name}`, `Тел: ${prof.phone}`, `Получение: ${delivRu}`, `Адрес: ${finalAddr}`, `Карта: ${String(finalAddr).match(/https?:\/\/\S+/)?.[0] || (isDeliv ? "https://maps.google.com/?q=" + encodeURIComponent(finalAddr) : br.mapUrl)}`, custNote ? `Комментарий: ${custNote}` : '', `ИТОГО К ОПЛАТЕ: ${grandQty} ${getMixedUnitLabel(items, 'ru')} = ${grandSum.toLocaleString('ru-RU')} сум`].filter(Boolean).join('\n');
+    const footer = [`Язык клиента: ${clientLang}`, `Клиент: ${prof.name}`, `Тел: ${prof.phone}`, `Получение: ${delivRu}`, `Адрес: ${finalAddr}`, custNote ? `Комментарий: ${custNote}` : '', `ИТОГО К ОПЛАТЕ: ${grandQty} ${getMixedUnitLabel(items, 'ru')} = ${grandSum.toLocaleString('ru-RU')} сум`].filter(Boolean).join('\n');
     if (!isDemo) {
       const botHtml = `<b>Заказ CABANI SHOES:</b>\n\n` + groups.map(g => `<b>${g.index}) ${escapeHtml(g.ruTitle)}</b>${g.article ? ` (${escapeHtml(g.article)})` : ''}\n${g.ruColor ? `Цвет: <b>${escapeHtml(g.ruColor)}</b>\n` : ''}<b>${escapeHtml(g.specLine)}</b>\nЦена: ${g.unitPrice.toLocaleString('ru-RU')} x ${g.groupQty} = <b>${g.groupSum.toLocaleString('ru-RU')} сум</b>`).join('\n\n') + `\n\n` + escapeHtml(footer);
       db.rpc('send_telegram_order_album', { p_photos: groups.map(g => g.photoUrl).filter(Boolean), p_caption: botHtml }).then(() => {}, () => {});
@@ -5077,6 +5507,378 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+
+// ============================================================================
+// CABANI SHOES v6 — 3D ROTATING VITRINE & COMPLETE THE SET CAROUSEL
+// ============================================================================
+const showcase3dState = {
+  index: 0,
+  colorIndex: 0,
+  items: [],
+  bound: false
+};
+
+const homeSetState = {
+  index: 0,
+  sets: [],
+  bound: false
+};
+
+function getShowcase3DProducts() {
+  const real = (state.products || []).filter(p => p && p.is_active !== false);
+  const pool = real.length > 0 ? real : DEMO_PRODUCTS;
+  const featured = pool.filter(p => p.featured_3d === true);
+  return (featured.length >= 3 ? featured : pool).slice(0, 12);
+}
+
+function getHomeSetsSource() {
+  const realLooks = getActiveTryLooks();
+  const raw = realLooks.length > 0 ? realLooks : DEMO_TRY_LOOKS;
+  const allProdPool = [...(state.allProducts || []), ...DEMO_PRODUCTS];
+  return raw.map(lk => {
+    const items = (Array.isArray(lk.items) ? lk.items : []).map(it => {
+      const pid = typeof it === 'string' ? it : (it.product_id || it.productId || it.id);
+      const p = allProdPool.find(x => x.id === pid) || null;
+      if (!p) return null;
+      return {
+        product: p,
+        productId: p.id,
+        slot: it.slot || 'accessory',
+        cat: getCategoryLabel(p),
+        title: getLoc(p, 'name'),
+        price: Number(p.price) || 0,
+        image: getExactColorPhotoUrl(p, null, null)
+      };
+    }).filter(Boolean);
+    return {
+      id: lk.id,
+      title: getLoc(lk, 'title') || lk.title_ru || 'CABANI Set',
+      coverImage: lk.cover_image || items[0]?.image || '',
+      discountPct: Number(lk.discount_percent || 0),
+      items
+    };
+  }).filter(s => s.items.length > 0);
+}
+
+function renderHero3DShowcase() {
+  const sec = document.getElementById('showcase3dSection');
+  const stage = document.getElementById('showcase3dStage');
+  const rail = document.getElementById('verticalColorRail');
+  const mediaBox = document.getElementById('showcase3dMedia');
+  const slider = document.getElementById('rulerSlider');
+  const prevBtn = document.getElementById('sc3dPrevBtn');
+  const nextBtn = document.getElementById('sc3dNextBtn');
+  if (!sec || !stage || !rail || !mediaBox) return;
+
+  const items = getShowcase3DProducts();
+  showcase3dState.items = items;
+  if (!items.length) { sec.style.display = 'none'; return; }
+  sec.style.display = 'flex';
+
+  if (showcase3dState.index >= items.length) showcase3dState.index = 0;
+  if (showcase3dState.index < 0) showcase3dState.index = 0;
+
+  // Build slides once per item list refresh
+  stage.innerHTML = items.map((p, i) => {
+    const imgUrl = getExactColorPhotoUrl(p, null, null);
+    const hasDisc = p.old_price && Number(p.old_price) > Number(p.price);
+    const discTxt = hasDisc ? `-${p.discount_percent || Math.round(((p.old_price - p.price) / p.old_price) * 100)}%` : '';
+    return `
+      <div class="sc3d-item" data-sc3d-idx="${i}">
+        ${discTxt ? `<span class="sc3d-badge">${discTxt}</span>` : ''}
+        <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(getLoc(p, 'name'))}" draggable="false" />
+      </div>`;
+  }).join('');
+
+  if (slider) {
+    slider.min = 0;
+    slider.max = Math.max(0, items.length - 1);
+    slider.value = showcase3dState.index;
+  }
+
+  function updateShowcaseView() {
+    const total = items.length;
+    const activeIdx = showcase3dState.index;
+    const isMobile = window.innerWidth < 640;
+    const stepX = isMobile ? 165 : 235;
+
+    stage.querySelectorAll('.sc3d-item').forEach((el, i) => {
+      const offset = i - activeIdx; // Forward-backward (non-infinite, natural stops)
+      const abs = Math.abs(offset);
+      const tx = offset * stepX;
+      const tz = -abs * 130;
+      const ry = Math.max(-34, Math.min(34, -offset * 18));
+      const scale = Math.max(0.56, 1 - abs * 0.18);
+      const blur = abs === 0 ? 0 : Math.min(8, abs * 3.2);
+      const opacity = abs > 2 ? 0 : Math.max(0.28, 1 - abs * 0.28);
+
+      el.classList.toggle('is-active', offset === 0);
+      el.style.transform = `translate3d(${tx}px, 0, ${tz}px) scale(${scale}) rotateY(${ry}deg)`;
+      el.style.filter = `blur(${blur}px)`;
+      el.style.opacity = String(opacity);
+      el.style.zIndex = String(20 - abs);
+      el.style.pointerEvents = abs > 2 ? 'none' : 'auto';
+    });
+
+    if (slider) slider.value = activeIdx;
+    if (prevBtn) prevBtn.disabled = activeIdx <= 0;
+    if (nextBtn) nextBtn.disabled = activeIdx >= total - 1;
+
+    const activeProd = items[activeIdx];
+    const cols = getProductColorsFor(activeProd);
+    if (showcase3dState.colorIndex >= cols.length) showcase3dState.colorIndex = 0;
+    const activeCol = cols[showcase3dState.colorIndex] || null;
+
+    // Update centered item image if a specific color is selected
+    const activeSlideEl = stage.querySelector(`.sc3d-item[data-sc3d-idx="${activeIdx}"]`);
+    if (activeSlideEl && activeCol) {
+      const colImg = getExactColorPhotoUrl(activeProd, activeCol.id, null);
+      const imgEl = activeSlideEl.querySelector('img');
+      if (imgEl && colImg && imgEl.getAttribute('src') !== colImg) {
+        activeSlideEl.classList.add('is-switching');
+        setTimeout(() => {
+          imgEl.src = colImg;
+          activeSlideEl.classList.remove('is-switching');
+        }, 160);
+      }
+    }
+
+    // Vertical Color Rail
+    if (cols.length > 0) {
+      rail.style.display = 'flex';
+      rail.innerHTML = cols.map((c, cIdx) => {
+        const cImg = getExactColorPhotoUrl(activeProd, c.id, null);
+        const cName = getColorName(c);
+        return `
+          <button type="button" class="vcr-item ${cIdx === showcase3dState.colorIndex ? 'active' : ''}" data-vcr-idx="${cIdx}" title="${escapeHtml(cName)}">
+            ${cImg ? `<img class="vcr-thumb" src="${escapeHtml(cImg)}" alt="${escapeHtml(cName)}" />` : `<span class="vcr-dot" style="background:${escapeHtml(c.hex || '#111')};"></span>`}
+            <span class="vcr-label">${escapeHtml(cName)}</span>
+          </button>`;
+      }).join('');
+      rail.querySelectorAll('.vcr-item').forEach(btn => {
+        btn.onclick = () => {
+          showcase3dState.colorIndex = parseInt(btn.dataset.vcrIdx, 10) || 0;
+          updateShowcaseView();
+        };
+      });
+    } else {
+      rail.style.display = 'none';
+      rail.innerHTML = '';
+    }
+
+    // Media & Info Card (with optional Video)
+    const l = state.lang || 'ru';
+    const hasDisc = activeProd.old_price && Number(activeProd.old_price) > Number(activeProd.price);
+    const vids = getAllProductVideos(activeProd);
+    const vidUrl = activeProd.video_url || vids[0] || '';
+    const viewLbl = l === 'uz' ? 'Batafsil' : l === 'en' ? 'Details' : 'Подробнее';
+    const addLbl = l === 'uz' ? 'Savatga +' : l === 'en' ? 'Add to Bag' : 'В корзину';
+
+    mediaBox.innerHTML = `
+      <div class="sc3d-cat-row">
+        <span class="sc3d-cat-pill">${escapeHtml(getCategoryLabel(activeProd))}</span>
+        <span class="sc3d-counter-pill">0${activeIdx + 1} / ${total < 10 ? '0' + total : total}</span>
+      </div>
+      <div class="sc3d-title">${escapeHtml(getLoc(activeProd, 'name'))}</div>
+      <div class="sc3d-desc">${escapeHtml(getLoc(activeProd, 'desc') || t('noDescription'))}</div>
+      <div class="sc3d-price-row">
+        <span class="sc3d-price">${formatPrice(activeProd.price)}</span>
+        ${hasDisc ? `<span class="sc3d-old-price">${formatPrice(activeProd.old_price)}</span>` : ''}
+      </div>
+      ${vidUrl ? `
+        <div class="sc3d-video-wrap">
+          <video src="${escapeHtml(vidUrl)}" autoplay muted loop playsinline preload="metadata"></video>
+          <span class="sc3d-video-badge">▶ VIDEO</span>
+        </div>` : ''}
+      <div class="sc3d-actions">
+        <button type="button" class="btn-outline" onclick="openProductDetail('${escapeHtml(activeProd.id)}')">${viewLbl}</button>
+        <button type="button" class="btn-primary" id="sc3dQuickAddBtn">${addLbl}</button>
+      </div>`;
+
+    const quickAddBtn = document.getElementById('sc3dQuickAddBtn');
+    if (quickAddBtn) {
+      quickAddBtn.onclick = () => {
+        const unsized = isUnsizedAccessory(activeProd);
+        const sz = unsized ? ONE_SIZE_TOKEN : String(activeProd.sizes?.[0] || '41');
+        const col = activeCol || cols[0] || null;
+        const img = getExactColorPhotoUrl(activeProd, col?.id, null);
+        const key = `${activeProd.id}__${col?.id || 'default'}__${sz}`;
+        const ex = state.cart.find(c => c.key === key);
+        if (ex) { ex.qty += 1; ex.checked = true; ex.addedAt = Date.now(); }
+        else {
+          state.cart.unshift({
+            key, productId: activeProd.id, productType: getProductMeta(activeProd).product_type,
+            title: getLoc(activeProd, 'name'), article: activeProd.article || '',
+            price: Number(activeProd.price) || 0, image: img,
+            colorId: col?.id || null, colorName: col ? getColorName(col) : '',
+            colorHex: col?.hex || '#111111', size: sz, qty: 1, maxQty: 50, checked: true, addedAt: Date.now()
+          });
+        }
+        saveCartToStorage();
+        playFlyToBagAnimation(activeSlideEl, img);
+        showToast(getCartText().addedToCart);
+      };
+    }
+  }
+
+  stage.querySelectorAll('.sc3d-item').forEach(el => {
+    el.onclick = () => {
+      const idx = parseInt(el.dataset.sc3dIdx, 10);
+      if (idx === showcase3dState.index) openProductDetail(items[idx].id);
+      else { showcase3dState.index = idx; showcase3dState.colorIndex = 0; updateShowcaseView(); }
+    };
+  });
+
+  if (prevBtn) prevBtn.onclick = () => { if (showcase3dState.index > 0) { showcase3dState.index--; showcase3dState.colorIndex = 0; updateShowcaseView(); } };
+  if (nextBtn) nextBtn.onclick = () => { if (showcase3dState.index < items.length - 1) { showcase3dState.index++; showcase3dState.colorIndex = 0; updateShowcaseView(); } };
+  if (slider) slider.oninput = (e) => { showcase3dState.index = parseInt(e.target.value, 10) || 0; showcase3dState.colorIndex = 0; updateShowcaseView(); };
+
+  if (!showcase3dState.bound) {
+    showcase3dState.bound = true;
+    let startX = 0;
+    stage.addEventListener('pointerdown', e => { startX = e.clientX; });
+    stage.addEventListener('pointerup', e => {
+      const dx = e.clientX - startX;
+      if (dx > 45 && showcase3dState.index > 0) { showcase3dState.index--; showcase3dState.colorIndex = 0; updateShowcaseView(); }
+      else if (dx < -45 && showcase3dState.index < showcase3dState.items.length - 1) { showcase3dState.index++; showcase3dState.colorIndex = 0; updateShowcaseView(); }
+    });
+  }
+
+  updateShowcaseView();
+}
+
+function renderHomeTryLookCarousel() {
+  const sec = document.getElementById('homeTryLookSection');
+  const stage = document.getElementById('setCarouselStage');
+  const listEl = document.getElementById('setItemsList');
+  const totalEl = document.getElementById('setTotalPrice');
+  const addBtn = document.getElementById('setAddBundleBtn');
+  const prevBtn = document.getElementById('setPrevBtn');
+  const nextBtn = document.getElementById('setNextBtn');
+  const counterEl = document.getElementById('setCounter');
+  if (!sec || !stage || !listEl || !totalEl) return;
+
+  const sets = getHomeSetsSource();
+  homeSetState.sets = sets;
+  if (!sets.length) { sec.style.display = 'none'; return; }
+  sec.style.display = 'grid';
+
+  if (homeSetState.index >= sets.length) homeSetState.index = 0;
+  if (homeSetState.index < 0) homeSetState.index = 0;
+
+  stage.innerHTML = sets.map((s, i) => `
+    <div class="set-slide" data-set-idx="${i}">
+      <img src="${escapeHtml(s.coverImage)}" alt="${escapeHtml(s.title)}" draggable="false" />
+      <div class="set-slide-caption">${escapeHtml(s.title)}</div>
+    </div>`).join('') + `<button type="button" class="set-view-btn" id="setCenterViewBtn">VIEW</button>`;
+
+  function updateSetView() {
+    const total = sets.length;
+    const activeIdx = homeSetState.index;
+    const isMobile = window.innerWidth < 640;
+    const stepX = isMobile ? 165 : 225;
+
+    stage.querySelectorAll('.set-slide').forEach((el, i) => {
+      const offset = i - activeIdx;
+      const abs = Math.abs(offset);
+      const tx = offset * stepX;
+      const scale = Math.max(0.62, 1 - abs * 0.17);
+      const blur = abs === 0 ? 0 : Math.min(8, abs * 3.4);
+      const opacity = abs > 2 ? 0 : Math.max(0.28, 1 - abs * 0.25);
+
+      el.classList.toggle('is-active', offset === 0);
+      el.style.transform = `translate3d(${tx}px, 0, ${-abs * 100}px) scale(${scale})`;
+      el.style.filter = `blur(${blur}px)`;
+      el.style.opacity = String(opacity);
+      el.style.zIndex = String(15 - abs);
+      el.style.pointerEvents = abs > 2 ? 'none' : 'auto';
+    });
+
+    if (prevBtn) prevBtn.disabled = activeIdx <= 0;
+    if (nextBtn) nextBtn.disabled = activeIdx >= total - 1;
+
+    if (counterEl) {
+      counterEl.innerHTML = sets.map((_, i) =>
+        `<span class="${i === activeIdx ? 'active' : ''}" data-set-dot="${i}">0${i + 1}</span>`
+      ).join('');
+      counterEl.querySelectorAll('[data-set-dot]').forEach(sp => {
+        sp.onclick = () => { homeSetState.index = parseInt(sp.dataset.setDot, 10) || 0; updateSetView(); };
+      });
+    }
+
+    const activeSet = sets[activeIdx];
+    listEl.innerHTML = activeSet.items.map(it => `
+      <div class="set-item-row" onclick="openProductDetail('${escapeHtml(it.productId)}')">
+        <img src="${escapeHtml(it.image)}" alt="${escapeHtml(it.title)}" />
+        <div class="set-item-meta">
+          <span class="set-item-cat">${escapeHtml(it.cat)}</span>
+          <span class="set-item-name">${escapeHtml(it.title)}</span>
+          <span class="set-item-price">${formatPrice(it.price)}</span>
+        </div>
+      </div>`).join('');
+
+    const rawSum = activeSet.items.reduce((s, it) => s + it.price, 0);
+    const finalSum = activeSet.discountPct > 0 ? Math.round(rawSum * (1 - activeSet.discountPct / 100)) : rawSum;
+    totalEl.textContent = formatPrice(finalSum);
+
+    const viewBtn = document.getElementById('setCenterViewBtn');
+    if (viewBtn) viewBtn.onclick = () => { if (activeSet.items[0]) openProductDetail(activeSet.items[0].productId); };
+
+    if (addBtn) {
+      addBtn.onclick = () => {
+        const now = Date.now();
+        activeSet.items.forEach(it => {
+          const p = it.product;
+          const cols = getProductColorsFor(p);
+          const col = cols[0] || null;
+          const unsized = isUnsizedAccessory(p);
+          const sz = unsized ? ONE_SIZE_TOKEN : String(p.sizes?.[0] || '41');
+          const unitPrice = activeSet.discountPct > 0 ? Math.round(it.price * (1 - activeSet.discountPct / 100)) : it.price;
+          const key = `${p.id}__${col?.id || 'default'}__${sz}`;
+          const ex = state.cart.find(c => c.key === key);
+          if (ex) { ex.qty += 1; ex.checked = true; ex.addedAt = now; }
+          else {
+            state.cart.unshift({
+              key, productId: p.id, productType: getProductMeta(p).product_type,
+              title: it.title, article: p.article || '', price: unitPrice, image: it.image,
+              colorId: col?.id || null, colorName: col ? getColorName(col) : '',
+              colorHex: col?.hex || '#111111', size: sz, qty: 1, maxQty: 50, checked: true, addedAt: now
+            });
+          }
+        });
+        saveCartToStorage();
+        const activeSlide = stage.querySelector(`.set-slide[data-set-idx="${activeIdx}"]`);
+        playFlyToBagAnimation(activeSlide, activeSet.coverImage);
+        const l = state.lang || 'ru';
+        showToast(l === 'uz' ? '✅ To‘plam savatga qo‘shildi!' : l === 'en' ? '✅ Full set added to bag!' : '✅ Комплект добавлен в корзину!');
+      };
+    }
+  }
+
+  stage.querySelectorAll('.set-slide').forEach(el => {
+    el.onclick = () => {
+      const idx = parseInt(el.dataset.setIdx, 10);
+      if (idx !== homeSetState.index) { homeSetState.index = idx; updateSetView(); }
+    };
+  });
+
+  if (prevBtn) prevBtn.onclick = () => { if (homeSetState.index > 0) { homeSetState.index--; updateSetView(); } };
+  if (nextBtn) nextBtn.onclick = () => { if (homeSetState.index < sets.length - 1) { homeSetState.index++; updateSetView(); } };
+
+  if (!homeSetState.bound) {
+    homeSetState.bound = true;
+    let startX = 0;
+    stage.addEventListener('pointerdown', e => { startX = e.clientX; });
+    stage.addEventListener('pointerup', e => {
+      const dx = e.clientX - startX;
+      if (dx > 45 && homeSetState.index > 0) { homeSetState.index--; updateSetView(); }
+      else if (dx < -45 && homeSetState.index < homeSetState.sets.length - 1) { homeSetState.index++; updateSetView(); }
+    });
+  }
+
+  updateSetView();
+}
+
 Object.assign(window, {
   db, STORAGE_BUCKET, ALL_SIZES, ACC_SIZES_PRESET, CHAT_REACTIONS, NINETY_DAYS_MS, ONE_SIZE_TOKEN, SAMARKAND_BRANCHES,
   COLOR_PALETTE, SHOE_SPECS_CATALOG, CABANI_ACC_SPECS_CATALOG, SPEC_SVG_ICONS, DESIGN_TEMPLATES, HEADER_PRESETS, ACCENT_PRESETS, RADIUS_PRESETS, I18N,
@@ -5099,7 +5901,7 @@ Object.assign(window, {
   editSavedCommentAuthor, previewCommentImage, submitProductComment, editCommentItem, deleteCommentItem,
   toggleSave, openSavedModal, closeSavedModal, openSavedFromSidebar, clearSavedItems,
   openMyOrdersModal, closeMyOrdersModal, openMyOrdersFromSidebar, renderMyOrdersModal, restoreMyOrdersByPhone, hideMyOrderGroup, resumePaymentForOrder, fetchMyOrdersByDevice, updateMyOrdersBadges,
-  playFlyToBagAnimation,
+  DEMO_PRODUCTS, DEMO_TRY_LOOKS, renderHero3DShowcase, renderHomeTryLookCarousel, playFlyToBagAnimation, playAddToBagAnimation,
   addSelectedCombosToCart, openCabaniCartModal, closeCabaniCartModal, toggleCartItemCheck, toggleCartSelectAll, stepCartItemQty, removeCartItem, clearCabaniCart,
   openCheckoutForItems, closeCheckoutModal, setCheckoutDelivery, selectCheckoutBranch, enableCheckoutProfileEdit, checkTypedAddressOnMap, detectGpsLocationForCheckout, checkoutCheckedCartItems, submitTelegramOrder, finalizeCheckoutOrder,
   openPaymentModal, renderPaymentModalUI, copyPaymentField, showReceiptUploadStep, handleReceiptFileSelected, cancelUnpaidOrder, openChatWithOrderContext,
@@ -5130,9 +5932,9 @@ async function initApp() {
     if (state.personal?.enabled) applyPersonalToFilters();
 
     const deepId = new URLSearchParams(window.location.search).get('product');
-    if (deepId?.startsWith('demo-') && state.products.length === 0) state.demoMode = true;
+    if (state.products.length === 0) state.demoMode = true;
 
-    renderPromoBanner(); renderHeroSlider(); renderTryLookEntry(); renderCategories(); renderPersonalBar();
+    renderPromoBanner(); renderHeroSlider(); renderHero3DShowcase(); renderHomeTryLookCarousel(); renderTryLookEntry(); renderCategories(); renderPersonalBar();
     renderProducts(); renderRecentlyViewed(); renderCabaniSizeChart(); updateCartBadges();
 
     if (deepId) { const f = getSourceProducts().find(x => x.id === deepId); if (f) openProductDetail(f.id); }

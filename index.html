@@ -23,9 +23,9 @@
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA8CAYAAADxJz2MAAAEfElEQVR42u2cPYwbRRiGH9tnn3/uLr5cSBRCIIEoRRQJCYooEiEFggKhSCAqkKjokGgpKKhJRwFUaaCKIiqkIEWRQDQ0SZoUIIUoIECKQnT58d3ZZ3vPFPta2Wy8/+vdtZlXWnnXM7sz887OfO8389ml1v7jGMRCBbDKhofYsABmjcBW0Sq04Lr+HmgAdeBpoAdsJSxjGbgNtIEO8LnK8cN7wKeqXwsYACNgGzgD3Ai4/xvgTd3XTVj/sp6xD/gXqAI/AB9NIvCtKXXUUcf5sRAEHlC+MJ0+CSeAtSm0Y1WfrzrZzRrVEHmGAW9EEBan3IZ2ngTOFQyBhsBiWWE//KHPpzSPlV3393Q8kMU8ZN7Ax/EScBhY0iRdBUqOoyErdQh4UZKjaLisupc8DnfahTQJvBch78MMLGEc7AL6PunutNfNHPg4RhHz/1VEAusZlNH2818jYHcRCexnUMYgq84rz8AwioP1iMTOFIFZvIFNj+8354HAWgZlDOd5CHczKKOeVXvzILDpM8TSwu0ALZiLKxcV54Cf5Z0syDN5DjhP8kVaL5RkpD4B7uh8BdgAdhyu5kwQ+GHM+yrAHp/0XggLfymr6SYKgWfl7w6wl+m7uu44et9PrnillzSVNPSWLgKnferxmSx5X/fcS1j+ggT2MnBT4rmtdh0JfOVd25pZaLR5wN/Awf+jL5w6DIGGQEPgTCOKFb6myfOBLNUdCeKKjM+OjnHHlB2Wzy+9B+yVNX0oy/e8NOMk/K6jI415P2H5A7VpTW5mz6EKXsF7aSwygS9n2LFfAB97pH0A/JJRPa4EtbuoQ9hvxWZpgqab1vTWTHMIvyPxXJPYXVdDrIQVHTh85EXgWezQDC+c0mLBXV03UiBqPLzLWskZaXoI7CgjpI2QNjLGEGgINMhESH+HHdpxAPhH31mSHGvY0ZtjIbof+BU7sHJd6VtKGylfBXuTpyKx2leeY8BV4DWPevyoulQlpocS9jVZ0r0Sxhuy6mPL2sGO6xlhr1iPQ1Tu67wsMV/Xs7vA12kS+G6GHbvmkCluXAS+nCBDpoG3gTfyGsIvOPRdzaHxVhI+1607d6bYhmfymgOX5a+ONEy3NXz/xA4AD9rY8fNEwkTqX1DZ7uMrom0q1fMisOOTtpvgjR0rZhoB3smIlDeV8rDC7RB5hjHICYOoMYubRSQwzEKA3xAOszHv5ZKupF3XqARWUiAwzKS/GvGZ7mDOXTE6JlZ7oxJopUCglTBPL8TQ9OqkqHE57SIO4TwRNbztriEw2RBeNQQ+qU+joGUITDYP/pamL/yT8pcllJd03XQ44g2Z/q2Ckvc+j3bfdiR3KqpzV+1Zlv4bAifTJPD0nLx9Z2bdE5krFDXEt5lw1GzMM4FJvZkwP9huT7kNVp4EhnHl9iVcENicchu2x37ywgSzfVDfb2CvhyX9Xcc4fsWSpb7Ko1hmL9wCvhXZLYf0GALXQyqGuspM+k8f422HqrjYFE8jeHJjvUY2P4QJK3o7s2ZE+gWqW+HJMzImBfwHG6Xt4k5/wRIAAAAASUVORK5CYII=" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://jhxxdfbovdwjtuoqnwph.supabase.co" crossorigin>
+  <!-- Supabase URL 3_mijoz_client.js orqali ulanadi (eski SQL havolasi olib tashlandi) -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="2_dizayn_style.css?v=5" />
+  <link rel="stylesheet" href="2_dizayn_style.css?v=6" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <!-- MODULE: tryon — yoqish uchun barcha data-module="tryon" elementlarda data-enabled="true" qiling -->
 <style>[data-module="tryon"][data-enabled="false"]{display:none!important}</style>
@@ -154,6 +154,68 @@
     </div>
 
     <h1 id="storeHeading" class="store-heading" data-scroll-scale>CABANI SHOES</h1>
+
+    <!-- ================= 1. GORIZONTAL AYLANUVCHI 3D VITRINA (Depth & Parallax) ================= -->
+    <section id="showcase3dSection" class="showcase3d-section" aria-label="3D Vitrina">
+      <div class="showcase3d-header">
+        <h2 data-i18n="sc3dTitle">Коллекция в фокусе</h2>
+        <p data-i18n="sc3dSub">Вращайте витрину вперёд и назад, выбирайте цвет и смотрите детали.</p>
+      </div>
+
+      <div class="showcase3d-body">
+        <!-- Aylanadigan asosiy vitrina sahnasi -->
+        <div id="showcase3dStage" class="showcase3d-stage" role="region" aria-label="Aylanuvchi vitrina"></div>
+
+        <!-- Tanlangan mahsulotning vertikal chizig'idagi ranglari -->
+        <div id="verticalColorRail" class="vertical-color-rail" aria-label="Ranglar variatsiyasi"></div>
+
+        <!-- Tanlangan mahsulot ma'lumotlari, video va tezkor harakatlar -->
+        <div id="showcase3dMedia" class="showcase3d-media"></div>
+      </div>
+
+      <div class="showcase3d-controls">
+        <button type="button" class="arrow-btn" id="sc3dPrevBtn" aria-label="Oldingi">←</button>
+        <div class="ruler-slider-wrap">
+          <input type="range" id="rulerSlider" min="0" max="10" value="0" step="1" aria-label="Vitrina chizg‘ichi" />
+          <span class="ruler-hint" data-i18n="dragRulerHint">DRAG</span>
+        </div>
+        <button type="button" class="arrow-btn" id="sc3dNextBtn" aria-label="Keyingi">→</button>
+      </div>
+    </section>
+
+    <!-- ================= 2. TO‘PLAMNI YIG‘ING (Oyoq kiyim + Kamar + Portfel/Sumka — Kiyimsiz) ================= -->
+    <section id="homeTryLookSection" class="home-tl-section" aria-label="To‘plamni yig‘ing">
+      <div class="home-tl-main">
+        <div class="home-tl-header">
+          <h2 data-i18n="setTitle">Соберите комплект.</h2>
+          <p data-i18n="setSub">Обувь, ремень, портфель и аксессуары в едином стиле.</p>
+        </div>
+
+        <div id="setCarouselStage" class="set-carousel-stage"></div>
+
+        <div class="set-footer-nav">
+          <div class="nav-group">
+            <button type="button" class="arrow-btn" id="setPrevBtn" aria-label="Oldingi to‘plam">←</button>
+            <div class="counter" id="setCounter">01 / 05</div>
+          </div>
+          <button type="button" class="arrow-btn" id="setNextBtn" aria-label="Keyingi to‘plam">→</button>
+        </div>
+      </div>
+
+      <aside id="setSidebar" class="set-sidebar">
+        <div>
+          <h3 data-i18n="inThisSet">В этом комплекте</h3>
+          <div id="setItemsList" class="set-items-list"></div>
+        </div>
+        <div class="set-sidebar-footer">
+          <div class="set-total-row">
+            <span data-i18n="completeSetTotal">Итого за комплект</span>
+            <strong id="setTotalPrice">0</strong>
+          </div>
+          <button type="button" id="setAddBundleBtn" class="btn-primary set-bag-btn" data-i18n="addSetToBag">Добавить комплект в корзину →</button>
+        </div>
+      </aside>
+    </section>
 
   <section id="heroSliderWrap" class="hero-slider-wrap" aria-label="Aksiyalar" data-scroll-scale>
       <div id="heroTrack" class="hero-track" onscroll="onHeroScroll()"></div>
@@ -478,7 +540,7 @@
           <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
             <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
           </svg>
-          <span data-i18n="orderNowShort">⚡ Заказать в один клик</span>
+          <span data-i18n="orderNowShort">⚡ Заказать в одно нажатие</span>
         </button>
       </div>
     </div>
@@ -770,8 +832,8 @@
       <button class="admin-tab-btn" data-tab="warehouse" onclick="switchAdminTab('warehouse')" type="button">📦 <span data-i18n="admTabWarehouse">Склад</span></button>
       <button class="admin-tab-btn" data-tab="orders" onclick="switchAdminTab('orders')" type="button">🛍 <span data-i18n="admTabOrders">Заказы</span> <span class="u-s37" id="ordersNewCountBadge" style="display:none;margin-left:4px;">0</span></button>
       <button class="admin-tab-btn" data-tab="chat" onclick="switchAdminTab('chat')" type="button">💬 <span id="admTabChatLabel" data-i18n="admTabChat">Чат</span> <span id="adminChatUnreadBadge" style="display:none;">0</span></button>
-      <!-- MODULE: tryon (hozir o‘chirilgan) -->
-<button class="admin-tab-btn" id="admTabBtnLooks" data-tab="looks" onclick="switchAdminTab('looks')" type="button" data-module="tryon" data-enabled="false">✨ <span data-i18n="admTabLooks">Образы</span></button>
+      <!-- ADMIN: Комплекты (Обувь + Ремень + Портфель/Сумка) -->
+      <button class="admin-tab-btn" id="admTabBtnLooks" data-tab="looks" onclick="switchAdminTab('looks')" type="button">✨ <span data-i18n="admTabLooks">Комплекты</span></button>
       <button class="admin-tab-btn" data-tab="discounts" onclick="switchAdminTab('discounts')" type="button">🏷 <span data-i18n="admTabDiscounts">Цены и Скидки</span></button>
       <button class="admin-tab-btn" data-tab="categories" onclick="switchAdminTab('categories')" type="button">📂 <span data-i18n="admTabCategories">Категории</span></button>
       <button class="admin-tab-btn" data-tab="banners" onclick="switchAdminTab('banners')" type="button">📢 <span data-i18n="admTabBanners">Баннеры</span></button>
@@ -800,19 +862,18 @@
         </div>
       </div>
 
-      <!-- TAB: TRY THE LOOK (OUTFITS / SETUPS) -->
-      <!-- MODULE: tryon (hozir o‘chirilgan) -->
-<div id="adm-tab-looks" class="admin-tab-pane" data-module="tryon" data-enabled="false">
+      <!-- TAB: КОМПЛЕКТЫ (Обувь + Ремень + Портфель/Сумка) -->
+      <div id="adm-tab-looks" class="admin-tab-pane">
         <div class="admin-card">
           <div class="admin-card-head">
-            <h3 data-i18n="admLooksSettingsTitle">✨ Настройки Try the Look</h3>
+            <h3 data-i18n="admLooksSettingsTitle">✨ Настройки комплектов (Обувь + Аксессуары)</h3>
           </div>
           <label class="toggle-row">
-            <span data-i18n="admTryLookEnabledLbl">Показывать блок «Try the Look» на сайте</span>
-            <input type="checkbox" id="admTryLookEnabledToggle" onchange="saveTryLookSettings()" />
+            <span data-i18n="admTryLookEnabledLbl">Показывать витрину «Соберите комплект» на сайте</span>
+            <input type="checkbox" id="admTryLookEnabledToggle" checked onchange="saveTryLookSettings()" />
           </label>
           <div class="form-group u-s39" style="max-width:240px;">
-            <label class="form-label" data-i18n="admBundleDiscountLbl" for="admBundleDiscountInput">Скидка за полный образ (%)</label>
+            <label class="form-label" data-i18n="admBundleDiscountLbl" for="admBundleDiscountInput">Скидка за полный комплект (%)</label>
             <input type="number" id="admBundleDiscountInput" class="form-input" min="0" max="70" value="0" placeholder="0" />
           </div>
           <div>
@@ -1421,6 +1482,13 @@
               <label class="form-label" data-i18n="payNoteLbl" for="setPaymentNote">Примечание к оплате</label>
               <textarea id="setPaymentNote" class="form-textarea" placeholder="Переведите сумму и прикрепите чек..."></textarea>
             </div>
+            <div id="ownerExtraCardsWrap" class="form-group">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+                <label class="form-label" style="margin:0;" data-i18n="payExtraCardsLbl">🏦 Дополнительные карты / Банковские счета</label>
+                <button type="button" id="addPaymentCardBtn" class="btn-mini gold" onclick="if(typeof addPaymentAccountRow==='function') addPaymentAccountRow()" data-i18n="pfAddBtn">+ Добавить</button>
+              </div>
+              <div id="paymentCardsList" class="admin-list"></div>
+            </div>
             <button type="button" class="btn-primary" onclick="savePaymentSettings()" data-i18n="save">Сохранить</button>
           </div>
 
@@ -1710,6 +1778,16 @@
       </div>
       <input type="checkbox" id="pfLowStock" style="display:none;" aria-label="Осталось мало" />
 
+      <div class="form-group">
+        <label class="form-label" data-i18n="pfVideoUrlLbl" for="pfVideoUrl">🎬 Ссылка на видео (необязательно, для 3D витрины)</label>
+        <input type="url" id="pfVideoUrl" class="form-input" placeholder="https://.../video.mp4" />
+      </div>
+
+      <label class="toggle-row">
+        <span data-i18n="pfFeatured3dLbl">✨ Показывать в главной 3D витрине</span>
+        <input type="checkbox" id="pfFeatured3d" />
+      </label>
+
       <label class="toggle-row">
         <span data-i18n="admProdCommentsToggle">💬 Разрешить отзывы (комментарии) к этому товару</span>
         <input type="checkbox" id="pfCommentsEnabled" checked />
@@ -1838,6 +1916,20 @@
   <!-- ================= CART BAG FLY ANIMATION LAYER ================= -->
   <div id="cabaniBagAnimLayer" class="cabani-bag-layer" aria-hidden="true" data-bag-layer></div>
 
+  <!-- ================= CABANI PAPER SHOPPING BAG FX ================= -->
+  <div id="cabaniBagFx" class="cabani-bag-fx" aria-hidden="true">
+    <div class="cabani-paper-bag">
+      <svg class="bag-svg" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="bag-handle-path" d="M38 42V26C38 14 48 6 60 6C72 6 82 14 82 26V42" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <rect class="bag-body-rect" x="14" y="38" width="92" height="94" rx="8" fill="#F5F1E8" stroke="#1E293B" stroke-width="2.5"/>
+        <path d="M14 54H106" stroke="#D4AF37" stroke-width="1.5" stroke-opacity="0.6"/>
+        <text x="60" y="92" text-anchor="middle" fill="#092240" font-family="Playfair Display, serif" font-weight="700" font-size="16" letter-spacing="2.5">CABANI</text>
+        <text x="60" y="106" text-anchor="middle" fill="#9A742B" font-family="Inter, sans-serif" font-weight="600" font-size="6.5" letter-spacing="2">SHOES</text>
+      </svg>
+    </div>
+    <img id="flyingItemGhost" class="flying-item-ghost" src="" alt="" />
+  </div>
+
   <!-- ================= TOAST ================= -->
   <div id="toast" class="toast" role="status" aria-live="polite" data-safe="bottom"></div>
 
@@ -1924,7 +2016,6 @@
 
 <!-- ================= SCRIPTS ================= -->
   <script src="3_mijoz_client.js?v=6" defer></script>
-  <script src="4_admin_panel.js?v=5" defer></script>
-  <script src="5_admin_tolov.js?v=1" defer></script>
+  <script src="4_admin_panel.js?v=6" defer></script>
 </body>
 </html>

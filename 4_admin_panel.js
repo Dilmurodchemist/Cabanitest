@@ -44,6 +44,8 @@ async function closeAdminPanel() {
   applySiteSettingsLinks();
   renderPromoBanner();
   renderHeroSlider();
+  if (typeof renderHero3DShowcase === 'function') renderHero3DShowcase();
+  if (typeof renderHomeTryLookCarousel === 'function') renderHomeTryLookCarousel();
   renderCategories();
   renderProducts();
   renderRecentlyViewed();
@@ -61,6 +63,7 @@ function switchAdminTab(tabName) {
   document.querySelectorAll('.admin-tab-pane').forEach(p => p.classList.toggle('active', p.id === `adm-tab-${tabName}`));
 
   if (tabName === 'orders' && typeof window.loadAdminOrders === 'function') window.loadAdminOrders();
+  if (tabName === 'looks' && typeof window.loadAdminTryLooks === 'function') window.loadAdminTryLooks();
   if (tabName === 'discounts') loadAdminHistory();
   if (tabName === 'trash') renderAdminTrash();
   if (tabName === 'comments' && typeof window.loadAdminComments === 'function') window.loadAdminComments();
@@ -306,6 +309,7 @@ function renderPfMediaPreview() {
       <button type="button" class="media-prev-del" onclick="removePfMedia(${i})">✕</button>
       <div class="media-prev-order">${i > 0 ? `<button type="button" onclick="movePfMedia(${i},-1)">‹</button>` : ''}${i < state.pfMediaList.length - 1 ? `<button type="button" onclick="movePfMedia(${i},1)">›</button>` : ''}</div>
     </div>`).join('');
+  if (typeof renderPfLive3dPreview === 'function') renderPfLive3dPreview();
 }
 async function removePfMedia(idx) { const r = state.pfMediaList.splice(idx, 1); renderPfMediaPreview(); await deleteMediaFromStorage(r); }
 function movePfMedia(idx, dir) { const tg = idx + dir; if (tg < 0 || tg >= state.pfMediaList.length) return; [state.pfMediaList[idx], state.pfMediaList[tg]] = [state.pfMediaList[tg], state.pfMediaList[idx]]; renderPfMediaPreview(); }
@@ -405,6 +409,7 @@ function renderPfColorsList() {
 
     return `<div class="color-builder-card"><div class="color-builder-head"><div style="display:flex;align-items:center;gap:8px;"><span class="color-swatch-inline" style="width:20px;height:20px;background:${escapeHtml(c.hex)};"></span><strong>${escapeHtml(getColorName(c))}</strong></div><div style="display:flex;gap:6px;"><button type="button" class="btn-mini ${c.marketing_low_stock ? 'gold' : ''}" onclick="toggleColorMarketingFlag(${cIdx})">🔥 ${c.marketing_low_stock ? lowOn : lowOff}</button><button type="button" class="btn-mini danger" onclick="removePfColor(${cIdx})">🗑</button></div></div><div><div class="form-hint" style="margin-bottom:5px;">${photoHint}</div><div class="cb-media-strip">${photosHtml}<label class="cb-add-photo-btn"><span style="font-size:18px;">📷</span><span>${addPhotoTxt}</span><input type="file" accept="image/*" multiple style="display:none;" onchange="handleColorPhotoUpload(${cIdx},this.files)" /></label></div></div>${stockHtml}</div>`;
   }).join('');
+  if (typeof renderPfLive3dPreview === 'function') renderPfLive3dPreview();
 }
 
 // ================= 4. SPECS PICKER & PRODUCT FORM OPEN / SAVE / DELETE =================
@@ -460,7 +465,7 @@ function openProductFormModal(prodId = null) {
   setV('pfArticle', p?.article); setV('pfCostPrice', p?.cost_price); setV('pfPrice', p?.price); setV('pfOldPrice', p?.old_price);
   setV('pfDiscountPct', p?.discount_percent || 0); setC('pfMarketing', p?.is_marketing_discount);
   setV('pfDescRu', p?.desc_ru); setV('pfDescUz', p?.desc_uz); setV('pfDescEn', p?.desc_en);
-  setC('pfIsActive', p ? p.is_active !== false : true); setC('pfCommentsEnabled', p ? p.comments_enabled !== false : true);
+  setC('pfIsActive', p ? p.is_active !== false : true); setC('pfCommentsEnabled', p ? p.comments_enabled !== false : true); setC('pfFeatured3d', !!p?.featured_3d); setV('pfVideoUrl', p?.video_url || '');
   let mVal = p ? (p.low_stock_mode || (p.low_stock ? 'manual' : 'auto_countdown')) : 'auto_countdown';
   if (mVal === 'auto_10') mVal = 'auto_badge'; if (mVal === 'countdown_10') mVal = 'auto_countdown';
   setV('pfLowStockMode', mVal); setV('pfLowStockThreshold', p?.low_stock_threshold || 10);
@@ -592,7 +597,10 @@ async function saveProductFromForm() {
     low_stock_mode: lowMode, low_stock_threshold: Math.max(1, Number(document.getElementById('pfLowStockThreshold')?.value) || 10),
     low_stock: lowMode === 'manual',
     desc_ru: (document.getElementById('pfDescRu')?.value || '').trim(), desc_uz: (document.getElementById('pfDescUz')?.value || '').trim(), desc_en: (document.getElementById('pfDescEn')?.value || '').trim(),
-    is_active: !!document.getElementById('pfIsActive')?.checked, media: generalMedia
+    is_active: !!document.getElementById('pfIsActive')?.checked,
+    featured_3d: !!document.getElementById('pfFeatured3d')?.checked,
+    video_url: (document.getElementById('pfVideoUrl')?.value || '').trim() || null,
+    media: generalMedia
   };
 
   const extraData = {
@@ -2289,6 +2297,12 @@ function populateSettingsForm() {
   setV('setInstagram', state.settings.instagram_url || 'https://instagram.com/cabanishoes.uz');
   setV('setDefaultTheme', state.settings.default_theme || 'light');
   setV('setWhatsapp', state.settings.whatsapp_url || '');
+  setV('setPaymentMode', state.settings.payment_mode || 'telegram');
+  setV('setPaymentCardNumber', state.settings.payment_card_number || '');
+  setV('setPaymentCardHolder', state.settings.payment_card_holder || '');
+  setV('setPaymentNote', state.settings.payment_note || '');
+  setV('setR2WorkerUrl', state.settings.r2_worker_url || '');
+  if (typeof renderPaymentCardsList === 'function') renderPaymentCardsList();
   Object.assign(dState, { draftDesign: state.settings.design_template || 'signature', draftHeader: state.settings.header_bg || '#092240', draftAccent: state.settings.accent_color || 'auto', draftRadius: state.settings.card_radius || 'classic' });
   renderOwnerDesignCard();
 }
@@ -2501,6 +2515,312 @@ function renderGlossaryList() {
 
 registerV31Interval('bannerHealScan', scanAndHealBrokenBanners, 1500);
 
+
+
+// ============================================================================
+// CABANI SHOES v6 — LIVE 3D PARALLAX PREVIEW, SETS MANAGER & PAYMENT SETTINGS
+// ============================================================================
+
+// ---- A. LIVE 3D / PARALLAX PREVIEW IN PRODUCT FORM (#pfLive3dPreviewCard) ----
+let pfPreviewActiveIdx = 0;
+
+function renderPfLive3dPreview() {
+  const box = document.getElementById('pfLive3dPreviewCard');
+  if (!box) return;
+
+  const slides = [];
+  (state.pfColors || []).forEach(c => {
+    const g0 = Array.isArray(c.gallery) && c.gallery[0] ? (typeof c.gallery[0] === 'string' ? c.gallery[0] : c.gallery[0].url) : '';
+    if (g0) slides.push({ url: g0, label: getColorName(c) || c.ru || 'Цвет', hex: c.hex || '#111' });
+  });
+  (state.pfMediaList || []).forEach((m, idx) => {
+    if (m && m.type === 'image' && m.url && !slides.some(s => s.url === m.url)) {
+      slides.push({ url: m.url, label: `#${idx + 1}`, hex: '#B89146' });
+    }
+  });
+
+  if (!slides.length) {
+    box.style.display = 'none';
+    box.innerHTML = '';
+    return;
+  }
+
+  if (pfPreviewActiveIdx >= slides.length) pfPreviewActiveIdx = 0;
+  box.style.display = 'flex';
+
+  const len = slides.length;
+  const items = [];
+  if (len === 1) {
+    items.push({ s: slides[0], pos: 'center', idx: 0 });
+  } else if (len === 2) {
+    items.push({ s: slides[pfPreviewActiveIdx], pos: 'center', idx: pfPreviewActiveIdx });
+    const rightIdx = (pfPreviewActiveIdx + 1) % len;
+    items.push({ s: slides[rightIdx], pos: 'right', idx: rightIdx });
+  } else {
+    const leftIdx = (pfPreviewActiveIdx - 1 + len) % len;
+    const rightIdx = (pfPreviewActiveIdx + 1) % len;
+    items.push({ s: slides[leftIdx], pos: 'left', idx: leftIdx });
+    items.push({ s: slides[pfPreviewActiveIdx], pos: 'center', idx: pfPreviewActiveIdx });
+    items.push({ s: slides[rightIdx], pos: 'right', idx: rightIdx });
+  }
+
+  const hdrTxt = admMsg('✨ 3D / Параллакс превью витрины (нажмите на боковое фото)', '✨ 3D / Parallaks vitrina ko‘rinishi (yon rasmni bosing)', '✨ Live 3D / Parallax Vitrine Preview (tap side photo)');
+  box.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--gold-text);">
+      <span>${hdrTxt}</span>
+      <span>${pfPreviewActiveIdx + 1} / ${len}</span>
+    </div>
+    <div class="detail-depth-colors">
+      ${items.map(it => `
+        <button type="button" class="depth-color-item ${it.pos}" onclick="pfSelectPreviewSlide(${it.idx})">
+          <img src="${escapeHtml(it.s.url)}" alt="${escapeHtml(it.s.label)}" />
+          <span class="depth-color-label">${escapeHtml(it.s.label)}</span>
+        </button>`).join('')}
+    </div>`;
+}
+
+function pfSelectPreviewSlide(idx) {
+  pfPreviewActiveIdx = idx;
+  renderPfLive3dPreview();
+}
+
+// ---- B. SETS MANAGER (Комплекты: Обувь + Ремень + Портфель/Сумка) ----
+let tlAdminSlots = [];
+
+async function saveTryLookSettings() {
+  const enabled = !!document.getElementById('admTryLookEnabledToggle')?.checked;
+  const disc = Math.max(0, Math.min(70, parseInt(document.getElementById('admBundleDiscountInput')?.value, 10) || 0));
+  const { error } = await db.from('site_settings').upsert([{ id: 1, try_look_enabled: enabled, bundle_discount_percent: disc }]);
+  if (error) { showToast('❌ ' + error.message); return; }
+  state.settings.try_look_enabled = enabled;
+  state.settings.bundle_discount_percent = disc;
+  showToast(t('savedSuccess'));
+}
+
+async function loadAdminTryLooks() {
+  const tgl = document.getElementById('admTryLookEnabledToggle');
+  if (tgl) tgl.checked = state.settings?.try_look_enabled !== false;
+  const dInp = document.getElementById('admBundleDiscountInput');
+  if (dInp) dInp.value = Number(state.settings?.bundle_discount_percent || 0);
+
+  const catSel = document.getElementById('tlFormCategory');
+  if (catSel) {
+    catSel.innerHTML = `<option value="">— ${t('all')} —</option>` + (state.categories || []).map(c => `<option value="${c.id}">${escapeHtml(getLoc(c, 'name'))}</option>`).join('');
+  }
+
+  try {
+    const { data } = await db.from('try_looks').select('*').order('created_at', { ascending: false });
+    if (Array.isArray(data)) state.tryLooks = data;
+  } catch (_) {}
+
+  renderAdminTryLooksList();
+  renderTryLookSlotsBuilder();
+}
+
+function addTryLookSlotRow(prodId = '', slot = 'shoes') {
+  tlAdminSlots.push({ product_id: prodId, slot });
+  renderTryLookSlotsBuilder();
+}
+
+function removeTryLookSlotRow(idx) {
+  tlAdminSlots.splice(idx, 1);
+  renderTryLookSlotsBuilder();
+}
+
+function renderTryLookSlotsBuilder() {
+  const mount = document.getElementById('tlSlotItemsBuilder');
+  if (!mount) return;
+  const prods = (state.allProducts && state.allProducts.length > 0) ? state.allProducts : (window.DEMO_PRODUCTS || []);
+  if (!tlAdminSlots.length) {
+    mount.innerHTML = `<p class="form-hint">${admMsg('Нажмите «+ Добавить позицию», чтобы выбрать обувь, ремень и портфель.', 'Oyoq kiyim, kamar va portfel tanlash uchun «+ Добавить позицию» ni bosing.', 'Click "+ Add item" to attach footwear, belt, and bag.')}</p>`;
+    return;
+  }
+  mount.innerHTML = tlAdminSlots.map((row, idx) => `
+    <div class="admin-item-row" style="padding:8px 10px;">
+      <select class="form-select" style="flex:1.4;min-width:160px;" onchange="tlAdminSlots[${idx}].product_id=this.value">
+        <option value="">— ${admMsg('Выберите товар', 'Mahsulotni tanlang', 'Select product')} —</option>
+        ${prods.map(p => `<option value="${escapeHtml(p.id)}" ${String(row.product_id) === String(p.id) ? 'selected' : ''}>${escapeHtml(getLoc(p, 'name'))} (${formatPrice(p.price)})</option>`).join('')}
+      </select>
+      <select class="form-select" style="flex:0.7;min-width:110px;" onchange="tlAdminSlots[${idx}].slot=this.value">
+        <option value="shoes" ${row.slot === 'shoes' ? 'selected' : ''}>👟 ${admMsg('Обувь', 'Oyoq kiyim', 'Shoes')}</option>
+        <option value="belt" ${row.slot === 'belt' ? 'selected' : ''}>🪢 ${admMsg('Ремень', 'Kamar', 'Belt')}</option>
+        <option value="bag" ${row.slot === 'bag' ? 'selected' : ''}>💼 ${admMsg('Портфель / Сумка', 'Portfel / Sumka', 'Bag')}</option>
+        <option value="wallet" ${row.slot === 'wallet' ? 'selected' : ''}>👛 ${admMsg('Кошелёк / Аксессуар', 'Hamyon / Aksessuar', 'Accessory')}</option>
+      </select>
+      <button type="button" class="btn-mini danger" onclick="removeTryLookSlotRow(${idx})">✕</button>
+    </div>`).join('');
+}
+
+function resetTryLookAdminForm() {
+  ['tlFormId', 'tlFormTitleRu', 'tlFormTitleUz', 'tlFormTitleEn'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  const ord = document.getElementById('tlFormSortOrder'); if (ord) ord.value = '1';
+  const act = document.getElementById('tlFormIsActive'); if (act) act.checked = true;
+  tlAdminSlots = [];
+  renderTryLookSlotsBuilder();
+}
+
+function editAdminTryLook(id) {
+  const lk = (state.tryLooks || []).find(x => String(x.id) === String(id));
+  if (!lk) return;
+  const setV = (i, v) => { const el = document.getElementById(i); if (el) el.value = v ?? ''; };
+  setV('tlFormId', lk.id);
+  setV('tlFormTitleRu', lk.title_ru || lk.title || '');
+  setV('tlFormTitleUz', lk.title_uz || '');
+  setV('tlFormTitleEn', lk.title_en || '');
+  setV('tlFormGender', lk.gender || 'men');
+  setV('tlFormCategory', lk.category_id || '');
+  setV('tlFormSortOrder', lk.sort_order || 1);
+  const act = document.getElementById('tlFormIsActive'); if (act) act.checked = lk.is_active !== false;
+  tlAdminSlots = Array.isArray(lk.items) ? lk.items.map(it => ({ product_id: it.product_id || it.id || '', slot: it.slot || 'accessory' })) : [];
+  renderTryLookSlotsBuilder();
+}
+
+async function saveTryLookFromAdmin() {
+  const id = (document.getElementById('tlFormId')?.value || '').trim();
+  const title_ru = (document.getElementById('tlFormTitleRu')?.value || '').trim();
+  const title_uz = (document.getElementById('tlFormTitleUz')?.value || '').trim() || title_ru;
+  const title_en = (document.getElementById('tlFormTitleEn')?.value || '').trim() || title_ru;
+  if (!title_ru) { showToast(admMsg('Введите название комплекта', 'To‘plam nomini kiriting', 'Enter set title')); return; }
+  const cleanItems = tlAdminSlots.filter(x => x.product_id);
+  if (!cleanItems.length) { showToast(admMsg('Добавьте хотя бы 1 товар в комплект', 'Kamida 1 ta mahsulot qo‘shing', 'Add at least 1 item')); return; }
+
+  const prods = [...(state.allProducts || []), ...(window.DEMO_PRODUCTS || [])];
+  const firstProd = prods.find(p => String(p.id) === String(cleanItems[0].product_id));
+  const cover_image = firstProd ? getExactColorPhotoUrl(firstProd, null, null) : '';
+
+  const payload = {
+    title_ru, title_uz, title_en,
+    gender: document.getElementById('tlFormGender')?.value || 'men',
+    category_id: document.getElementById('tlFormCategory')?.value || null,
+    sort_order: parseInt(document.getElementById('tlFormSortOrder')?.value, 10) || 1,
+    is_active: !!document.getElementById('tlFormIsActive')?.checked,
+    cover_image,
+    items: cleanItems
+  };
+
+  try {
+    const res = id ? await db.from('try_looks').update(payload).eq('id', id) : await db.from('try_looks').insert([payload]);
+    if (res.error) throw res.error;
+    resetTryLookAdminForm();
+    await loadAdminTryLooks();
+    showToast(t('savedSuccess'));
+  } catch (err) {
+    showToast('❌ ' + (err.message || err));
+  }
+}
+
+async function deleteAdminTryLook(id) {
+  if (!confirm(admMsg('Удалить этот комплект?', 'Ushbu to‘plamni o‘chirasizmi?', 'Delete this set?'))) return;
+  await db.from('try_looks').delete().eq('id', id);
+  await loadAdminTryLooks();
+  showToast(t('deletedSuccess'));
+}
+
+function renderAdminTryLooksList() {
+  const mount = document.getElementById('adminTryLooksList');
+  if (!mount) return;
+  const list = state.tryLooks || [];
+  if (!list.length) {
+    mount.innerHTML = `<p class="form-hint" style="text-align:center;padding:16px;">${admMsg('Пока нет комплектов в базе (на сайте показаны 5 демо-комплектов).', 'Bazaga hali to‘plam qo‘shilmagan (saytda 5 ta demo to‘plam ko‘rinmoqda).', 'No saved sets yet (5 demo sets shown on storefront).')}</p>`;
+    return;
+  }
+  mount.innerHTML = list.map(lk => `
+    <div class="admin-item-row" style="opacity:${lk.is_active === false ? '0.55' : '1'};">
+      ${lk.cover_image ? `<div class="admin-item-thumb"><img src="${escapeHtml(lk.cover_image)}" alt="" /></div>` : ''}
+      <div class="admin-item-info">
+        <div class="admin-item-title">${escapeHtml(getLoc(lk, 'title') || lk.title_ru || 'Set')}</div>
+        <div class="admin-item-sub">${Array.isArray(lk.items) ? lk.items.length : 0} ${admMsg('поз.', 'ta mahsulot', 'items')}</div>
+      </div>
+      <div class="admin-item-actions">
+        <button type="button" class="btn-mini" onclick="editAdminTryLook('${escapeHtml(lk.id)}')">✏️</button>
+        <button type="button" class="btn-mini danger" onclick="deleteAdminTryLook('${escapeHtml(lk.id)}')">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+// ---- C. PAYMENT SETTINGS (MULTI-CARD / BANK ACCOUNT) & R2 SETTINGS ----
+function getExtraPaymentCards() {
+  let raw = state.settings?.payment_extra_cards;
+  if (typeof raw === 'string') { try { raw = JSON.parse(raw); } catch (_) { raw = []; } }
+  return Array.isArray(raw) ? raw : [];
+}
+
+function renderPaymentCardsList() {
+  const mount = document.getElementById('paymentCardsList');
+  if (!mount) return;
+  const list = getExtraPaymentCards();
+  if (!list.length) {
+    mount.innerHTML = `<p class="form-hint" style="margin:0;">${admMsg('Дополнительные карты не добавлены.', 'Qo‘shimcha kartalar qo‘shilmagan.', 'No extra cards added.')}</p>`;
+    return;
+  }
+  mount.innerHTML = list.map((c, idx) => `
+    <div class="admin-item-row" style="padding:8px 10px;">
+      <div class="admin-item-info">
+        <div class="admin-item-title">💳 ${escapeHtml(c.number || '—')}</div>
+        <div class="admin-item-sub">${escapeHtml(c.holder || '')} ${c.bank ? `• ${escapeHtml(c.bank)}` : ''}</div>
+      </div>
+      <div class="admin-item-actions">
+        <button type="button" class="btn-mini gold" onclick="activateExtraPaymentCard(${idx})">${admMsg('Сделать основной', 'Asosiy qilish', 'Set Active')}</button>
+        <button type="button" class="btn-mini danger" onclick="removeExtraPaymentCard(${idx})">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+function addPaymentAccountRow() {
+  const num = prompt(admMsg('Введите номер карты (16 цифр) или р/с (20 цифр):', 'Karta raqami (16) yoki bank hisob raqamini (20) kiriting:', 'Enter card (16 digits) or bank account (20 digits):'));
+  if (!num || !num.trim()) return;
+  const holder = prompt(admMsg('Владелец карты / Организация:', 'Karta egasi / Tashkilot:', 'Cardholder / Organization:'), 'CABANI SHOES') || '';
+  const bank = prompt(admMsg('Банк / Тип (Uzcard, Humo, Kapitalbank):', 'Bank / Turi (Uzcard, Humo, Kapitalbank):', 'Bank / Type (Uzcard, Humo):'), 'Uzcard') || '';
+  const list = getExtraPaymentCards();
+  list.push({ number: num.trim(), holder: holder.trim(), bank: bank.trim() });
+  state.settings.payment_extra_cards = list;
+  renderPaymentCardsList();
+  showToast(admMsg('Добавлено! Нажмите «Сохранить» ниже.', 'Qo‘shildi! Pastdagi «Saqlash» tugmasini bosing.', 'Added! Click Save below.'));
+}
+
+function activateExtraPaymentCard(idx) {
+  const list = getExtraPaymentCards();
+  const c = list[idx];
+  if (!c) return;
+  const nEl = document.getElementById('setPaymentCardNumber');
+  const hEl = document.getElementById('setPaymentCardHolder');
+  if (nEl) nEl.value = c.number || '';
+  if (hEl) hEl.value = c.holder || '';
+  showToast(admMsg('Выбрано основной картой! Нажмите «Сохранить».', 'Asosiy karta sifatida tanlandi! «Saqlash» ni bosing.', 'Selected as primary! Click Save.'));
+}
+
+function removeExtraPaymentCard(idx) {
+  const list = getExtraPaymentCards();
+  list.splice(idx, 1);
+  state.settings.payment_extra_cards = list;
+  renderPaymentCardsList();
+}
+
+async function savePaymentSettings() {
+  if (state.adminRole !== 'owner') return;
+  const payload = {
+    id: 1,
+    payment_mode: document.getElementById('setPaymentMode')?.value || 'telegram',
+    payment_card_number: (document.getElementById('setPaymentCardNumber')?.value || '').trim(),
+    payment_card_holder: (document.getElementById('setPaymentCardHolder')?.value || '').trim(),
+    payment_note: (document.getElementById('setPaymentNote')?.value || '').trim(),
+    payment_extra_cards: getExtraPaymentCards()
+  };
+  const { error } = await db.from('site_settings').upsert([payload]);
+  if (error) { showToast('❌ ' + error.message); return; }
+  state.settings = { ...state.settings, ...payload };
+  showToast(t('savedSuccess'));
+}
+
+async function saveR2Settings() {
+  if (state.adminRole !== 'owner') return;
+  const url = (document.getElementById('setR2WorkerUrl')?.value || '').trim();
+  const { error } = await db.from('site_settings').upsert([{ id: 1, r2_worker_url: url }]);
+  if (error) { showToast('❌ ' + error.message); return; }
+  state.settings.r2_worker_url = url;
+  showToast(t('savedSuccess'));
+}
+
 Object.assign(window, {
   openAdminPanel, closeAdminPanel, logoutAdmin, switchAdminTab, renderAllAdminViews, renderAdminStats, populateAdminDropdowns,
   renderAdminProducts, getPfProductType, setPfProductType, syncPfSectionFieldsVisibility, renderPfCategoriesPicker, togglePfCategory,
@@ -2525,5 +2845,7 @@ Object.assign(window, {
   loadManagedAdmins, renderManagedAdmins, generateAdminCredentials, copyAdminCredentials, editManagedAdmin, resetAdminManageForm, toggleManagedAdminActive, saveManagedAdmin, deleteManagedAdmin,
   renderOwnerDesignCard, ownerPickDesignDraft, ownerPickHeaderDraft, ownerPickAccentDraft, ownerPickRadiusDraft, saveOwnerDesignDefaults,
   populateSettingsForm, saveSiteSettings, saveBotSecrets, testTelegramBot, applyAdminDynamicLocale,
+  renderPfLive3dPreview, pfSelectPreviewSlide, saveTryLookSettings, loadAdminTryLooks, addTryLookSlotRow, removeTryLookSlotRow, renderTryLookSlotsBuilder, resetTryLookAdminForm, editAdminTryLook, saveTryLookFromAdmin, deleteAdminTryLook, renderAdminTryLooksList,
+  renderPaymentCardsList, addPaymentAccountRow, activateExtraPaymentCard, removeExtraPaymentCard, savePaymentSettings, saveR2Settings,
   previewGlossaryTranslation, saveGlossaryItem, resetGlossaryForm, editGlossaryItem, deleteGlossaryItem, renderGlossaryList, updateGlossaryBadge
 });
