@@ -1858,3 +1858,33 @@
     });
   })();
 </script>
+
+<script>
+  window.__cabaniErrs = [];
+  window.addEventListener('error', function (e) {
+    window.__cabaniErrs.push('ERR: ' + (e.message || 'unknown') + ' @ ' + (e.filename || '') + ':' + (e.lineno || ''));
+    renderCabaniDiag();
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    window.__cabaniErrs.push('PROMISE: ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
+    renderCabaniDiag();
+  });
+  function renderCabaniDiag() {
+    var box = document.getElementById('__cabaniDiag');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = '__cabaniDiag';
+      box.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#111;color:#fff;border:2px solid #D4AF37;border-radius:12px;padding:10px 12px;font:12px/1.45 monospace;max-height:55vh;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.6);';
+      document.body.appendChild(box);
+    }
+    var rows = [
+      'Supabase CDN: ' + (window.supabase ? '✅ OK' : '❌ YOQ'),
+      '3_mijoz_client.js (setLanguage): ' + (typeof window.setLanguage === 'function' ? '✅ OK' : '❌ ISHLAMADI'),
+      '4_admin_panel.js (openAdminPanel): ' + (typeof window.openAdminPanel === 'function' ? '✅ OK' : '❌ ISHLAMADI'),
+      'state.products: ' + (window.state && window.state.products ? window.state.products.length : 'yoq')
+    ];
+    if (window.__cabaniErrs.length) rows.push('--- XATOLAR ---', window.__cabaniErrs.join('\n'));
+    box.innerHTML = '<div style="display:flex;justify-content:space-between;margin-bottom:4px;"><b style="color:#D4AF37;">CABANI DIAGNOSTIKA</b><button onclick="this.parentNode.parentNode.remove()" style="background:#C93B3B;color:#fff;border:none;border-radius:6px;padding:2px 8px;">X</button></div><pre style="white-space:pre-wrap;margin:0;">' + rows.join('\n') + '</pre>';
+  }
+  setTimeout(renderCabaniDiag, 2500);
+</script>
