@@ -8,6 +8,7 @@ const SUPABASE_KEY = 'sb_publishable_GyKKZNpqIuqHhV0wRO1D4Q_wadHdK1u';
 const STORAGE_BUCKET = 'cabani-media';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+const FEATURES = { tryon: false };
 const ALL_SIZES = [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46];
 const ACC_SIZES_PRESET = ['S', 'M', 'L', 'XL', '95', '100', '105', '110', '115', '120', '125', '130'];
 const CHAT_REACTIONS = ['👍', '❤️', '🔥', '👌', '🙏'];
@@ -148,313 +149,24 @@ const RADIUS_PRESETS = [
   { id: 'soft', px: '22px', label: { uz: 'Yumshoq', ru: 'Мягкие', en: 'Soft' } }
 ];
 
-const DEMO_PRODUCTS = [
-  {
-    id: 'demo-1', article: 'DEMO-01',
-    name_ru: '[DEMO] Cabani Classic Oxford Кожа', name_uz: '[DEMO] Cabani Classic Oxford Charm', name_en: '[DEMO] Cabani Classic Oxford Leather',
-    desc_ru: 'Демо-товар. Натуральная телячья кожа премиум-класса, дышащая анатомическая стелька.',
-    desc_uz: 'Demo-tovar. Premium tabiiy buzoq charmi, nafas oluvchi anatomik patak.',
-    desc_en: 'Demo item. Premium calfskin leather with breathable anatomical insole.',
-    category_id: null, _demoCatNameRu: 'Туфли', _demoCatNameUz: 'Tuflilar', _demoCatNameEn: 'Dress Shoes',
-    price: 680000, old_price: 850000, discount_percent: 20, sizes: [39, 40, 41, 42, 43, 44], low_stock: true,
-    colors: [
-      { id: 'demo1_c1', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo1_c2', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo1_c3', hex: '#1B365D', ru: 'Тёмно-синий', uz: 'To‘q ko‘k', en: 'Navy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85' },
-      { type: 'image', url: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-2', article: 'DEMO-02',
-    name_ru: '[DEMO] Cabani Milano Лоферы Замша', name_uz: '[DEMO] Cabani Milano Zamsha Loafer', name_en: '[DEMO] Cabani Milano Suede Loafers',
-    desc_ru: 'Демо-товар. Мягкая итальянская замша, гибкая подошва для комфортной ходьбы.',
-    desc_uz: 'Demo-tovar. Yumshoq italyan zamshasi, qulay yurish uchun egiluvchan taglik.',
-    desc_en: 'Demo item. Soft Italian suede with flexible comfort sole.',
-    category_id: null, _demoCatNameRu: 'Лоферы', _demoCatNameUz: 'Loaferlar', _demoCatNameEn: 'Loafers',
-    price: 720000, old_price: 900000, discount_percent: 20, sizes: [40, 41, 42, 43, 44], low_stock: false,
-    colors: [
-      { id: 'demo2_c1', hex: '#C68B59', ru: 'Рыжий / Кэмел', uz: 'Och jigarrang', en: 'Camel', in_stock: true, gallery: ['https://images.unsplash.com/photo-1582897085656-c636d006a246?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo2_c2', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo2_c3', hex: '#D8C3A5', ru: 'Бежевый', uz: 'Bej', en: 'Beige', in_stock: true, gallery: ['https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1582897085656-c636d006a246?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date(Date.now() - 3600000).toISOString()
-  },
-  {
-    id: 'demo-3', article: 'DEMO-03',
-    name_ru: '[DEMO] Cabani Air Sport Кроссовки', name_uz: '[DEMO] Cabani Air Sport Krossovka', name_en: '[DEMO] Cabani Air Sport Sneakers',
-    desc_ru: 'Демо-товар. Лёгкие дышащие кроссовки с амортизацией EVA на каждый день.',
-    desc_uz: 'Demo-tovar. Har kungi kiyish uchun yengil, nafas oluvchi EVA taglikli krossovka.',
-    desc_en: 'Demo item. Lightweight breathable everyday sneakers with EVA cushioning.',
-    category_id: null, _demoCatNameRu: 'Кроссовки', _demoCatNameUz: 'Krossovkalar', _demoCatNameEn: 'Sneakers',
-    price: 590000, old_price: 740000, discount_percent: 20, sizes: [39, 40, 41, 42, 43, 44, 45], low_stock: true,
-    colors: [
-      { id: 'demo3_c1', hex: '#FFFFFF', ru: 'Белый', uz: 'Oq', en: 'White', in_stock: true, gallery: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo3_c2', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo3_c3', hex: '#7D8491', ru: 'Серый', uz: 'Kulrang', en: 'Grey', in_stock: true, gallery: ['https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date(Date.now() - 7200000).toISOString()
-  },
-  {
-    id: 'demo-4', article: 'DEMO-04',
-    name_ru: '[DEMO] Cabani Chelsea Премиум Ботинки', name_uz: '[DEMO] Cabani Chelsea Premium Botinka', name_en: '[DEMO] Cabani Chelsea Premium Boots',
-    desc_ru: 'Демо-товар. Классические челси с эластичными вставками, водоотталкивающая кожа.',
-    desc_uz: 'Demo-tovar. Elastik qo‘shimchali klassik chelsi botinka, suv o‘tkazmas charm.',
-    desc_en: 'Demo item. Classic Chelsea boots with water-resistant leather.',
-    category_id: null, _demoCatNameRu: 'Ботинки', _demoCatNameUz: 'Botinkalar', _demoCatNameEn: 'Boots',
-    price: 890000, old_price: 1100000, discount_percent: 19, sizes: [40, 41, 42, 43, 44], low_stock: false,
-    colors: [
-      { id: 'demo4_c1', hex: '#3B2314', ru: 'Тёмно-коричневый', uz: 'To‘q jigarrang', en: 'Dark Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo4_c2', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo4_c3', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date(Date.now() - 10800000).toISOString()
-  },
-  {
-    id: 'demo-5', article: 'DEMO-05',
-    name_ru: '[DEMO] Cabani Comfort Мокасины', name_uz: '[DEMO] Cabani Comfort Mokasin', name_en: '[DEMO] Cabani Comfort Moccasins',
-    desc_ru: 'Демо-товар. Ультрамягкие кожаные мокасины без шнуровки для города и авто.',
-    desc_uz: 'Demo-tovar. Shahar va avtomobil uchun bog‘ichsiz juda yumshoq charm mokasin.',
-    desc_en: 'Demo item. Ultra-soft slip-on leather driving moccasins.',
-    category_id: null, _demoCatNameRu: 'Мокасины', _demoCatNameUz: 'Mokasinlar', _demoCatNameEn: 'Moccasins',
-    price: 540000, old_price: null, discount_percent: 0, sizes: [39, 40, 41, 42, 43, 44], low_stock: false,
-    colors: [
-      { id: 'demo5_c1', hex: '#1B365D', ru: 'Тёмно-синий', uz: 'To‘q ko‘k', en: 'Navy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo5_c2', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo5_c3', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date(Date.now() - 14400000).toISOString()
-  },
-  {
-    id: 'demo-6', article: 'DEMO-06',
-    name_ru: '[DEMO] Cabani Derby Классик Туфли', name_uz: '[DEMO] Cabani Derby Klassik Tufli', name_en: '[DEMO] Cabani Derby Classic Shoes',
-    desc_ru: 'Демо-товар. Строгие дерби из гладкой телячьей кожи, производство Турция.',
-    desc_uz: 'Demo-tovar. Silliq buzoq charmidan klassik derbi tufli, Turkiya ishlab chiqarishi.',
-    desc_en: 'Demo item. Formal smooth calfskin Derby shoes, Made in Turkey.',
-    category_id: null, _demoCatNameRu: 'Туфли', _demoCatNameUz: 'Tuflilar', _demoCatNameEn: 'Dress Shoes',
-    price: 760000, old_price: 950000, discount_percent: 20, sizes: [40, 41, 42, 43, 44, 45], low_stock: true,
-    colors: [
-      { id: 'demo6_c1', hex: '#7A1C1C', ru: 'Бордовый', uz: 'Bordo', en: 'Burgundy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo6_c2', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo6_c3', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1582897085656-c636d006a246?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date(Date.now() - 18000000).toISOString()
-  },
-  {
-    id: 'demo-7', article: 'DEMO-07',
-    name_ru: '[DEMO] Cabani Urban Белые Кеды', name_uz: '[DEMO] Cabani Urban Oq Ked', name_en: '[DEMO] Cabani Urban White Sneakers',
-    desc_ru: 'Демо-товар. Минималистичные кожаные кеды на прочной прошитой подошве.',
-    desc_uz: 'Demo-tovar. Mustahkam tikilgan taglikli minimalist oq charm ked.',
-    desc_en: 'Demo item. Minimalist white leather sneakers with stitched sole.',
-    category_id: null, _demoCatNameRu: 'Кеды', _demoCatNameUz: 'Kedlar', _demoCatNameEn: 'Sneakers',
-    price: 520000, old_price: 650000, discount_percent: 20, sizes: [38, 39, 40, 41, 42, 43, 44], low_stock: false,
-    colors: [
-      { id: 'demo7_c1', hex: '#FFFFFF', ru: 'Белый', uz: 'Oq', en: 'White', in_stock: true, gallery: ['https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo7_c2', hex: '#F3EAD8', ru: 'Кремовый', uz: 'Krem', en: 'Cream', in_stock: true, gallery: ['https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo7_c3', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date(Date.now() - 21600000).toISOString()
-  },
-  {
-    id: 'demo-8', article: 'DEMO-08',
-    name_ru: '[DEMO] Cabani Winter Меховые Ботинки', name_uz: '[DEMO] Cabani Winter Qishki Botinka', name_en: '[DEMO] Cabani Winter Fur Boots',
-    desc_ru: 'Демо-товар. Зимнее утепление из натурального меха, нескользящий протектор.',
-    desc_uz: 'Demo-tovar. Tabiiy mo‘ynali qishki isitish, sirpanmaydigan qalin taglik.',
-    desc_en: 'Demo item. Natural fur winter insulation with anti-slip tread.',
-    category_id: null, _demoCatNameRu: 'Ботинки', _demoCatNameUz: 'Botinkalar', _demoCatNameEn: 'Boots',
-    price: 980000, old_price: 1250000, discount_percent: 22, sizes: [40, 41, 42, 43, 44, 45], low_stock: true,
-    colors: [
-      { id: 'demo8_c1', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo8_c2', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo8_c3', hex: '#6B705C', ru: 'Хаки', uz: 'Xaki', en: 'Khaki', in_stock: true, gallery: ['https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date(Date.now() - 25200000).toISOString()
-  },
-  {
-    id: 'demo-9', article: 'DEMO-09',
-    name_ru: '[DEMO] Cabani Lady Классик Лоферы', name_uz: '[DEMO] Cabani Lady Klassik Loafer', name_en: '[DEMO] Cabani Lady Classic Loafers',
-    desc_ru: 'Демо-товар. Женские кожаные лоферы с золотистой фурнитурой, мягкая стелька.',
-    desc_uz: 'Demo-tovar. Oltin furniturali ayollar charm loaferi, yumshoq patak.',
-    desc_en: 'Demo item. Women’s leather loafers with gold-tone hardware.',
-    category_id: null, _demoCatNameRu: 'Женская обувь', _demoCatNameUz: 'Ayollar poyabzali', _demoCatNameEn: 'Women’s Shoes',
-    price: 620000, old_price: 780000, discount_percent: 21, sizes: [36, 37, 38, 39, 40], low_stock: false,
-    colors: [
-      { id: 'demo9_c1', hex: '#D8C3A5', ru: 'Бежевый', uz: 'Bej', en: 'Beige', in_stock: true, gallery: ['https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo9_c2', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo9_c3', hex: '#7A1C1C', ru: 'Бордовый', uz: 'Bordo', en: 'Burgundy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date(Date.now() - 28800000).toISOString()
-  },
-  {
-    id: 'demo-10', article: 'DEMO-10',
-    name_ru: '[DEMO] Cabani Breeze Летние Слипоны', name_uz: '[DEMO] Cabani Breeze Yozgi Slipon', name_en: '[DEMO] Cabani Breeze Summer Slip-ons',
-    desc_ru: 'Демо-товар. Летняя перфорация для максимальной вентиляции, невесомая подошва.',
-    desc_uz: 'Demo-tovar. Yozgi teshikli nafas oluvchi slipon, juda yengil taglik.',
-    desc_en: 'Demo item. Perforated summer slip-ons for maximum airflow.',
-    category_id: null, _demoCatNameRu: 'Мокасины', _demoCatNameUz: 'Mokasinlar', _demoCatNameEn: 'Moccasins',
-    price: 490000, old_price: 600000, discount_percent: 18, sizes: [39, 40, 41, 42, 43, 44], low_stock: false,
-    colors: [
-      { id: 'demo10_c1', hex: '#A8ADB8', ru: 'Светло-серый', uz: 'Och kulrang', en: 'Light Grey', in_stock: true, gallery: ['https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo10_c2', hex: '#1B365D', ru: 'Тёмно-синий', uz: 'To‘q ko‘k', en: 'Navy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo10_c3', hex: '#FFFFFF', ru: 'Белый', uz: 'Oq', en: 'White', in_stock: true, gallery: ['https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date(Date.now() - 32400000).toISOString()
-  },
-  {
-    id: 'demo-11', article: 'DEMO-11',
-    name_ru: '[DEMO] Cabani Кожаный Ремень Classic', name_uz: '[DEMO] Cabani Charm Kamar Classic', name_en: '[DEMO] Cabani Classic Leather Belt',
-    desc_ru: 'Демо-товар (аксессуар с размером). Натуральная цельная кожа, металлическая пряжка.',
-    desc_uz: 'Demo-tovar (razmerli aksessuar). Tabiiy butun charm, metall toka.',
-    desc_en: 'Demo item (sized accessory). Full-grain genuine leather with metal buckle.',
-    category_id: null, _demoCatNameRu: 'Ремни', _demoCatNameUz: 'Kamarlar', _demoCatNameEn: 'Belts',
-    price: 240000, old_price: 300000, discount_percent: 20, sizes: ['110', '115', '120', '125'], low_stock: false,
-    specs: [{ _cabani_meta: true, product_type: 'accessory_sized', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: 'Ширина 3.5 см', dim_uz: 'Kengligi 3.5 sm', dim_en: 'Width 3.5 cm' }],
-    colors: [
-      { id: 'demo11_c1', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo11_c2', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo11_c3', hex: '#1B365D', ru: 'Тёмно-синий', uz: 'To‘q ko‘k', en: 'Navy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date(Date.now() - 36000000).toISOString()
-  },
-  {
-    id: 'demo-12', article: 'DEMO-12',
-    name_ru: '[DEMO] Cabani Executive Портфель Кожа', name_uz: '[DEMO] Cabani Executive Charm Portfel', name_en: '[DEMO] Cabani Executive Leather Briefcase',
-    desc_ru: 'Демо-товар (аксессуар). Отделение для ноутбука 15", формат A4, съёмный ремень.',
-    desc_uz: 'Demo-tovar (aksessuar). 15" noutbuk bo‘limi, A4 format sig‘adi, yelka kamari bor.',
-    desc_en: 'Demo item (accessory). 15" laptop compartment, fits A4, detachable strap.',
-    category_id: null, _demoCatNameRu: 'Сумки', _demoCatNameUz: 'Sumkalar', _demoCatNameEn: 'Bags',
-    price: 950000, old_price: 1180000, discount_percent: 19, sizes: ['ONE_SIZE'], low_stock: true,
-    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '40 × 30 × 10 см (A4)', dim_uz: '40 × 30 × 10 sm (A4)', dim_en: '40 × 30 × 10 cm (A4)' }],
-    colors: [
-      { id: 'demo12_c1', hex: '#3B2314', ru: 'Тёмно-коричневый', uz: 'To‘q jigarrang', en: 'Dark Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo12_c2', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo12_c3', hex: '#C68B59', ru: 'Кэмел', uz: 'Och jigarrang', en: 'Camel', in_stock: true, gallery: ['https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date(Date.now() - 39600000).toISOString()
-  },
-  {
-    id: 'demo-13', article: 'DEMO-13',
-    name_ru: '[DEMO] Cabani Кожаный Кошелёк Slim', name_uz: '[DEMO] Cabani Slim Charm Hamyon', name_en: '[DEMO] Cabani Slim Leather Wallet',
-    desc_ru: 'Демо-товар (аксессуар). Компактный кошелёк из натуральной кожи в подарочной коробке.',
-    desc_uz: 'Demo-tovar (aksessuar). Sovg‘a qutisidagi ixcham tabiiy charm hamyon.',
-    desc_en: 'Demo item (accessory). Compact genuine leather wallet in gift box.',
-    category_id: null, _demoCatNameRu: 'Аксессуары', _demoCatNameUz: 'Aksessuarlar', _demoCatNameEn: 'Accessories',
-    price: 290000, old_price: null, discount_percent: 0, sizes: ['ONE_SIZE'], low_stock: false,
-    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '11 × 9 × 1.5 см', dim_uz: '11 × 9 × 1.5 sm', dim_en: '11 × 9 × 1.5 cm' }],
-    colors: [
-      { id: 'demo13_c1', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo13_c2', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo13_c3', hex: '#1B365D', ru: 'Тёмно-синий', uz: 'To‘q ko‘k', en: 'Navy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date(Date.now() - 43200000).toISOString()
-  },
-  {
-    id: 'demo-14', article: 'DEMO-14',
-    name_ru: '[DEMO] Cabani Travel Дорожная Сумка', name_uz: '[DEMO] Cabani Travel Safar Sumkasi', name_en: '[DEMO] Cabani Travel Duffel Bag',
-    desc_ru: 'Демо-товар (аксессуар). Вместительная дорожная сумка из плотной натуральной кожи.',
-    desc_uz: 'Demo-tovar (aksessuar). Qalin tabiiy charmdan keng va qulay safar sumkasi.',
-    desc_en: 'Demo item (accessory). Spacious travel duffel crafted from thick leather.',
-    category_id: null, _demoCatNameRu: 'Сумки', _demoCatNameUz: 'Sumkalar', _demoCatNameEn: 'Bags',
-    price: 1250000, old_price: 1550000, discount_percent: 19, sizes: ['ONE_SIZE'], low_stock: true,
-    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '50 × 28 × 24 см', dim_uz: '50 × 28 × 24 sm', dim_en: '50 × 28 × 24 cm' }],
-    colors: [
-      { id: 'demo14_c1', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo14_c2', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo14_c3', hex: '#C68B59', ru: 'Кэмел', uz: 'Och jigarrang', en: 'Camel', in_stock: true, gallery: ['https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date(Date.now() - 46800000).toISOString()
-  },
-  {
-    id: 'demo-15', article: 'DEMO-15',
-    name_ru: '[DEMO] Cabani Suede Pro Кроссовки Замша', name_uz: '[DEMO] Cabani Suede Pro Zamsha Krossovka', name_en: '[DEMO] Cabani Suede Pro Sneakers',
-    desc_ru: 'Демо-товар. Премиальный нубук и замша, идеальная посадка на каждый день.',
-    desc_uz: 'Demo-tovar. Premium nubuk va zamsha, har kungi kiyish uchun mukammal qolip.',
-    desc_en: 'Demo item. Premium nubuck and suede sneakers for everyday comfort.',
-    category_id: null, _demoCatNameRu: 'Кроссовки', _demoCatNameUz: 'Krossovkalar', _demoCatNameEn: 'Sneakers',
-    price: 640000, old_price: 800000, discount_percent: 20, sizes: [39, 40, 41, 42, 43, 44], low_stock: false,
-    colors: [
-      { id: 'demo15_c1', hex: '#6B705C', ru: 'Хаки / Оливковый', uz: 'Xaki / Zaytun', en: 'Olive Khaki', in_stock: true, gallery: ['https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo15_c2', hex: '#1B365D', ru: 'Тёмно-синий', uz: 'To‘q ko‘k', en: 'Navy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'demo15_c3', hex: '#D8C3A5', ru: 'Бежевый', uz: 'Bej', en: 'Beige', in_stock: true, gallery: ['https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [
-      { type: 'image', url: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=85' }
-    ],
-    created_at: new Date(Date.now() - 50400000).toISOString()
-  }
-];
-
-const DEMO_TRY_LOOKS = [
-  {
-    id: 'demo-look-1', gender: 'men', category_id: null, is_active: true, discount_percent: 10,
-    title_ru: '[DEMO] Деловой образ', title_uz: '[DEMO] Rasmiy biznes obraz', title_en: '[DEMO] Business Look',
-    items: [
-      { role: 'shoes', product_id: 'demo-1' },
-      { role: 'belt', product_id: 'demo-11' },
-      { role: 'bag', product_id: 'demo-12' },
-      { role: 'wallet', product_id: 'demo-13' }
-    ]
-  },
-  {
-    id: 'demo-look-2', gender: 'men', category_id: null, is_active: true, discount_percent: 10,
-    title_ru: '[DEMO] Smart Casual', title_uz: '[DEMO] Smart Casual obraz', title_en: '[DEMO] Smart Casual Look',
-    items: [
-      { role: 'shoes', product_id: 'demo-2' },
-      { role: 'belt', product_id: 'demo-11' },
-      { role: 'bag', product_id: 'demo-14' }
-    ]
-  },
-  {
-    id: 'demo-look-3', gender: 'women', category_id: null, is_active: true, discount_percent: 10,
-    title_ru: '[DEMO] Женский классик', title_uz: '[DEMO] Ayollar klassik obrazi', title_en: '[DEMO] Women Classic Look',
-    items: [
-      { role: 'shoes', product_id: 'demo-9' },
-      { role: 'wallet', product_id: 'demo-13' }
-    ]
-  }
-];
+const DEMO_PRODUCTS = [{
+  id: 'demo-1', article: 'CB-104',
+  name_ru: 'Cabani Classic Oxford Премиум Кожа', name_uz: 'Cabani Classic Oxford Premium Charm', name_en: 'Cabani Classic Oxford Premium Leather',
+  desc_ru: 'Натуральная телячья кожа премиум-класса, дышащая анатомическая стелька.',
+  desc_uz: 'Premium toifadagi tabiiy buzoq charmi, nafas oluvchi anatomik patak.',
+  desc_en: 'Premium genuine calfskin leather with breathable anatomical insole.',
+  category_id: null, _demoCatNameRu: 'Туфли', _demoCatNameUz: 'Tuflilar', _demoCatNameEn: 'Dress Shoes',
+  price: 680000, old_price: 850000, discount_percent: 20, sizes: [40, 41, 42, 43], low_stock: true,
+  colors: [
+    { hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true },
+    { hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true }
+  ],
+  media: [
+    { type: 'image', url: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85' },
+    { type: 'image', url: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85' }
+  ],
+  created_at: new Date().toISOString()
+}];
 
 // ================= UNIFIED 100% 3-LANGUAGE DICTIONARY (RU / UZ / EN) =================
 const I18N = {
@@ -935,6 +647,7 @@ const state = {
     payment_card_number: '',
     payment_card_holder: '',
     payment_note: '',
+    payment_phone: '',
     try_look_enabled: true,
     bundle_discount_percent: 0,
     r2_worker_url: ''
@@ -2232,8 +1945,6 @@ function setLanguage(lang) {
   applyLanguageUI();
   renderPromoBanner();
   renderHeroSlider();
-  renderHero3DShowcase();
-  renderHomeTryLookCarousel();
   renderTryLookEntry();
   renderCategories();
   renderPersonalBar();
@@ -2848,7 +2559,7 @@ async function shareProduct(p) {
   showToast(t('copiedShare'));
 }
 
-function toggleDemoMode(enable) { state.demoMode = typeof enable === 'boolean' ? enable : !state.demoMode; renderHero3DShowcase(); renderHomeTryLookCarousel(); renderTryLookEntry(); renderCategories(); renderProducts(); }
+function toggleDemoMode(enable) { state.demoMode = typeof enable === 'boolean' ? enable : !state.demoMode; renderCategories(); renderProducts(); }
 
 function resetAllToHome() {
   state.activeCategory = 'all'; state.searchQuery = '';
@@ -4285,7 +3996,7 @@ async function finalizeCheckoutOrder() {
   const delivRu = isDeliv ? 'Доставка' : `Самовывоз (${br.name})`;
   const errEl = document.getElementById('chkErrMsg');
 
-  if (!prof.name || (prof.phone || '').replace(/\D/g, '').length < 9) {
+  if (!prof.name || !/^(998)?\d{9}$/.test((prof.phone || '').replace(/\D/g, ''))) {
     if (errEl) { errEl.style.display = 'block'; errEl.textContent = l === 'uz' ? 'Ism familiya va telefon raqamini (+998...) kiriting!' : l === 'en' ? 'Enter full name and phone (+998...)!' : 'Введите имя, фамилию и телефон (+998...)!'; }
     return;
   }
@@ -4298,7 +4009,8 @@ async function finalizeCheckoutOrder() {
   state.myOrdersPhone = prof.phone; localStorage.setItem('cabani_my_orders_phone', prof.phone);
 
   const items = state.pendingCheckoutItems || [], fromCart = state.pendingCheckoutFromCart;
-  if (!items.length) return;
+  if (!items.length || state.submittingOrder) return;
+  state.submittingOrder = true;
   const isDemo = items.every(it => String(it.productId).startsWith('demo-'));
   const useSiteCard = state.settings?.payment_mode === 'site_card' && isDeliv && !isDemo;
   const btn = document.getElementById('chkSubmitBtn'); if (btn) btn.disabled = true;
@@ -4328,7 +4040,8 @@ async function finalizeCheckoutOrder() {
       });
       const rpcRes = await db.rpc('create_customer_order', { p_orders: orderRows });
       if (rpcRes.error || !rpcRes.data?.ok) {
-        if (errEl) { errEl.style.display = 'block'; errEl.textContent = `❌ ${rpcRes.error?.message || rpcRes.data?.error || 'DB error'}`; }
+        if (errEl) { errEl.style.display = 'block'; errEl.textContent = l === 'uz' ? '❌ Buyurtma saqlanmadi. Qoldiqni tekshirib, qayta urinib ko‘ring.' : l === 'en' ? '❌ Order not saved. Check stock and retry.' : '❌ Заказ не сохранён. Проверьте наличие и повторите.'; }
+        console.error('create_customer_order:', rpcRes.error || rpcRes.data);
         return;
       }
       const ids = rpcRes.data.ids || [];
@@ -4371,7 +4084,7 @@ async function finalizeCheckoutOrder() {
     });
     const groups = Array.from(groupMap.values()).map((g, idx) => ({ ...g, index: idx + 1, specLine: g.isUnsized ? `Кол-во: ${g.groupQty} ${g.ruUnit}` : `Разм: ${Object.entries(g.sizes).sort((a, b) => Number(a[0]) - Number(b[0])).map(([s, q]) => `${s} (${q}x)`).join(', ')}` }));
     const clientLang = l === 'uz' ? "O'zbekcha (UZ)" : l === 'en' ? 'English (EN)' : 'Русский (RU)';
-    const footer = [`Язык клиента: ${clientLang}`, `Клиент: ${prof.name}`, `Тел: ${prof.phone}`, `Получение: ${delivRu}`, `Адрес: ${finalAddr}`, custNote ? `Комментарий: ${custNote}` : '', `ИТОГО К ОПЛАТЕ: ${grandQty} ${getMixedUnitLabel(items, 'ru')} = ${grandSum.toLocaleString('ru-RU')} сум`].filter(Boolean).join('\n');
+    const footer = [`Язык клиента: ${clientLang}`, `Клиент: ${prof.name}`, `Тел: ${prof.phone}`, `Получение: ${delivRu}`, `Адрес: ${finalAddr}`, `Карта: ${String(finalAddr).match(/https?:\/\/\S+/)?.[0] || (isDeliv ? "https://maps.google.com/?q=" + encodeURIComponent(finalAddr) : br.mapUrl)}`, custNote ? `Комментарий: ${custNote}` : '', `ИТОГО К ОПЛАТЕ: ${grandQty} ${getMixedUnitLabel(items, 'ru')} = ${grandSum.toLocaleString('ru-RU')} сум`].filter(Boolean).join('\n');
     if (!isDemo) {
       const botHtml = `<b>Заказ CABANI SHOES:</b>\n\n` + groups.map(g => `<b>${g.index}) ${escapeHtml(g.ruTitle)}</b>${g.article ? ` (${escapeHtml(g.article)})` : ''}\n${g.ruColor ? `Цвет: <b>${escapeHtml(g.ruColor)}</b>\n` : ''}<b>${escapeHtml(g.specLine)}</b>\nЦена: ${g.unitPrice.toLocaleString('ru-RU')} x ${g.groupQty} = <b>${g.groupSum.toLocaleString('ru-RU')} сум</b>`).join('\n\n') + `\n\n` + escapeHtml(footer);
       db.rpc('send_telegram_order_album', { p_photos: groups.map(g => g.photoUrl).filter(Boolean), p_caption: botHtml }).then(() => {}, () => {});
@@ -4379,10 +4092,11 @@ async function finalizeCheckoutOrder() {
     const buildMsg = (maxL) => `Заказ CABANI SHOES:\n\n` + groups.map(g => [`${g.index}) ${maxL && g.ruTitle.length > maxL ? g.ruTitle.slice(0, maxL) + '..' : g.ruTitle}${g.article ? ` (${g.article})` : ''}`, g.photoUrl ? `Фото: ${g.photoUrl}` : '', g.ruColor ? `Цвет: ${g.ruColor}` : '', g.specLine, `Цена: ${g.unitPrice.toLocaleString('ru-RU')} x ${g.groupQty} = ${g.groupSum.toLocaleString('ru-RU')} сум`].filter(Boolean).join('\n')).join('\n\n') + `\n\n${footer}`;
     let msg = buildMsg(40); if (encodeURIComponent(msg).length > 1880) msg = buildMsg(18);
     closeCheckoutModal(); if (fromCart) closeCabaniCartModal();
-    showToast(l === 'uz' ? '✅ Buyurtma saqlandi! Telegram ochilmoqda...' : l === 'en' ? '✅ Order saved! Opening Telegram...' : '✅ Заказ сохранён! Открываем Telegram...');
+    if (!isDemo) showToast(l === 'uz' ? '✅ Buyurtma saqlandi! Telegram ochilmoqda...' : l === 'en' ? '✅ Order saved! Opening Telegram...' : '✅ Заказ сохранён! Открываем Telegram...');
+    if (isDemo) { showToast(l === 'uz' ? 'Demo rejim: buyurtma yuborilmadi' : l === 'en' ? 'Demo mode: order not sent' : 'Демо-режим: заказ не отправлен'); return; }
     const tgUrl = `https://t.me/${(state.settings.admin_telegram || 'cabanishoesuz').replace(/^@+/, '').trim() || 'cabanishoesuz'}?text=${encodeURIComponent(msg)}`;
     const w = window.open(tgUrl, '_blank'); if (!w) window.location.href = tgUrl;
-  } finally { if (btn) btn.disabled = false; }
+  } finally { state.submittingOrder = false; if (btn) btn.disabled = false; }
 }
 
 // ================= FLEXIBLE PAYMENT MODAL (SITE CARD) =================
@@ -4412,54 +4126,41 @@ async function openPaymentModal(accessToken) {
     };
   } catch (e) { showToast('❌ ' + (e.message || 'Error')); return; }
 
+  state.payStep = 'info'; state.payReceiptFile = null;
+  const oldBody = document.getElementById('payModalBody'); if (oldBody) oldBody.innerHTML = '';
   document.getElementById('overlay')?.classList.add('open');
   document.getElementById('cabaniPaymentModal')?.classList.add('open');
   renderPaymentModalUI();
 }
 
 function renderPaymentModalUI() {
-  const g = state.activePayOrderGroup; if (!g) return;
-  const l = state.lang || 'ru';
-  const body = document.getElementById('payModalBody');
-  if (body && !document.getElementById('payCardNumber')) {
-    const P = l === 'uz'
-      ? { cardLbl: 'Karta raqami', amtLbl: 'To‘lov summasi (aniq)', holderLbl: 'Karta egasi', copyBtn: '📋 Nusxalash', paidBtn: '✅ To‘ladim — chekni yuklash', recTitle: '🧾 To‘lov chekini yuklang (rasm yoki PDF)', recHint: 'Chek yuklangach, admin tekshirib buyurtmani tasdiqlaydi.' }
-      : l === 'en'
-      ? { cardLbl: 'Card Number', amtLbl: 'Exact Amount', holderLbl: 'Card Holder', copyBtn: '📋 Copy', paidBtn: '✅ I Paid — Upload Receipt', recTitle: '🧾 Upload Payment Receipt (Image or PDF)', recHint: 'Once uploaded, admin will verify and confirm your order.' }
-      : { cardLbl: 'Номер карты', amtLbl: 'Точная сумма оплаты', holderLbl: 'Получатель', copyBtn: '📋 Копировать', paidBtn: '✅ Я оплатил(а) — загрузить чек', recTitle: '🧾 Прикрепите чек оплаты (фото или PDF)', recHint: 'После загрузки администратор проверит чек и подтвердит заказ.' };
-    body.innerHTML = `
-      <div class="pay-card-box" style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;background:var(--bg-surface-alt);border:1px solid var(--border-color);">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div><div style="font-size:11.5px;color:var(--text-muted);">${P.cardLbl}</div><div id="payCardNumber" style="font-size:17px;font-weight:800;letter-spacing:1px;">—</div></div>
-          <button type="button" class="btn-mini gold" onclick="copyPaymentField('card')">${P.copyBtn}</button>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--border-color);">
-          <div><div style="font-size:11.5px;color:var(--text-muted);">${P.amtLbl}</div><div id="payExactAmount" style="font-size:17px;font-weight:800;color:var(--accent-gold);">—</div></div>
-          <button type="button" class="btn-mini gold" onclick="copyPaymentField('amount')">${P.copyBtn}</button>
-        </div>
-        <div style="font-size:12.5px;color:var(--text-secondary);">${P.holderLbl}: <strong id="payCardHolder">—</strong></div>
-        <div id="payAdminNote" style="display:none;font-size:12.5px;padding:8px 10px;border-radius:10px;background:var(--accent-gold-soft);color:var(--text-primary);white-space:pre-line;"></div>
-      </div>
-      <button type="button" id="payPaidConfirmBtn" class="btn-primary" style="width:100%;margin-top:10px;" onclick="showReceiptUploadStep()">${P.paidBtn}</button>
-      <div id="payReceiptZone" style="display:none;flex-direction:column;gap:10px;margin-top:10px;padding:14px;border-radius:14px;border:1.5px dashed var(--accent-gold);background:var(--accent-gold-soft);text-align:center;">
-        <div style="font-weight:700;font-size:13.5px;">${P.recTitle}</div>
-        <div class="form-hint" style="margin:0;">${P.recHint}</div>
-        <label class="btn-primary" style="cursor:pointer;align-self:center;">
-          📤 ${P.recTitle.split('(')[0].trim()}
-          <input type="file" id="payReceiptInput" accept="image/*,application/pdf" style="display:none;" onchange="handleReceiptFileSelected(this.files[0])" />
-        </label>
-      </div>`;
-  }
-  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  setTxt('payCardNumber', g.cardNumber || '—');
-  setTxt('payExactAmount', g.totalSum.toLocaleString('ru-RU') + ' ' + t('currency'));
-  setTxt('payCardHolder', g.cardHolder || '—');
-  const noteEl = document.getElementById('payAdminNote');
-  if (noteEl) { noteEl.textContent = g.adminNote || ''; noteEl.style.display = g.adminNote ? 'block' : 'none'; }
-  const btn = document.getElementById('payPaidConfirmBtn');
-  if (btn) btn.style.display = state.payStep === 'info' ? '' : 'none';
-  const rz = document.getElementById('payReceiptZone');
-  if (rz) rz.style.display = state.payStep === 'receipt' ? 'flex' : 'none';
+  const g = state.activePayOrderGroup, body = document.getElementById('payModalBody');
+  if (!g || !body) return;
+  const l = state.lang || 'ru', tx = (uz, ru, en) => l === 'uz' ? uz : l === 'en' ? en : ru;
+  const note = document.getElementById('payCustomerNote')?.value || '';
+  const acc = String(g.cardNumber || '').replace(/\s+/g, '');
+  const tel = String(state.settings?.payment_phone || '').replace(/[^\d+]/g, '');
+  const receipt = state.payStep === 'receipt', file = state.payReceiptFile;
+  const accLabel = acc.length === 20 ? tx('Bank hisob raqami', 'Расчётный счёт', 'Bank account') : tx('Karta raqami', 'Номер карты', 'Card number');
+  body.innerHTML = `
+    <div class="form-group"><div class="form-label">${accLabel}</div><strong id="payCardNumber">${escapeHtml(g.cardNumber || '—')}</strong>
+      <button type="button" class="btn-mini" onclick="copyPaymentField('card')">📋 ${tx('Nusxalash', 'Копировать', 'Copy')}</button></div>
+    ${g.cardHolder ? `<div id="payCardHolder">👤 ${escapeHtml(g.cardHolder)}</div>` : ''}
+    <div class="form-group"><div class="form-label">${tx('To‘lov summasi', 'Сумма к оплате', 'Amount due')}</div><strong id="payExactAmount">${escapeHtml(formatPrice(g.totalSum))}</strong>
+      <button type="button" class="btn-mini" onclick="copyPaymentField('amount')">📋</button></div>
+    ${g.adminNote ? `<div id="payAdminNote" class="form-hint">${escapeHtml(g.adminNote)}</div>` : ''}
+    <ol class="form-hint"><li>${tx('Summani yuqoridagi raqamga o‘tkazing.', 'Переведите сумму на реквизиты выше.', 'Transfer the amount to the details above.')}</li>
+      <li>${tx('Chek rasmi yoki PDF faylini yuklang.', 'Загрузите скриншот или PDF чека.', 'Upload a receipt screenshot or PDF.')}</li>
+      <li>${tx('Admin tekshirib tasdiqlaydi.', 'Админ проверит и подтвердит.', 'An admin will verify it.')}</li></ol>
+    ${receipt ? `<div id="payReceiptZone" class="form-group">
+      <input type="file" id="payReceiptInput" class="form-input" accept="image/jpeg,image/png,image/webp,application/pdf" onchange="handleReceiptFileSelected(this.files[0])">
+      <div class="form-hint" id="payFileName">${file ? '📎 ' + escapeHtml(file.name) : ''}</div>
+      <textarea id="payCustomerNote" class="form-textarea" maxlength="500" placeholder="${tx('Izoh (ixtiyoriy)', 'Комментарий (необязательно)', 'Note (optional)')}">${escapeHtml(note)}</textarea>
+      <button type="button" id="paySendBtn" class="btn-primary" onclick="submitPaymentReceipt()">${tx('Chekni yuborish', 'Отправить чек', 'Send receipt')}</button></div>`
+    : `<button type="button" id="payPaidConfirmBtn" class="btn-primary" onclick="showReceiptUploadStep()">${tx('To‘lov qildim', 'Я оплатил', 'I have paid')}</button>`}
+    <div class="order-cta-bar">
+      <button type="button" class="btn-outline" onclick="openChatWithOrderContext(state.activePayToken)">💬 ${tx('Adminga yozish', 'Написать админу', 'Message admin')}</button>
+      ${tel ? `<a class="btn-outline" href="tel:${tel}">📞 ${tx('Qo‘ng‘iroq qilish', 'Позвонить', 'Call')}</a>` : ''}</div>`;
 }
 
 async function copyPaymentField(field) {
@@ -4477,25 +4178,47 @@ function showReceiptUploadStep() {
   document.getElementById('payReceiptInput')?.focus?.();
 }
 
-async function handleReceiptFileSelected(file) {
-  if (!file || !state.activePayToken) return;
+function handleReceiptFileSelected(file) {
+  if (!file) return;
   const l = state.lang || 'ru';
+  const okType = /^(image\/(jpeg|png|webp)|application\/pdf)$/.test(file.type) || /\.(jpe?g|png|webp|pdf)$/i.test(file.name || '');
+  if (!okType || file.size > 10 * 1024 * 1024) {
+    showToast(l === 'uz' ? '❌ Faqat JPG, PNG, WEBP yoki PDF, 10 MB gacha' : l === 'en' ? '❌ JPG, PNG, WEBP or PDF up to 10 MB' : '❌ Только JPG, PNG, WEBP или PDF до 10 МБ');
+    return;
+  }
+  state.payReceiptFile = file;
+  const el = document.getElementById('payFileName'); if (el) el.textContent = '📎 ' + file.name;
+}
+
+async function submitPaymentReceipt() {
+  const file = state.payReceiptFile, token = state.activePayToken, l = state.lang || 'ru';
+  if (state.sendingReceipt || !token) return;
+  if (!file) { showToast(l === 'uz' ? 'Avval chek faylini tanlang' : l === 'en' ? 'Choose a receipt file first' : 'Сначала выберите файл чека'); return; }
+  state.sendingReceipt = true;
+  const btn = document.getElementById('paySendBtn'); if (btn) btn.disabled = true;
+  const note = (document.getElementById('payCustomerNote')?.value || '').trim();
   showToast(l === 'uz' ? '⏳ Chek yuklanmoqda...' : l === 'en' ? '⏳ Uploading receipt...' : '⏳ Загрузка чека...');
   try {
     const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
-    const uploadBlob = isPdf ? file : await compressImageFile(file);
-    const mime = isPdf ? 'application/pdf' : 'image/webp';
-    const receiptUrl = await uploadMediaSmart(uploadBlob, 'receipts', mime);
-    const { data, error } = await db.rpc('customer_submit_receipt', { p_access_token: state.activePayToken, p_receipt_url: receiptUrl });
-    if (error || (data && data.ok === false)) throw new Error(error?.message || data?.error || 'Submit failed');
+    const blob = isPdf ? file : await compressImageFile(file);
+    const url = await uploadMediaSmart(blob, 'receipts', isPdf ? 'application/pdf' : (blob.type || file.type));
+    const { data, error } = await db.rpc('customer_submit_receipt', { p_access_token: token, p_receipt_url: url });
+    if (error || data?.ok === false) throw new Error(error?.message || data?.error || 'Submit failed');
+    if (note) {
+      try { await pushAutomatedChatNotice(getCustomerCanonicalThreadId(), 'customer', state.customerProfile?.name || 'Mijoz', `📝 Mijoz talabi (to‘lov): ${note}`, { type: 'order_inquiry', orderToken: token, title: 'Mijoz talabi (to‘lov)' }); }
+      catch (e) { console.warn('Payment note:', e); }
+    }
     localStorage.removeItem('cabani_active_pay_token');
     state.activePayToken = null; state.activePayOrderGroup = null; state.payReceiptFile = null;
+    const body = document.getElementById('payModalBody'); if (body) body.innerHTML = '';
     document.getElementById('cabaniPaymentModal')?.classList.remove('open');
     document.getElementById('overlay')?.classList.remove('open');
-    showToast(l === 'uz' ? '✅ Chek yuborildi! Admin tezda tasdiqlaydi.' : l === 'en' ? '✅ Receipt sent! Admin will confirm shortly.' : '✅ Чек отправлен! Админ скоро подтвердит.');
+    showToast(l === 'uz' ? '✅ Chek yuborildi! Admin tekshiradi.' : l === 'en' ? '✅ Receipt sent! Admin will check it.' : '✅ Чек отправлен! Админ проверит.');
     openMyOrdersModal();
-  } catch (e) { showToast('❌ ' + (e.message || 'Error')); }
-  finally { const inp = document.getElementById('payReceiptInput'); if (inp) inp.value = ''; }
+  } catch (e) {
+    console.error(e);
+    showToast(l === 'uz' ? '❌ Yuborilmadi, qayta urinib ko‘ring' : l === 'en' ? '❌ Not sent, please retry' : '❌ Не отправлено, повторите');
+  } finally { state.sendingReceipt = false; if (btn) btn.disabled = false; }
 }
 
 async function cancelUnpaidOrder(accessToken) {
@@ -4561,15 +4284,13 @@ function openChatWithOrderContext(orderToken) {
 
 // ================= «TRY THE LOOK» (OUTFIT BUILDER) =================
 function getActiveTryLooks() {
-  const real = (Array.isArray(state.tryLooks) ? state.tryLooks : []).filter(lk => lk && lk.is_active !== false);
-  if (real.length > 0) return real;
-  return (state.demoMode && state.products.length === 0) ? DEMO_TRY_LOOKS : [];
+  return (Array.isArray(state.tryLooks) ? state.tryLooks : []).filter(lk => lk && lk.is_active !== false);
 }
 
 function renderTryLookEntry() {
   const sec = document.getElementById('tryLookEntrySection');
   if (!sec) return;
-  const enabled = state.settings?.try_look_enabled === true;
+  const enabled = FEATURES.tryon && state.settings?.try_look_enabled === true;
   sec.style.display = enabled ? 'flex' : 'none';
 }
 
@@ -4665,7 +4386,7 @@ function getFilteredNormalizedLooks() {
 }
 
 function openTryLookModal() {
-  if (state.settings?.try_look_enabled !== true) { renderTryLookEntry(); return; }
+  if (!FEATURES.tryon || state.settings?.try_look_enabled !== true) { renderTryLookEntry(); return; }
   closeAllOverlays();
   const list = getFilteredNormalizedLooks();
   if (!state.tryLookState.outfitId || !list.some(x => x.id === state.tryLookState.outfitId)) {
@@ -4707,21 +4428,11 @@ function renderTryLookModal() {
   if (!modal) return;
   const l = state.lang || 'ru', cur = t('currency');
 
-  const gWrap = document.getElementById('tryLookGenderTabs');
-  if (gWrap) {
-    const gTabs = [
-      { id: 'men', label: l === 'uz' ? '👨 Erkaklar' : l === 'en' ? '👨 Men' : '👨 Мужские' },
-      { id: 'women', label: l === 'uz' ? '👩 Ayollar' : l === 'en' ? '👩 Women' : '👩 Женские' },
-      { id: 'all', label: l === 'uz' ? '✨ Barchasi' : l === 'en' ? '✨ All' : '✨ Все' }
-    ];
-    gWrap.innerHTML = gTabs.map(gt => `<button type="button" class="cat-pill ${state.tryLookState.gender === gt.id ? 'active' : ''}" data-tl-gender="${gt.id}" onclick="selectTryLookGender('${gt.id}')">${gt.label}</button>`).join('');
-  } else {
-    document.querySelectorAll('[data-tl-gender]').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-tl-gender') === state.tryLookState.gender);
-    });
-  }
+  document.querySelectorAll('[data-tl-gender]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-tl-gender') === state.tryLookState.gender);
+  });
 
-  const catStrip = document.getElementById('tryLookCategoryStrip') || document.getElementById('tlCategoryStrip');
+  const catStrip = document.getElementById('tlCategoryStrip');
   if (catStrip) {
     const usedCats = new Set(getActiveTryLooks().map(x => x.category_id).filter(Boolean));
     const cats = state.categories.filter(c => usedCats.has(c.id));
@@ -4730,7 +4441,7 @@ function renderTryLookModal() {
   }
 
   const list = getFilteredNormalizedLooks();
-  const outfitStrip = document.getElementById('tryLookOutfitsStrip') || document.getElementById('tlOutfitsStrip');
+  const outfitStrip = document.getElementById('tlOutfitsStrip');
   if (outfitStrip) {
     outfitStrip.innerHTML = list.map(lk => `<button type="button" class="tl-outfit-pill ${lk.id === state.tryLookState.outfitId ? 'active' : ''}" onclick="selectTryLookOutfit('${escapeHtml(lk.id)}')">${lk.coverImage ? `<img src="${escapeHtml(lk.coverImage)}" alt="" />` : ''}<span>${escapeHtml(lk.title)}</span></button>`).join('');
   }
@@ -4741,7 +4452,7 @@ function renderTryLookModal() {
 
   const podium = document.getElementById('tryLookPodium');
   const clothSlot = document.getElementById('tlSlotClothing');
-  const itemsList = document.getElementById('tryLookItemsList') || document.getElementById('tlItemsList');
+  const itemsList = document.getElementById('tlItemsList');
   const discBadge = document.getElementById('tlDiscountBadge');
   const totalEl = document.getElementById('tlTotalPrice');
 
@@ -5366,447 +5077,6 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-
-// ============================================================================
-// CABANI SHOES — 3D HERO SHOWCASE & HOME TRY-THE-LOOK CAROUSEL (v5+)
-// ============================================================================
-
-const hero3dState = {
-  index: 0,
-  colorMap: {},
-  dragStartX: 0,
-  dragging: false,
-  bound: false
-};
-
-const homeTryLookState = {
-  index: 0,
-  dragStartX: 0,
-  dragging: false,
-  bound: false
-};
-
-function getHero3DProducts() {
-  const real = (Array.isArray(state.products) ? state.products : []).filter(p => p && p.is_active !== false);
-  if (real.length > 0) return real;
-  return Array.isArray(DEMO_PRODUCTS) ? DEMO_PRODUCTS : [];
-}
-
-function getHero3DActiveColor(p) {
-  if (!p) return null;
-  const cols = getProductColorsFor(p);
-  if (!cols.length) return null;
-  const savedId = hero3dState.colorMap[p.id];
-  return cols.find(c => String(c.id) === String(savedId)) || cols.find(c => c.in_stock !== false) || cols[0];
-}
-
-function getHero3DPositionClass(idx, activeIdx, total) {
-  if (total <= 0) return 'is-hidden';
-  let diff = idx - activeIdx;
-  if (total > 2) {
-    const half = Math.floor(total / 2);
-    if (diff > half) diff -= total;
-    if (diff < -half) diff += total;
-  }
-  if (diff === 0) return 'is-center';
-  if (diff === -1) return 'is-left-1';
-  if (diff === 1) return 'is-right-1';
-  if (diff === -2) return 'is-left-2';
-  if (diff === 2) return 'is-right-2';
-  return 'is-hidden';
-}
-
-function getHero3DSizes(p, activeCol) {
-  if (!p || isUnsizedAccessory(p)) return [];
-  let vars = activeCol ? getVariantsFor(p.id, activeCol.id) : [];
-  if (!vars.length && Array.isArray(activeCol?.sizes)) {
-    vars = activeCol.sizes.map(s => ({ size: String(s.size), physical_qty: Number(s.qty ?? s.physical_qty ?? 0) }));
-  }
-  if (vars.length > 0) {
-    return vars
-      .filter(v => !isNoSizeToken(v.size))
-      .map(v => ({ size: String(v.size), qty: Math.max(0, Number(v.physical_qty ?? v.qty) || 0) }))
-      .sort((a, b) => Number(a.size) - Number(b.size));
-  }
-  if (Array.isArray(p.sizes)) {
-    return p.sizes
-      .filter(s => !isNoSizeToken(s))
-      .map(s => ({ size: String(s), qty: 5 }))
-      .sort((a, b) => Number(a.size) - Number(b.size));
-  }
-  return [];
-}
-
-function hero3DStep(delta) {
-  const list = getHero3DProducts();
-  if (!list.length) return;
-  hero3dState.index = (hero3dState.index + delta + list.length) % list.length;
-  updateHero3DDOM();
-}
-
-function hero3DGoTo(idx) {
-  const list = getHero3DProducts();
-  if (!list.length) return;
-  const n = Math.max(0, Math.min(list.length - 1, Number(idx) || 0));
-  hero3dState.index = n;
-  updateHero3DDOM();
-}
-
-function hero3DSelectColor(productId, colorId) {
-  hero3dState.colorMap[productId] = colorId;
-  updateHero3DDOM();
-}
-
-function hero3DQuickAddToCart(productId, sizeVal) {
-  const list = getHero3DProducts();
-  const p = list.find(x => String(x.id) === String(productId));
-  if (!p) return;
-  const col = getHero3DActiveColor(p);
-  const unsized = isUnsizedAccessory(p);
-  const sz = unsized ? ONE_SIZE_TOKEN : String(sizeVal || '');
-  if (!unsized && !sz) {
-    openProductDetail(p.id);
-    return;
-  }
-  let maxQty = 50;
-  if (col && !unsized) {
-    const mv = getVariantsFor(p.id, col.id).find(v => String(v.size) === sz);
-    if (mv) {
-      maxQty = Math.max(0, Number(mv.physical_qty) || 0);
-      if (maxQty === 0) { showToast(t('outOfStock')); return; }
-    }
-  } else if (unsized) {
-    const st = getAccessoryColorStock(p, col ? col.id : null);
-    if (st === 0) { showToast(t('outOfStock')); return; }
-    if (st !== null) maxQty = st;
-  }
-  const photo = getExactColorPhotoUrl(p, col ? col.id : null, col ? getColorName(col) : null);
-  const key = `${p.id}__${col ? col.id : 'default'}__${sz}`;
-  const now = Date.now();
-  const ex = state.cart.find(c => c.key === key);
-  if (ex) {
-    ex.qty = maxQty ? Math.min(maxQty, ex.qty + 1) : (ex.qty + 1);
-    ex.checked = true;
-    ex.addedAt = now;
-  } else {
-    state.cart.unshift({
-      key,
-      productId: p.id,
-      productType: getProductMeta(p).product_type,
-      title: getLoc(p, 'name'),
-      article: p.article || '',
-      price: Number(p.price) || 0,
-      image: photo,
-      colorId: col ? col.id : null,
-      colorName: col ? getColorName(col) : '',
-      colorHex: col ? (col.hex || '#111111') : '#111111',
-      size: sz,
-      qty: 1,
-      maxQty,
-      checked: true,
-      addedAt: now
-    });
-  }
-  saveCartToStorage();
-  const centerImg = document.querySelector('#showcase3dSection .showcase3d-card.is-center img');
-  playFlyToBagAnimation(centerImg);
-  showToast(getCartText().addedToCart);
-}
-
-function updateHero3DDOM() {
-  const sec = document.getElementById('showcase3dSection');
-  if (!sec) return;
-  const list = getHero3DProducts();
-  if (!list.length) return;
-  const total = list.length;
-  hero3dState.index = ((hero3dState.index % total) + total) % total;
-  const active = list[hero3dState.index];
-  const activeCol = getHero3DActiveColor(active);
-  const l = state.lang || 'ru';
-
-  const cards = sec.querySelectorAll('.showcase3d-card');
-  cards.forEach((card, i) => {
-    const cls = getHero3DPositionClass(i, hero3dState.index, total);
-    card.classList.remove('is-center', 'is-left-1', 'is-right-1', 'is-left-2', 'is-right-2', 'is-hidden');
-    card.classList.add(cls);
-    const p = list[i];
-    if (p) {
-      const col = getHero3DActiveColor(p);
-      const imgUrl = getExactColorPhotoUrl(p, col ? col.id : null, null);
-      const imgEl = card.querySelector('img');
-      if (imgEl && imgUrl && imgEl.getAttribute('src') !== imgUrl) imgEl.setAttribute('src', imgUrl);
-    }
-  });
-
-  const ruler = sec.querySelector('.showcase3d-ruler-input');
-  if (ruler) ruler.value = String(hero3dState.index);
-
-  const infoWrap = sec.querySelector('.showcase3d-info');
-  if (infoWrap && active) {
-    const title = getLoc(active, 'name');
-    const hasDisc = active.old_price && Number(active.old_price) > Number(active.price);
-    const cols = getProductColorsFor(active);
-    const sizes = getHero3DSizes(active, activeCol);
-    const unsized = isUnsizedAccessory(active);
-    const viewDetailsTxt = l === 'uz' ? 'Batafsil →' : l === 'en' ? 'View details →' : 'Подробнее →';
-    const addCartTxt = t('addToCartShort');
-    const quickSizeTxt = l === 'uz' ? 'O‘lchamni bosib savatga qo‘shing' : l === 'en' ? 'Tap a size to quick-add' : 'Нажмите размер для добавления в корзину';
-
-    const colorsHtml = cols.length ? `
-      <div class="showcase3d-colors">
-        ${cols.map(c => {
-          const isAct = activeCol && String(c.id) === String(activeCol.id);
-          const out = c.in_stock === false;
-          return `<button type="button" class="showcase3d-color-btn ${isAct ? 'active' : ''} ${out ? 'out' : ''}" style="background:${escapeHtml(c.hex || '#111')};" title="${escapeHtml(getColorName(c))}" aria-label="${escapeHtml(getColorName(c))}" onclick="hero3DSelectColor('${escapeHtml(active.id)}','${escapeHtml(c.id)}')"></button>`;
-        }).join('')}
-        ${activeCol ? `<span class="showcase3d-color-name">${escapeHtml(getColorName(activeCol))}</span>` : ''}
-      </div>` : '';
-
-    const sizesHtml = unsized
-      ? `<div class="showcase3d-sizes"><button type="button" class="showcase3d-size-btn showcase3d-add-btn" onclick="hero3DQuickAddToCart('${escapeHtml(active.id)}','${ONE_SIZE_TOKEN}')">${escapeHtml(addCartTxt)}</button></div>`
-      : (sizes.length ? `
-        <div class="showcase3d-size-hint">${quickSizeTxt}</div>
-        <div class="showcase3d-sizes">
-          ${sizes.map(s => `<button type="button" class="showcase3d-size-btn ${s.qty <= 0 ? 'out' : ''}" ${s.qty <= 0 ? 'disabled' : ''} onclick="hero3DQuickAddToCart('${escapeHtml(active.id)}','${escapeHtml(s.size)}')">${escapeHtml(s.size)}</button>`).join('')}
-        </div>` : '');
-
-    infoWrap.innerHTML = `
-      <div class="showcase3d-cat">${escapeHtml(getCategoryLabel(active))}</div>
-      <h3 class="showcase3d-title">${escapeHtml(title)}</h3>
-      <div class="showcase3d-price-row">
-        <span class="showcase3d-price">${formatPrice(active.price)}</span>
-        ${hasDisc ? `<span class="showcase3d-old-price">${formatPrice(active.old_price)}</span>` : ''}
-      </div>
-      ${colorsHtml}
-      ${sizesHtml}
-      <div class="showcase3d-actions">
-        <button type="button" class="showcase3d-detail-btn" onclick="openProductDetail('${escapeHtml(active.id)}')">${viewDetailsTxt}</button>
-      </div>`;
-  }
-}
-
-function bindHero3DEvents() {
-  const sec = document.getElementById('showcase3dSection');
-  if (!sec || sec.dataset.bound3d === '1') return;
-  sec.dataset.bound3d = '1';
-
-  const getStage = () => sec.querySelector('.showcase3d-stage');
-  sec.addEventListener('touchstart', (e) => {
-    if (!e.target.closest('.showcase3d-stage')) return;
-    hero3dState.dragStartX = e.touches[0]?.clientX || 0;
-    hero3dState.dragging = true;
-  }, { passive: true });
-  sec.addEventListener('touchend', (e) => {
-    if (!hero3dState.dragging) return;
-    hero3dState.dragging = false;
-    const dx = (e.changedTouches[0]?.clientX || 0) - hero3dState.dragStartX;
-    if (Math.abs(dx) > 40) hero3DStep(dx < 0 ? 1 : -1);
-  }, { passive: true });
-
-  sec.addEventListener('mousedown', (e) => {
-    if (!e.target.closest('.showcase3d-stage') || e.target.closest('button')) return;
-    hero3dState.dragStartX = e.clientX;
-    hero3dState.dragging = true;
-    getStage()?.classList.add('dragging');
-  });
-  window.addEventListener('mouseup', (e) => {
-    if (!hero3dState.dragging) return;
-    hero3dState.dragging = false;
-    getStage()?.classList.remove('dragging');
-    const dx = e.clientX - hero3dState.dragStartX;
-    if (Math.abs(dx) > 45) hero3DStep(dx < 0 ? 1 : -1);
-  });
-}
-
-function renderHero3DShowcase() {
-  const sec = document.getElementById('showcase3dSection');
-  if (!sec) return;
-  const list = getHero3DProducts();
-  if (!list.length) { sec.innerHTML = ''; return; }
-  if (hero3dState.index >= list.length) hero3dState.index = 0;
-
-  const total = list.length;
-  const cardsHtml = list.map((p, i) => {
-    const col = getHero3DActiveColor(p);
-    const imgUrl = getExactColorPhotoUrl(p, col ? col.id : null, null);
-    const cls = getHero3DPositionClass(i, hero3dState.index, total);
-    const title = getLoc(p, 'name');
-    return `
-      <div class="showcase3d-card ${cls}" data-idx="${i}" onclick="if(${i}===hero3dState.index){openProductDetail('${escapeHtml(p.id)}');}else{hero3DGoTo(${i});}">
-        <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(title)}" draggable="false" loading="lazy" />
-      </div>`;
-  }).join('');
-
-  const ticksHtml = list.map((_, i) => `<span class="showcase3d-tick" onclick="hero3DGoTo(${i})"></span>`).join('');
-
-  sec.innerHTML = `
-    <div class="showcase3d-wrap">
-      <div class="showcase3d-stage">
-        <button type="button" class="showcase3d-arrow prev" aria-label="Prev" onclick="hero3DStep(-1)">‹</button>
-        <div class="showcase3d-track">${cardsHtml}</div>
-        <button type="button" class="showcase3d-arrow next" aria-label="Next" onclick="hero3DStep(1)">›</button>
-      </div>
-      <div class="showcase3d-info"></div>
-      <div class="showcase3d-ruler">
-        <div class="showcase3d-ticks">${ticksHtml}</div>
-        <input type="range" class="showcase3d-ruler-input" min="0" max="${Math.max(0, total - 1)}" value="${hero3dState.index}" oninput="hero3DGoTo(this.value)" />
-      </div>
-    </div>`;
-
-  bindHero3DEvents();
-  updateHero3DDOM();
-}
-
-function getHomeTryLooksList() {
-  const active = getActiveTryLooks();
-  const src = active.length > 0 ? active : (Array.isArray(DEMO_TRY_LOOKS) ? DEMO_TRY_LOOKS : []);
-  return src.map(lk => {
-    const norm = normalizeTryLookRecord(lk);
-    if (!norm) return null;
-    if (!norm.coverImage && Array.isArray(norm.items) && norm.items.length) {
-      norm.coverImage = norm.items[0].image || '';
-    }
-    return norm;
-  }).filter(Boolean);
-}
-
-function homeTryLookStep(delta) {
-  const list = getHomeTryLooksList();
-  if (!list.length) return;
-  homeTryLookState.index = (homeTryLookState.index + delta + list.length) % list.length;
-  updateHomeTryLookDOM();
-}
-
-function homeTryLookGoTo(idx) {
-  const list = getHomeTryLooksList();
-  if (!list.length) return;
-  homeTryLookState.index = ((Number(idx) || 0) % list.length + list.length) % list.length;
-  updateHomeTryLookDOM();
-}
-
-function openHomeTryLookItem(lookId) {
-  if (lookId) state.tryLookState.outfitId = lookId;
-  if (state.settings?.try_look_enabled === false) {
-    state.settings.try_look_enabled = true;
-  }
-  openTryLookModal();
-}
-
-function updateHomeTryLookDOM() {
-  const sec = document.getElementById('homeTryLookSection');
-  if (!sec) return;
-  const list = getHomeTryLooksList();
-  if (!list.length) return;
-  const total = list.length;
-  homeTryLookState.index = ((homeTryLookState.index % total) + total) % total;
-  const active = list[homeTryLookState.index];
-  const l = state.lang || 'ru';
-
-  const cards = sec.querySelectorAll('.home-tl-card');
-  cards.forEach((card, i) => {
-    const cls = getHero3DPositionClass(i, homeTryLookState.index, total);
-    card.classList.remove('is-center', 'is-left-1', 'is-right-1', 'is-left-2', 'is-right-2', 'is-hidden');
-    card.classList.add(cls);
-  });
-
-  const panel = sec.querySelector('.home-tl-panel');
-  if (panel && active) {
-    const inLookTitle = l === 'uz' ? 'Ushbu obrazda:' : l === 'en' ? 'In this look:' : 'В этом образе:';
-    const viewBtnTxt = l === 'uz' ? 'KO‘RISH' : l === 'en' ? 'VIEW' : 'СМОТРЕТЬ';
-    const itemsHtml = (active.items || []).map(it => {
-      const clickAttr = it.product ? `onclick="openProductDetail('${escapeHtml(it.product.id)}')"` : '';
-      return `
-        <div class="home-tl-item" ${clickAttr}>
-          ${it.image ? `<img src="${escapeHtml(it.image)}" alt="${escapeHtml(it.title)}" loading="lazy" />` : '<span class="home-tl-item-ph">👞</span>'}
-          <div class="home-tl-item-info">
-            <div class="home-tl-item-title">${escapeHtml(it.title)}</div>
-            ${it.price > 0 ? `<div class="home-tl-item-price">${formatPrice(it.price)}</div>` : ''}
-          </div>
-        </div>`;
-    }).join('');
-
-    panel.innerHTML = `
-      <div class="home-tl-panel-head">
-        <div class="home-tl-kicker">${inLookTitle}</div>
-        <h4 class="home-tl-look-title">${escapeHtml(active.title)}</h4>
-      </div>
-      <div class="home-tl-items-list">${itemsHtml}</div>
-      <button type="button" class="home-tl-view-btn" onclick="openHomeTryLookItem('${escapeHtml(active.id)}')">${viewBtnTxt}</button>`;
-  }
-}
-
-function bindHomeTryLookEvents() {
-  const sec = document.getElementById('homeTryLookSection');
-  if (!sec || sec.dataset.boundTl === '1') return;
-  sec.dataset.boundTl = '1';
-
-  sec.addEventListener('touchstart', (e) => {
-    if (!e.target.closest('.home-tl-stage')) return;
-    homeTryLookState.dragStartX = e.touches[0]?.clientX || 0;
-    homeTryLookState.dragging = true;
-  }, { passive: true });
-  sec.addEventListener('touchend', (e) => {
-    if (!homeTryLookState.dragging) return;
-    homeTryLookState.dragging = false;
-    const dx = (e.changedTouches[0]?.clientX || 0) - homeTryLookState.dragStartX;
-    if (Math.abs(dx) > 40) homeTryLookStep(dx < 0 ? 1 : -1);
-  }, { passive: true });
-
-  sec.addEventListener('mousedown', (e) => {
-    if (!e.target.closest('.home-tl-stage') || e.target.closest('button')) return;
-    homeTryLookState.dragStartX = e.clientX;
-    homeTryLookState.dragging = true;
-  });
-  window.addEventListener('mouseup', (e) => {
-    if (!homeTryLookState.dragging) return;
-    homeTryLookState.dragging = false;
-    const dx = e.clientX - homeTryLookState.dragStartX;
-    if (Math.abs(dx) > 45) homeTryLookStep(dx < 0 ? 1 : -1);
-  });
-}
-
-function renderHomeTryLookCarousel() {
-  const sec = document.getElementById('homeTryLookSection');
-  if (!sec) return;
-  const list = getHomeTryLooksList();
-  if (!list.length) { sec.innerHTML = ''; return; }
-  if (homeTryLookState.index >= list.length) homeTryLookState.index = 0;
-
-  const l = state.lang || 'ru';
-  const heading = l === 'uz' ? 'Obrazni sinab ko‘ring.' : l === 'en' ? 'Try the Look.' : 'Примерьте образ.';
-  const viewBtnTxt = l === 'uz' ? 'KO‘RISH' : l === 'en' ? 'VIEW' : 'СМОТРЕТЬ';
-
-  const cardsHtml = list.map((lk, i) => {
-    const cls = getHero3DPositionClass(i, homeTryLookState.index, list.length);
-    return `
-      <div class="home-tl-card ${cls}" data-idx="${i}" onclick="if(${i}===homeTryLookState.index){openHomeTryLookItem('${escapeHtml(lk.id)}');}else{homeTryLookGoTo(${i});}">
-        ${lk.coverImage ? `<img src="${escapeHtml(lk.coverImage)}" alt="${escapeHtml(lk.title)}" draggable="false" loading="lazy" />` : '<div class="home-tl-ph">✨</div>'}
-        <div class="home-tl-card-overlay">
-          <div class="home-tl-card-title">${escapeHtml(lk.title)}</div>
-          <button type="button" class="home-tl-card-view" onclick="event.stopPropagation();openHomeTryLookItem('${escapeHtml(lk.id)}')">${viewBtnTxt}</button>
-        </div>
-      </div>`;
-  }).join('');
-
-  sec.innerHTML = `
-    <div class="home-tl-wrap">
-      <div class="home-tl-header">
-        <h2 class="home-tl-heading">${heading}</h2>
-      </div>
-      <div class="home-tl-grid">
-        <div class="home-tl-stage">
-          <button type="button" class="home-tl-arrow prev" aria-label="Prev" onclick="homeTryLookStep(-1)">‹</button>
-          <div class="home-tl-track">${cardsHtml}</div>
-          <button type="button" class="home-tl-arrow next" aria-label="Next" onclick="homeTryLookStep(1)">›</button>
-        </div>
-        <div class="home-tl-panel"></div>
-      </div>
-    </div>`;
-
-  bindHomeTryLookEvents();
-  updateHomeTryLookDOM();
-}
-
 Object.assign(window, {
   db, STORAGE_BUCKET, ALL_SIZES, ACC_SIZES_PRESET, CHAT_REACTIONS, NINETY_DAYS_MS, ONE_SIZE_TOKEN, SAMARKAND_BRANCHES,
   COLOR_PALETTE, SHOE_SPECS_CATALOG, CABANI_ACC_SPECS_CATALOG, SPEC_SVG_ICONS, DESIGN_TEMPLATES, HEADER_PRESETS, ACCENT_PRESETS, RADIUS_PRESETS, I18N,
@@ -5833,8 +5103,6 @@ Object.assign(window, {
   addSelectedCombosToCart, openCabaniCartModal, closeCabaniCartModal, toggleCartItemCheck, toggleCartSelectAll, stepCartItemQty, removeCartItem, clearCabaniCart,
   openCheckoutForItems, closeCheckoutModal, setCheckoutDelivery, selectCheckoutBranch, enableCheckoutProfileEdit, checkTypedAddressOnMap, detectGpsLocationForCheckout, checkoutCheckedCartItems, submitTelegramOrder, finalizeCheckoutOrder,
   openPaymentModal, renderPaymentModalUI, copyPaymentField, showReceiptUploadStep, handleReceiptFileSelected, cancelUnpaidOrder, openChatWithOrderContext,
-  renderHero3DShowcase, hero3DStep, hero3DGoTo, hero3DSelectColor, hero3DQuickAddToCart, hero3dState,
-  renderHomeTryLookCarousel, homeTryLookStep, homeTryLookGoTo, openHomeTryLookItem, homeTryLookState,
   renderTryLookEntry, openTryLookModal, closeTryLookModal, selectTryLookGender, selectTryLookCategory, selectTryLookOutfit, renderTryLookModal, addTryLookBundleToCart, askTryLookInChat,
   askProductInTelegram, openCustomerChatModal, closeCustomerChatModal, submitChatIntroGate, toggleReactionPopover, toggleChatReaction,
   renderCustomerChatMessages, sendCustomerChatMessage, handleCustomerChatPhotoSelected, clearCustomerOwnChatHistory, editChatMsg, deleteChatMsg, pushAutomatedChatNotice, respondToPurchaseOffer,
@@ -5864,7 +5132,7 @@ async function initApp() {
     const deepId = new URLSearchParams(window.location.search).get('product');
     if (deepId?.startsWith('demo-') && state.products.length === 0) state.demoMode = true;
 
-    renderPromoBanner(); renderHeroSlider(); renderHero3DShowcase(); renderHomeTryLookCarousel(); renderTryLookEntry(); renderCategories(); renderPersonalBar();
+    renderPromoBanner(); renderHeroSlider(); renderTryLookEntry(); renderCategories(); renderPersonalBar();
     renderProducts(); renderRecentlyViewed(); renderCabaniSizeChart(); updateCartBadges();
 
     if (deepId) { const f = getSourceProducts().find(x => x.id === deepId); if (f) openProductDetail(f.id); }
@@ -5899,3 +5167,4 @@ async function initApp() {
 }
 
 window.addEventListener('DOMContentLoaded', initApp);
+

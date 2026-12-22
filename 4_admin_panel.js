@@ -1,29 +1,10 @@
 // ============================================================================
-// CABANI SHOES — 4_admin_panel.js (v5 Clean Architecture — 1/5-QISM)
+// CABANI SHOES — 4_admin_panel.js (v4 Clean Architecture — 1/4-QISM)
 // Developed by Dilmurod Xamroqulov (@dilmurod_tm)
 // ============================================================================
 
 function admMsg(ru, uz, en) {
   return state.lang === 'uz' ? uz : state.lang === 'en' ? en : ru;
-}
-
-// Helper: Smart media upload (Cloudflare R2 via window.uploadMediaSmart -> Supabase Storage fallback)
-async function uploadAdminMediaSmart(blob, path, contentType, extraMeta = {}) {
-  if (typeof window.uploadMediaSmart === 'function') {
-    const smartRes = await window.uploadMediaSmart(blob, path, contentType, extraMeta);
-    if (typeof smartRes === 'string' && smartRes.trim()) return smartRes.trim();
-    if (smartRes && typeof smartRes === 'object') {
-      const smartUrl = smartRes.url || smartRes.publicUrl || smartRes.data?.publicUrl || '';
-      if (smartUrl) return String(smartUrl).trim();
-      if (smartRes.error) throw smartRes.error;
-    }
-  }
-  const { error } = await db.storage.from(STORAGE_BUCKET).upload(path, blob, {
-    contentType,
-    cacheControl: '3600'
-  });
-  if (error) throw error;
-  return db.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
 }
 
 // ================= 1. ADMIN PANEL LIFECYCLE, TABS & STATS =================
@@ -44,7 +25,6 @@ async function openAdminPanel() {
   if (typeof window.loadAdminOrders === 'function') loaders.push(window.loadAdminOrders());
   if (typeof window.loadStockMovements === 'function') loaders.push(window.loadStockMovements());
   if (typeof window.loadAdminChatThreads === 'function') loaders.push(window.loadAdminChatThreads(true));
-  if (typeof window.loadAdminTryLooks === 'function') loaders.push(window.loadAdminTryLooks());
   if (isOwner) {
     if (typeof window.loadPendingChanges === 'function') loaders.push(window.loadPendingChanges());
     if (typeof window.loadManagedAdmins === 'function') loaders.push(window.loadManagedAdmins());
@@ -89,7 +69,6 @@ function switchAdminTab(tabName) {
   if (tabName === 'admins' && typeof window.loadManagedAdmins === 'function') window.loadManagedAdmins();
   if (tabName === 'control' && typeof window.loadControlCenter === 'function') window.loadControlCenter();
   if (tabName === 'translations' && typeof window.renderGlossaryList === 'function') window.renderGlossaryList();
-  if (tabName === 'looks' && typeof window.loadAdminTryLooks === 'function') window.loadAdminTryLooks();
   if (tabName === 'chat') {
     if (typeof window.loadAdminChatThreads === 'function') window.loadAdminChatThreads(false);
     if (typeof window.startAdminChatPolling === 'function') window.startAdminChatPolling();
@@ -110,7 +89,6 @@ function renderAllAdminViews() {
   if (typeof window.renderAdminCommentsControls === 'function') window.renderAdminCommentsControls();
   if (typeof window.populateSettingsForm === 'function') window.populateSettingsForm();
   if (typeof window.renderGlossaryList === 'function') window.renderGlossaryList();
-  if (typeof window.renderAdminTryLooks === 'function') window.renderAdminTryLooks();
   if (typeof window.applyAdminDynamicLocale === 'function') window.applyAdminDynamicLocale();
 }
 
@@ -119,9 +97,7 @@ function renderAdminStats() {
   if (!mount) return;
   const total = (state.allProducts || []).length;
   const discounted = (state.allProducts || []).filter(p => Number(p.discount_percent) > 0 || (p.old_price && Number(p.old_price) > Number(p.price))).length;
-  const activeOrders = (state.orders || []).filter(o => o.status === 'new' || o.status === 'awaiting_payment');
-  const activeGroupKeys = new Set(activeOrders.map(o => o.order_group_id || o.access_token || o.id));
-  const newOrders = activeGroupKeys.size;
+  const newOrders = (state.orders || []).filter(o => o.status === 'new').length;
   const activeBans = (state.banners || []).length;
   const newLbl = admMsg('Новые', 'Yangi', 'New');
   mount.innerHTML = `
@@ -247,7 +223,6 @@ function setPfProductType(type, keepToggles = false) {
   syncPfSectionFieldsVisibility();
   renderPfColorsList();
   renderPfSpecsPicker();
-  renderPfLive3dPreview();
 }
 
 function renderPfCategoriesPicker() {
@@ -270,7 +245,6 @@ async function autoTranslateProduct() {
   showToast(admMsg('🌐 Перевод (RU ↔ UZ ↔ EN)...', '🌐 Tarjima qilinmoqda (RU ↔ UZ ↔ EN)...', '🌐 Translating (RU ↔ UZ ↔ EN)...'));
   const ok1 = await autoTranslateTriplet('pfNameRu', 'pfNameUz', 'pfNameEn');
   const ok2 = await autoTranslateTriplet('pfDescRu', 'pfDescUz', 'pfDescEn');
-  renderPfLive3dPreview();
   showToast((ok1 || ok2) ? t('savedSuccess') : admMsg('Сначала введите название или описание', 'Avval nom yoki tavsif yozing', 'Enter a name or description first'));
 }
 
@@ -286,12 +260,11 @@ async function autoTranslateExtraSections() {
   showToast(t('savedSuccess'));
 }
 
-// ================= 3. R2-AWARE MEDIA UPLOADER, PRICE SYNC, COLOR BUILDER & 3D PREVIEW =================
+// ================= 3. MEDIA UPLOADER, PRICE SYNC & COLOR BUILDER =================
 function syncDiscountFromPrices() {
   const pr = Number(document.getElementById('pfPrice')?.value) || 0, oldP = Number(document.getElementById('pfOldPrice')?.value) || 0;
   const el = document.getElementById('pfDiscountPct');
   if (el) el.value = (oldP > pr && pr > 0) ? Math.round((1 - pr / oldP) * 100) : 0;
-  renderPfLive3dPreview();
 }
 function syncOldPriceFromPercent() {
   const pr = Number(document.getElementById('pfPrice')?.value) || 0, pct = Number(document.getElementById('pfDiscountPct')?.value) || 0;
@@ -299,7 +272,6 @@ function syncOldPriceFromPercent() {
   if (!el) return;
   if (pr > 0 && pct > 0 && pct < 95) el.value = Math.round((pr / (1 - pct / 100)) / 1000) * 1000;
   else if (pct === 0) el.value = '';
-  renderPfLive3dPreview();
 }
 
 async function handleMediaFilesSelected(files) {
@@ -316,9 +288,9 @@ async function handleMediaFilesSelected(files) {
       const blob = isVideo ? file : await compressImageFile(file);
       const ext = isVideo ? (file.name.split('.').pop() || 'mp4') : 'webp';
       const path = `products/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
-      const mime = isVideo ? file.type : 'image/webp';
-      const publicUrl = await uploadAdminMediaSmart(blob, path, mime, { folder: 'products', originalName: file.name, isVideo });
-      state.pfMediaList.push({ type: isVideo ? 'video' : 'image', url: publicUrl });
+      const { error } = await db.storage.from(STORAGE_BUCKET).upload(path, blob, { contentType: isVideo ? file.type : 'image/webp' });
+      if (error) throw error;
+      state.pfMediaList.push({ type: isVideo ? 'video' : 'image', url: db.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl });
       renderPfMediaPreview();
     } catch (err) { showToast('❌ ' + (err.message || 'Storage')); }
   }
@@ -334,7 +306,6 @@ function renderPfMediaPreview() {
       <button type="button" class="media-prev-del" onclick="removePfMedia(${i})">✕</button>
       <div class="media-prev-order">${i > 0 ? `<button type="button" onclick="movePfMedia(${i},-1)">‹</button>` : ''}${i < state.pfMediaList.length - 1 ? `<button type="button" onclick="movePfMedia(${i},1)">›</button>` : ''}</div>
     </div>`).join('');
-  renderPfLive3dPreview();
 }
 async function removePfMedia(idx) { const r = state.pfMediaList.splice(idx, 1); renderPfMediaPreview(); await deleteMediaFromStorage(r); }
 function movePfMedia(idx, dir) { const tg = idx + dir; if (tg < 0 || tg >= state.pfMediaList.length) return; [state.pfMediaList[idx], state.pfMediaList[tg]] = [state.pfMediaList[tg], state.pfMediaList[idx]]; renderPfMediaPreview(); }
@@ -363,10 +334,10 @@ async function handleColorPhotoUpload(cIdx, files) {
   for (const f of Array.from(files)) {
     try {
       const path = `products/col_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.webp`;
-      const blob = await compressImageFile(f);
-      const publicUrl = await uploadAdminMediaSmart(blob, path, 'image/webp', { folder: 'products', originalName: f.name, isVideo: false });
+      const { error } = await db.storage.from(STORAGE_BUCKET).upload(path, await compressImageFile(f), { contentType: 'image/webp' });
+      if (error) throw error;
       if (!Array.isArray(col.gallery)) col.gallery = [];
-      col.gallery.push(publicUrl);
+      col.gallery.push(db.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl);
     } catch (e) { showToast('❌ ' + (e.message || 'Storage')); }
   }
   renderPfColorsList(); showToast(t('savedSuccess'));
@@ -399,7 +370,6 @@ function stepColorSizeQty(cIdx, sIdx, d) {
 function setColorSizeQty(cIdx, sIdx, val) {
   const it = state.pfColors[cIdx]?.sizes?.[sIdx]; if (!it) return;
   const n = parseInt(val, 10); it.qty = Math.max(0, isNaN(n) ? 0 : n); it.initial_qty = Math.max(Number(it.initial_qty) || 0, it.qty);
-  renderPfLive3dPreview();
 }
 function toggleColorMarketingFlag(cIdx) { if (state.pfColors[cIdx]) { state.pfColors[cIdx].marketing_low_stock = !state.pfColors[cIdx].marketing_low_stock; renderPfColorsList(); } }
 function toggleSizeMarketingFlag(cIdx, sIdx) { const it = state.pfColors[cIdx]?.sizes?.[sIdx]; if (it) { it.marketing_low_stock = !it.marketing_low_stock; renderPfColorsList(); } }
@@ -409,7 +379,6 @@ function renderPfColorsList() {
   const pt = getPfProductType(), unit = getUnitLabel(pt, state.lang);
   if (!state.pfColors?.length) {
     wrap.innerHTML = `<div class="form-hint" style="padding:10px;border-radius:12px;background:var(--bg-surface-alt);">${admMsg('Цвет ещё не выбран. Нажмите на цвет выше, чтобы загрузить фото и указать остаток.', 'Hali rang tanlanmagan. Yuqoridagi ranglardan birini bosing.', 'No colors selected yet. Pick a color above.')}</div>`;
-    renderPfLive3dPreview();
     return;
   }
   const photoHint = admMsg('1. Фото этого цвета (камера или галерея):', '1. Shu rang rasmlari (kamera yoki galereya):', '1. Photos of this color:');
@@ -436,93 +405,6 @@ function renderPfColorsList() {
 
     return `<div class="color-builder-card"><div class="color-builder-head"><div style="display:flex;align-items:center;gap:8px;"><span class="color-swatch-inline" style="width:20px;height:20px;background:${escapeHtml(c.hex)};"></span><strong>${escapeHtml(getColorName(c))}</strong></div><div style="display:flex;gap:6px;"><button type="button" class="btn-mini ${c.marketing_low_stock ? 'gold' : ''}" onclick="toggleColorMarketingFlag(${cIdx})">🔥 ${c.marketing_low_stock ? lowOn : lowOff}</button><button type="button" class="btn-mini danger" onclick="removePfColor(${cIdx})">🗑</button></div></div><div><div class="form-hint" style="margin-bottom:5px;">${photoHint}</div><div class="cb-media-strip">${photosHtml}<label class="cb-add-photo-btn"><span style="font-size:18px;">📷</span><span>${addPhotoTxt}</span><input type="file" accept="image/*" multiple style="display:none;" onchange="handleColorPhotoUpload(${cIdx},this.files)" /></label></div></div>${stockHtml}</div>`;
   }).join('');
-
-  renderPfLive3dPreview();
-}
-
-// V5 Admin Live 3D Showcase Preview (#pfLive3dPreviewCard)
-let __pf3dPreviewActiveCol = -1;
-function selectPf3dPreviewColor(idx) {
-  __pf3dPreviewActiveCol = idx;
-  renderPfLive3dPreview();
-}
-
-function renderPfLive3dPreview() {
-  const card = document.getElementById('pfLive3dPreviewCard');
-  if (!card) return;
-
-  const pt = getPfProductType();
-  const unit = getUnitLabel(pt, state.lang);
-  const mediaList = Array.isArray(state.pfMediaList) ? state.pfMediaList : [];
-  const colorsList = Array.isArray(state.pfColors) ? state.pfColors : [];
-  const nameVal = (
-    (state.lang === 'uz' ? document.getElementById('pfNameUz')?.value : state.lang === 'en' ? document.getElementById('pfNameEn')?.value : document.getElementById('pfNameRu')?.value)
-    || document.getElementById('pfNameRu')?.value
-    || document.getElementById('pfNameUz')?.value
-    || document.getElementById('pfNameEn')?.value
-    || ''
-  ).trim();
-  const priceVal = Number(document.getElementById('pfPrice')?.value) || 0;
-  const oldPriceVal = Number(document.getElementById('pfOldPrice')?.value) || 0;
-  const discPct = Number(document.getElementById('pfDiscountPct')?.value) || (oldPriceVal > priceVal && priceVal > 0 ? Math.round((1 - priceVal / oldPriceVal) * 100) : 0);
-
-  if (__pf3dPreviewActiveCol >= colorsList.length) __pf3dPreviewActiveCol = -1;
-  const activeColor = (__pf3dPreviewActiveCol >= 0) ? colorsList[__pf3dPreviewActiveCol] : null;
-  const activeColImg = activeColor?.gallery?.[0]
-    ? (typeof activeColor.gallery[0] === 'string' ? activeColor.gallery[0] : activeColor.gallery[0]?.url)
-    : '';
-  const firstGeneral = mediaList.find(m => m && m.url) || null;
-  const firstAnyColorImg = colorsList.map(c => c.gallery?.[0]).find(Boolean);
-  const mainUrl = activeColImg || (firstGeneral ? firstGeneral.url : (typeof firstAnyColorImg === 'string' ? firstAnyColorImg : firstAnyColorImg?.url || ''));
-  const isMainVideo = !activeColImg && firstGeneral && firstGeneral.type === 'video';
-
-  const headingTxt = admMsg('👁 Вот так увидит клиент (3D витрина)', '👁 Mijozga mana shunday ko‘rinadi (3D vitrina)', '👁 Customer Live 3D Preview');
-  const emptyHint = admMsg('Загрузите главное фото или фото цвета, чтобы увидеть живой 3D-предпросмотр.', 'Jonli 3D ko‘rinishni ko‘rish uchun asosiy rasm yoki rang rasmini yuklang.', 'Upload a main or color photo to see the live 3D preview.');
-  const totQty = colorsList.reduce((sum, c) => sum + (c.sizes || []).reduce((s, x) => s + Math.max(0, Number(x.qty) || 0), 0), 0);
-
-  const stageHtml = mainUrl
-    ? (isMainVideo
-        ? `<video src="${escapeHtml(mainUrl)}" muted autoplay loop playsinline style="max-width:100%;max-height:220px;border-radius:14px;object-fit:contain;"></video>`
-        : `<img src="${escapeHtml(mainUrl)}" alt="" style="max-width:100%;max-height:220px;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(9,34,64,0.28));transition:transform .35s ease;" />`)
-    : `<div style="padding:36px 16px;text-align:center;color:var(--text-muted);font-size:12.5px;">${pt === 'shoes' ? '👟' : '👜'}<div style="margin-top:6px;">${emptyHint}</div></div>`;
-
-  const colorStripHtml = colorsList.length
-    ? `<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px;">
-        ${colorsList.map((c, idx) => {
-          const g0 = c.gallery?.[0];
-          const gUrl = typeof g0 === 'string' ? g0 : (g0?.url || '');
-          const isActive = idx === __pf3dPreviewActiveCol;
-          const cQty = (c.sizes || []).reduce((s, x) => s + Math.max(0, Number(x.qty) || 0), 0);
-          return `<button type="button" class="depth-color-item ${isActive ? 'active' : ''}" onclick="selectPf3dPreviewColor(${idx})" style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:12px;border:1.5px solid ${isActive ? 'var(--accent-gold)' : 'var(--border-subtle)'};background:var(--bg-surface);cursor:pointer;">
-            ${gUrl ? `<img src="${escapeHtml(gUrl)}" alt="" style="width:26px;height:26px;border-radius:7px;object-fit:cover;" />` : `<span class="color-swatch-inline" style="width:16px;height:16px;background:${escapeHtml(c.hex || '#111')};"></span>`}
-            <span style="font-size:11.5px;font-weight:700;color:var(--text-primary);">${escapeHtml(getColorName(c))}</span>
-            <span style="font-size:10.5px;color:${cQty > 0 ? 'var(--success)' : 'var(--danger)'};font-weight:700;">${cQty}</span>
-          </button>`;
-        }).join('')}
-      </div>`
-    : '';
-
-  const generalThumbsCount = mediaList.length;
-  const colorPhotosCount = colorsList.reduce((acc, c) => acc + (Array.isArray(c.gallery) ? c.gallery.length : 0), 0);
-
-  card.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-      <strong style="font-size:13px;">${headingTxt}</strong>
-      <span class="admin-badge">3D • ${generalThumbsCount + colorPhotosCount} ${admMsg('фото', 'rasm', 'media')}${colorsList.length ? ` • ${totQty} ${unit}` : ''}</span>
-    </div>
-    <div class="detail-3d-stage" style="position:relative;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;border-radius:16px;background:radial-gradient(circle at 50% 35%, rgba(212,175,55,0.14), rgba(9,34,64,0.06) 70%);perspective:900px;overflow:hidden;">
-      ${discPct > 0 ? `<span style="position:absolute;top:10px;left:10px;background:var(--danger);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;z-index:2;">-${discPct}%</span>` : ''}
-      <span style="position:absolute;top:10px;right:10px;background:rgba(9,34,64,0.75);color:#fff;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;z-index:2;">${pt === 'shoes' ? '👟' : '👜'} ${pt === 'accessory' ? admMsg('Безразмерный', 'Razmersiz', 'One Size') : admMsg('С размерами', 'Razmerli', 'Sized')}</span>
-      ${stageHtml}
-    </div>
-    ${colorStripHtml}
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border-subtle);">
-      <div style="font-weight:700;font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(nameVal || admMsg('Название модели...', 'Model nomi...', 'Model name...'))}</div>
-      <div style="display:flex;align-items:center;gap:8px;">
-        ${oldPriceVal > priceVal && priceVal > 0 ? `<span style="font-size:12px;color:var(--text-muted);text-decoration:line-through;">${formatPrice(oldPriceVal)}</span>` : ''}
-        <strong style="font-size:14px;color:var(--accent-gold);">${priceVal > 0 ? formatPrice(priceVal) : '—'}</strong>
-      </div>
-    </div>`;
 }
 
 // ================= 4. SPECS PICKER & PRODUCT FORM OPEN / SAVE / DELETE =================
@@ -566,7 +448,6 @@ function openProductFormModal(prodId = null) {
   syncVariantsFromProductsJson();
   populateAdminDropdowns();
   buildPfColorPalette();
-  __pf3dPreviewActiveCol = -1;
   const p = prodId ? (state.allProducts || []).find(x => x.id === prodId) : null;
   const meta = p ? getProductMeta(p) : { product_type: 'shoes', show_size_chart: true, show_material: true, show_sole: true, show_delivery: true, show_store: true, dim_ru: '', dim_uz: '', dim_en: '' };
   const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ''; };
@@ -604,7 +485,6 @@ function openProductFormModal(prodId = null) {
 
   setPfProductType(meta.product_type, true);
   renderPfMediaPreview();
-  renderPfLive3dPreview();
   document.getElementById('productFormModal')?.classList.add('open');
 }
 function closeProductFormModal() { document.getElementById('productFormModal')?.classList.remove('open'); }
@@ -787,10 +667,6 @@ function renderAdminTrash() {
     : state.trash.map(i => `<div class="admin-item-row"><div class="admin-item-info"><div class="admin-item-title">${escapeHtml(i.name)}</div><div class="admin-item-sub">💰 ${formatPrice(i.price)} • 🗑 ${formatDateTimeFull(i.deleted_at)}</div></div></div>`).join('');
 }
 
-// ============================================================================
-// CABANI SHOES — 4_admin_panel.js (v5 Clean Architecture — 2/5-QISM)
-// ============================================================================
-
 // ================= 5. BULK DISCOUNTS & PRICE HISTORY =================
 async function executeBulkDiscountInternal(catId, pct, mode, skipConfirm = false) {
   window.__lastBulkSnapshot = null;
@@ -849,6 +725,10 @@ function renderAdminHistory() {
       <td style="color:var(--text-secondary);">${escapeHtml(h.note || '')}</td>
     </tr>`).join('');
 }
+
+// ============================================================================
+// CABANI SHOES — 4_admin_panel.js (v4 Clean Architecture — 2/4-QISM)
+// ============================================================================
 
 // ================= 6. CATEGORIES (CRUD, REORDER, AUTO-TRANSLATE & DISCOUNT FILTER) =================
 async function autoTranslateCategory() {
@@ -1009,7 +889,7 @@ async function deleteCategory(id) {
   await fetchStorefrontData(); renderAllAdminViews(); showToast(t('deletedSuccess'));
 }
 
-// ================= 7. BANNERS (R2-AWARE HD/GIF/VIDEO, 10 EFFECTS & LIVE PREVIEW) =================
+// ================= 7. BANNERS (HD/GIF/VIDEO, 10 EFFECTS & LIVE PREVIEW) =================
 let isSavingBannerLock = false;
 
 async function autoTranslateBanner() {
@@ -1037,12 +917,9 @@ async function handleBannerImageSelected(file) {
   try {
     const prevUrl = getCurrentBannerUrl(), fmt = await detectRealMediaFormat(file);
     const path = `banners/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${fmt.ext}`;
-    const rawBlob = new Blob([file], { type: fmt.mime });
-    const url = await uploadAdminMediaSmart(rawBlob, path, fmt.mime, {
-      folder: 'banners',
-      originalName: file.name,
-      isVideo: String(fmt.mime || '').startsWith('video/')
-    });
+    const { error } = await db.storage.from(STORAGE_BUCKET).upload(path, new Blob([file], { type: fmt.mime }), { contentType: fmt.mime, cacheControl: '3600' });
+    if (error) throw error;
+    const url = db.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
     if (prevUrl) await deleteMediaFromStorage([{ url: prevUrl }]);
     const urlInp = document.getElementById('banImageUrl'); if (urlInp) urlInp.value = url;
     updateBannerLivePreview();
@@ -1270,11 +1147,7 @@ async function applyInventoryDeltaToProduct(productId, colorHint, sizeHint, delt
   return { ok: true, prevQty, nextQty, size: logSz, colorId: mCol.id || '', colorName: colNameLabel, unitCost, unitSell, totalProfit };
 }
 
-// ============================================================================
-// CABANI SHOES — 4_admin_panel.js (v5 Clean Architecture — 3/5-QISM)
-// ============================================================================
-
-// ================= 9. GROUPED ORDERS, RECEIPT VIEWER, CUSTOMER HISTORY & AUTO-CHAT =================
+// ================= 9. ORDERS MANAGEMENT & AUTO-CHAT NOTIFICATIONS =================
 function getOrderChatNoticeTemplates(langCode) {
   return {
     ru: {
@@ -1298,209 +1171,17 @@ function getOrderChatNoticeTemplates(langCode) {
   }[langCode || 'ru'] || {};
 }
 
-function escAttrJs(str) {
-  return String(str ?? '')
-    .replace(/\\/g, '\\\\')
-    .replace(/'/g, "\\'")
-    .replace(/"/g, '&quot;')
-    .replace(/\r?\n/g, ' ');
-}
-
-function getOrderGroupKey(o) {
-  if (o.order_group_id) return `grp:${o.order_group_id}`;
-  if (o.access_token) return `tok:${o.access_token}`;
-  return `single:${o.id}`;
-}
-
-function groupOrdersForAdmin(ordersList) {
-  const map = new Map();
-  (ordersList || []).forEach(o => {
-    const key = getOrderGroupKey(o);
-    if (!map.has(key)) {
-      map.set(key, {
-        key,
-        isMulti: false,
-        groupId: o.order_group_id || o.access_token || o.id,
-        items: [],
-        created_at: o.created_at,
-        customer_name: o.customer_name || '',
-        customer_phone: o.customer_phone || '',
-        customer_address: o.customer_address || '',
-        customer_note: o.customer_note || '',
-        device_id: o.device_id || '',
-        receipt_url: o.receipt_url || '',
-        payment_method: o.payment_method || '',
-        payment_status: o.payment_status || '',
-        source: o.source || 'online',
-        status: o.status || 'new',
-        confirmed_by: o.confirmed_by || '',
-        admin_note: o.admin_note || '',
-        reviewed_at: o.reviewed_at || '',
-        totalQty: 0,
-        totalSum: 0,
-        totalProfit: 0
-      });
-    }
-    const g = map.get(key);
-    g.items.push(o);
-    const q = Math.max(1, Number(o.qty) || 1);
-    const pr = Number(o.price) || 0;
-    g.totalQty += q;
-    g.totalSum += pr * q;
-    g.totalProfit += Number(o.profit) || 0;
-    if (!g.customer_name && o.customer_name) g.customer_name = o.customer_name;
-    if (!g.customer_phone && o.customer_phone) g.customer_phone = o.customer_phone;
-    if (!g.customer_address && o.customer_address) g.customer_address = o.customer_address;
-    if (!g.customer_note && o.customer_note) g.customer_note = o.customer_note;
-    if (!g.device_id && o.device_id) g.device_id = o.device_id;
-    if (!g.receipt_url && o.receipt_url) g.receipt_url = o.receipt_url;
-    if (!g.payment_method && o.payment_method) g.payment_method = o.payment_method;
-    if (!g.payment_status && o.payment_status) g.payment_status = o.payment_status;
-    if (!g.confirmed_by && o.confirmed_by) g.confirmed_by = o.confirmed_by;
-    if (!g.admin_note && o.admin_note) g.admin_note = o.admin_note;
-    if (!g.reviewed_at && o.reviewed_at) g.reviewed_at = o.reviewed_at;
-    if (o.created_at && new Date(o.created_at) > new Date(g.created_at || 0)) g.created_at = o.created_at;
-  });
-
-  const groups = Array.from(map.values()).map(g => {
-    g.isMulti = g.items.length > 1;
-    const statuses = new Set(g.items.map(i => i.status || 'new'));
-    if (statuses.size === 1) {
-      g.status = [...statuses][0];
-    } else if (statuses.has('awaiting_payment')) {
-      g.status = 'awaiting_payment';
-    } else if (statuses.has('new')) {
-      g.status = 'new';
-    } else if (statuses.has('shipping')) {
-      g.status = 'shipping';
-    } else if (statuses.has('sold')) {
-      g.status = 'sold';
-    } else if (statuses.has('contacted')) {
-      g.status = 'contacted';
-    } else {
-      g.status = 'cancelled';
-    }
-    if (!g.payment_status) {
-      if (g.status === 'sold') g.payment_status = 'paid';
-      else if (g.status === 'cancelled') g.payment_status = 'rejected';
-      else if (g.receipt_url) g.payment_status = 'pending_review';
-      else if (g.status === 'awaiting_payment') g.payment_status = 'unpaid';
-    }
-    return g;
-  });
-
-  groups.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
-  return groups;
-}
-
-function getOrderStatusLabels(lang) {
-  return {
-    ru: {
-      empty: 'Пока нет заказов',
-      confirm: '✅ Подтвердить',
-      ship: '🚚 В пути',
-      reject: '❌ Отклонить',
-      noteBtn: '📝 Прим.',
-      receiptBtn: '🧾 Чек',
-      chatBtn: '💬 Чат',
-      historyBtn: '📜 История',
-      by: 'Админ',
-      reason: 'Комментарий / Причина',
-      bundleBadge: 'Комплект',
-      totalLbl: 'Итого',
-      noStockWarn: 'Со склада ещё не списано',
-      st: {
-        awaiting_payment: '⏳ Ожидает оплаты',
-        new: '🟡 Новый',
-        contacted: '🔵 Связались',
-        shipping: '🚚 В пути',
-        sold: '🟢 Подтверждён',
-        cancelled: '🔴 Отклонён'
-      },
-      paySt: {
-        unpaid: 'Не оплачен',
-        pending_review: 'Чек на проверке',
-        paid: 'Оплачено',
-        rejected: 'Оплата отклонена'
-      }
-    },
-    uz: {
-      empty: 'Hali buyurtmalar yo‘q',
-      confirm: '✅ Tasdiqlash',
-      ship: '🚚 Yo‘lda',
-      reject: '❌ Rad etish',
-      noteBtn: '📝 Izoh',
-      receiptBtn: '🧾 Chekni ko‘rish',
-      chatBtn: '💬 Mijoz chatiga',
-      historyBtn: '📜 Mijoz tarixi',
-      by: 'Admin',
-      reason: 'Izoh / Sabab',
-      bundleBadge: 'To‘plam',
-      totalLbl: 'Jami',
-      noStockWarn: 'Ombordan hali ayrilmagan',
-      st: {
-        awaiting_payment: '⏳ To‘lov kutilmoqda',
-        new: '🟡 Yangi',
-        contacted: '🔵 Bog‘lanildi',
-        shipping: '🚚 Yo‘lda',
-        sold: '🟢 Tasdiqlandi',
-        cancelled: '🔴 Rad etildi'
-      },
-      paySt: {
-        unpaid: 'To‘lanmagan',
-        pending_review: 'Chek tekshirilmoqda',
-        paid: 'To‘langan',
-        rejected: 'To‘lov rad etildi'
-      }
-    },
-    en: {
-      empty: 'No orders yet',
-      confirm: '✅ Confirm',
-      ship: '🚚 In Transit',
-      reject: '❌ Reject',
-      noteBtn: '📝 Note',
-      receiptBtn: '🧾 Receipt',
-      chatBtn: '💬 Chat',
-      historyBtn: '📜 History',
-      by: 'Admin',
-      reason: 'Note / Reason',
-      bundleBadge: 'Bundle',
-      totalLbl: 'Total',
-      noStockWarn: 'Not deducted from stock yet',
-      st: {
-        awaiting_payment: '⏳ Awaiting Payment',
-        new: '🟡 New',
-        contacted: '🔵 Contacted',
-        shipping: '🚚 In Transit',
-        sold: '🟢 Confirmed',
-        cancelled: '🔴 Rejected'
-      },
-      paySt: {
-        unpaid: 'Unpaid',
-        pending_review: 'Receipt in Review',
-        paid: 'Paid',
-        rejected: 'Payment Rejected'
-      }
-    }
-  }[lang || 'ru'];
-}
-
 async function loadAdminOrders() {
   try {
     const rpcRes = await db.rpc('admin_list_orders');
     if (!rpcRes.error && Array.isArray(rpcRes.data)) state.orders = rpcRes.data;
     else {
-      const tbl = await db.from('orders').select('*').order('created_at', { ascending: false }).limit(180);
+      const tbl = await db.from('orders').select('*').order('created_at', { ascending: false }).limit(120);
       if (Array.isArray(tbl.data)) state.orders = tbl.data;
     }
   } catch (_) {}
   const badge = document.getElementById('ordersNewCountBadge');
-  if (badge) {
-    const activeOrders = (state.orders || []).filter(o => o.status === 'new' || o.status === 'awaiting_payment');
-    const cnt = new Set(activeOrders.map(getOrderGroupKey)).size;
-    badge.textContent = cnt;
-    badge.style.display = cnt > 0 ? 'inline-block' : 'none';
-  }
+  if (badge) { const cnt = (state.orders || []).filter(o => o.status === 'new').length; badge.textContent = cnt; badge.style.display = cnt > 0 ? 'inline-block' : 'none'; }
   renderAdminOrders();
   renderAdminStats();
 }
@@ -1508,410 +1189,41 @@ async function loadAdminOrders() {
 function renderAdminOrders() {
   const mount = document.getElementById('adminOrdersList'); if (!mount) return;
   const l = state.lang || 'ru', isOwner = state.adminRole === 'owner';
-  const O = getOrderStatusLabels(l);
-  const groups = groupOrdersForAdmin(state.orders || []);
+  const O = {
+    ru: { empty: 'Пока нет заказов', confirm: '✅ Подтвердить', ship: '🚚 В пути', reject: '❌ Отклонить', noteBtn: '📝 Прим.', by: 'Админ', reason: 'Комментарий / Причина', st: { new: '🟡 Новый', contacted: '🔵 Связались', shipping: '🚚 В пути', sold: '🟢 Подтверждён', cancelled: '🔴 Отклонён' } },
+    uz: { empty: 'Hali buyurtmalar yo‘q', confirm: '✅ Tasdiqlash', ship: '🚚 Yo‘lda', reject: '❌ Rad etish', noteBtn: '📝 Izoh', by: 'Admin', reason: 'Izoh / Sabab', st: { new: '🟡 Yangi', contacted: '🔵 Bog‘lanildi', shipping: '🚚 Yo‘lda', sold: '🟢 Tasdiqlandi', cancelled: '🔴 Rad etildi' } },
+    en: { empty: 'No orders yet', confirm: '✅ Confirm', ship: '🚚 In Transit', reject: '❌ Reject', noteBtn: '📝 Note', by: 'Admin', reason: 'Note / Reason', st: { new: '🟡 New', contacted: '🔵 Contacted', shipping: '🚚 In Transit', sold: '🟢 Confirmed', cancelled: '🔴 Rejected' } }
+  }[l];
 
-  if (!groups.length) {
-    mount.innerHTML = `<p class="form-hint" style="text-align:center;padding:18px;">${O.empty}</p>`;
-    return;
-  }
-
-  mount.innerHTML = groups.map(g => {
-    const borderStyle = g.status === 'sold'
-      ? 'border-color:rgba(30,126,83,0.45);'
-      : g.status === 'cancelled'
-        ? 'border-color:rgba(201,59,59,0.45);'
-        : g.status === 'awaiting_payment'
-          ? 'border-color:rgba(212,175,55,0.65);'
-          : '';
-
-    const payBadgeColor = g.payment_status === 'paid'
-      ? 'background:rgba(30,126,83,0.14);color:var(--success);'
-      : g.payment_status === 'rejected'
-        ? 'background:rgba(201,59,59,0.14);color:var(--danger);'
-        : g.payment_status === 'pending_review'
-          ? 'background:rgba(212,175,55,0.18);color:var(--accent-gold);'
-          : 'background:var(--bg-surface-alt);color:var(--text-secondary);';
-
-    const itemsHtml = g.items.map(o => {
-      const p = (state.allProducts || []).find(x => x.id === o.product_id);
-      const isAcc = p ? isAccessoryProduct(p) : isNoSizeToken(String(o.selected_size || '').split('|')[0]);
-      const unit = getUnitLabel(p || (isAcc ? 'accessory' : 'shoes'), l);
-      const colName = (o.color_name || String(o.selected_size || '').split('|')[1] || '').trim();
-      const thumbUrl = getExactColorPhotoUrl(p, o.color_id, colName);
-      const pTitle = p ? (getLoc(p, 'name') || o.product_name) : (o.product_name || '—');
-      const cleanSpec = formatOrderSpecClean(o.selected_size, o.color_name, p);
-      const qty = Math.max(1, Number(o.qty) || 1);
-      return `
-        <div class="admin-order-group-item" style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border-subtle);">
-          <div class="admin-item-thumb" style="width:48px;height:48px;flex-shrink:0;">${thumbUrl ? `<img src="${escapeHtml(thumbUrl)}" alt="" />` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;">${isAcc ? '👜' : '👟'}</div>`}</div>
-          <div class="admin-item-info" style="flex:1;min-width:0;">
-            <div class="admin-item-title" style="font-size:13px;">${escapeHtml(pTitle)} ${o.article ? `<span style="color:var(--text-muted);font-size:11px;">(${escapeHtml(o.article)})</span>` : ''}</div>
-            <div class="admin-item-sub">${isAcc ? '🎨' : '📏🎨'} ${escapeHtml(cleanSpec)} (<strong>${qty} ${unit}</strong>) • 💰 <strong>${formatPrice(o.price)}</strong>${isOwner && o.status === 'sold' ? ` • <strong style="color:var(--success);">+${Number(o.profit || 0).toLocaleString('ru-RU')}</strong>` : ''}</div>
-          </div>
-          ${g.isMulti ? `<div style="font-size:11px;font-weight:700;white-space:nowrap;">${O.st[o.status] || o.status}</div>` : ''}
-        </div>`;
-    }).join('');
-
-    const receiptTitle = `${g.customer_name || admMsg('Клиент', 'Mijoz', 'Customer')} • ${formatPrice(g.totalSum)}`;
-    const primaryOrderId = g.items[0]?.id || '';
-    const hasSold = g.items.some(i => i.status === 'sold');
-    const allSold = g.items.every(i => i.status === 'sold');
-    const allCancelled = g.items.every(i => i.status === 'cancelled');
-    const allShipping = g.items.every(i => i.status === 'shipping');
-    const shortCode = String(g.groupId || primaryOrderId).slice(0, 8).toUpperCase();
-
+  if (!state.orders?.length) { mount.innerHTML = `<p class="form-hint" style="text-align:center;padding:18px;">${O.empty}</p>`; return; }
+  mount.innerHTML = state.orders.map(o => {
+    const p = (state.allProducts || []).find(x => x.id === o.product_id);
+    const isAcc = p ? isAccessoryProduct(p) : isNoSizeToken(String(o.selected_size || '').split('|')[0]);
+    const unit = getUnitLabel(p || (isAcc ? 'accessory' : 'shoes'), l);
+    const colName = (o.color_name || String(o.selected_size || '').split('|')[1] || '').trim();
+    const thumbUrl = getExactColorPhotoUrl(p, o.color_id, colName);
+    const pTitle = p ? (getLoc(p, 'name') || o.product_name) : (o.product_name || '—');
+    const cleanSpec = formatOrderSpecClean(o.selected_size, o.color_name, p);
     return `
-      <div class="admin-order-group-card admin-item-row" style="flex-direction:column;align-items:stretch;gap:8px;${borderStyle}">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid var(--border-subtle);">
-          <div style="display:flex;flex-direction:column;gap:3px;min-width:0;flex:1;">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <strong style="font-size:13.5px;">#${escapeHtml(shortCode)}</strong>
-              ${g.isMulti ? `<span class="admin-badge" style="background:var(--accent-gold);color:#fff;">📦 ${O.bundleBadge} (${g.items.length})</span>` : ''}
-              <span style="font-size:12px;font-weight:700;">${O.st[g.status] || g.status}</span>
-              ${g.payment_status ? `<span class="admin-badge" style="${payBadgeColor}">💳 ${O.paySt[g.payment_status] || escapeHtml(g.payment_status)}</span>` : ''}
-              ${g.source === 'offline' ? `<span class="admin-badge">🏪 Offline</span>` : ''}
-            </div>
-            ${(g.customer_name || g.customer_phone || g.customer_address) ? `<div style="font-size:12.5px;font-weight:600;color:var(--accent-gold);display:flex;flex-wrap:wrap;gap:8px;">${g.customer_name ? `<span>👤 ${escapeHtml(g.customer_name)}</span>` : ''}${g.customer_phone ? `<span>📞 <a href="tel:${escapeHtml(g.customer_phone)}">${escapeHtml(g.customer_phone)}</a></span>` : ''}${g.customer_address ? `<span>📍 ${escapeHtml(g.customer_address)}</span>` : ''}</div>` : ''}
-            ${g.customer_note ? `<div style="font-size:11.5px;color:var(--text-secondary);">💬 ${escapeHtml(g.customer_note)}</div>` : ''}
-            ${g.status === 'awaiting_payment' ? `<div style="font-size:11px;color:var(--warning);font-weight:600;">ℹ️ ${O.noStockWarn}</div>` : ''}
-          </div>
-          <div style="text-align:right;white-space:nowrap;">
-            <div style="font-size:14px;font-weight:800;color:var(--text-primary);">${O.totalLbl}: ${formatPrice(g.totalSum)}</div>
-            ${isOwner && hasSold ? `<div style="font-size:11.5px;font-weight:700;color:var(--success);">+${Number(g.totalProfit || 0).toLocaleString('ru-RU')} ${t('currency')}</div>` : ''}
-            <div style="font-size:10.5px;color:var(--text-muted);">🕒 ${formatDateTimeFull(g.created_at)}</div>
-          </div>
+      <div class="admin-item-row" style="${o.status === 'sold' ? 'border-color:rgba(30,126,83,0.45);' : o.status === 'cancelled' ? 'border-color:rgba(201,59,59,0.45);' : ''}">
+        <div class="admin-item-thumb">${thumbUrl ? `<img src="${escapeHtml(thumbUrl)}" alt="" />` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;">${isAcc ? '👜' : '👟'}</div>`}</div>
+        <div class="admin-item-info">
+          <div class="admin-item-title">${escapeHtml(pTitle)} ${o.article ? `(${escapeHtml(o.article)})` : ''}</div>
+          ${o.customer_name || o.customer_phone || o.customer_address ? `<div style="font-size:12.5px;font-weight:600;color:var(--accent-gold);display:flex;flex-wrap:wrap;gap:6px;">${o.customer_name ? `<span>👤 ${escapeHtml(o.customer_name)}</span>` : ''}${o.customer_phone ? `<span>📞 <a href="tel:${escapeHtml(o.customer_phone)}">${escapeHtml(o.customer_phone)}</a></span>` : ''}${o.customer_address ? `<span>📍 ${escapeHtml(o.customer_address)}</span>` : ''}</div>` : ''}
+          ${o.customer_note ? `<div style="font-size:11.5px;color:var(--text-secondary);">💬 ${escapeHtml(o.customer_note)}</div>` : ''}
+          <div class="admin-item-sub">${isAcc ? '🎨' : '📏🎨'} ${escapeHtml(cleanSpec)} (<strong>${o.qty || 1} ${unit}</strong>) • 💰 <strong>${formatPrice(o.price)}</strong>${isOwner && o.status === 'sold' ? ` • <strong style="color:var(--success);">+${Number(o.profit || 0).toLocaleString('ru-RU')}</strong>` : ''} • 🕒 ${formatDateTimeFull(o.created_at)}</div>
+          <div style="font-size:12px;font-weight:700;margin-top:2px;">${O.st[o.status] || o.status}</div>
         </div>
-
-        <div class="admin-order-group-items" style="display:flex;flex-direction:column;">
-          ${itemsHtml}
+        <div class="admin-item-actions">
+          ${o.status !== 'sold' ? `<button type="button" class="btn-mini success" onclick="handleAdminOrderDecision('${o.id}','sold')">${O.confirm}</button>` : ''}
+          ${o.status !== 'shipping' && o.status !== 'sold' ? `<button type="button" class="btn-mini" onclick="handleAdminOrderDecision('${o.id}','shipping')">${O.ship}</button>` : ''}
+          ${o.status !== 'cancelled' ? `<button type="button" class="btn-mini danger" onclick="handleAdminOrderDecision('${o.id}','cancelled')">${O.reject}</button>` : ''}
+          <button type="button" class="btn-mini" onclick="handleAdminOrderDecision('${o.id}','note_only')">${O.noteBtn}</button>
+          <button type="button" class="btn-mini danger" onclick="deleteOrder('${o.id}')">🗑</button>
         </div>
-
-        <div class="admin-item-actions" style="flex-wrap:wrap;justify-content:flex-start;gap:6px;padding-top:4px;">
-          ${g.receipt_url ? `<button type="button" class="btn-mini gold" onclick="openAdminReceiptModal('${escAttrJs(g.receipt_url)}','${escAttrJs(receiptTitle)}')">${O.receiptBtn}</button>` : ''}
-          ${g.device_id ? `<button type="button" class="btn-mini" onclick="openOrderCustomerChat('${escAttrJs(g.device_id)}')">${O.chatBtn}</button>` : ''}
-          ${(g.customer_phone || g.device_id) ? `<button type="button" class="btn-mini" onclick="openAdminCustHistoryModal('${escAttrJs(g.customer_phone)}','${escAttrJs(g.device_id)}','${escAttrJs(g.customer_name)}')">${O.historyBtn}</button>` : ''}
-          ${!allSold ? `<button type="button" class="btn-mini success" onclick="handleAdminOrderGroupDecision('${escAttrJs(g.key)}','sold')">${O.confirm}</button>` : ''}
-          ${!allShipping && !allSold ? `<button type="button" class="btn-mini" onclick="handleAdminOrderGroupDecision('${escAttrJs(g.key)}','shipping')">${O.ship}</button>` : ''}
-          ${!allCancelled ? `<button type="button" class="btn-mini danger" onclick="handleAdminOrderGroupDecision('${escAttrJs(g.key)}','cancelled')">${O.reject}</button>` : ''}
-          <button type="button" class="btn-mini" onclick="handleAdminOrderGroupDecision('${escAttrJs(g.key)}','note_only')">${O.noteBtn}</button>
-          <button type="button" class="btn-mini danger" onclick="${g.isMulti ? `deleteOrderGroup('${escAttrJs(g.key)}')` : `deleteOrder('${escAttrJs(primaryOrderId)}')`}">🗑</button>
-        </div>
-
-        ${(g.confirmed_by || g.admin_note) ? `<div class="order-audit-footer">${g.confirmed_by ? `<div>👤 <strong>${O.by}:</strong> ${escapeHtml(g.confirmed_by)} ${g.reviewed_at ? `(${formatDateTimeFull(g.reviewed_at)})` : ''}</div>` : ''}${g.admin_note ? `<div style="color:${g.status === 'cancelled' ? 'var(--danger)' : 'var(--text-primary)'};">📝 <strong>${O.reason}:</strong> ${escapeHtml(g.admin_note)}</div>` : ''}</div>` : ''}
+        ${(o.confirmed_by || o.admin_note) ? `<div class="order-audit-footer">${o.confirmed_by ? `<div>👤 <strong>${O.by}:</strong> ${escapeHtml(o.confirmed_by)} ${o.reviewed_at ? `(${formatDateTimeFull(o.reviewed_at)})` : ''}</div>` : ''}${o.admin_note ? `<div style="color:${o.status === 'cancelled' ? 'var(--danger)' : 'var(--text-primary)'};">📝 <strong>${O.reason}:</strong> ${escapeHtml(o.admin_note)}</div>` : ''}</div>` : ''}
       </div>`;
   }).join('');
-}
-
-async function openOrderCustomerChat(deviceId) {
-  if (!deviceId) return;
-  switchAdminTab('chat');
-  if (typeof window.loadAdminChatThreads === 'function') await window.loadAdminChatThreads(true);
-  if (typeof window.openAdminChatThread === 'function') await window.openAdminChatThread(deviceId);
-}
-
-// Receipt viewer modal (#admReceiptModal, #admReceiptTitle, #admReceiptBody)
-function openAdminReceiptModal(url, title = '') {
-  const modal = document.getElementById('admReceiptModal');
-  const titleEl = document.getElementById('admReceiptTitle');
-  const bodyEl = document.getElementById('admReceiptBody');
-  if (!modal || !bodyEl || !url) return;
-
-  if (titleEl) titleEl.textContent = title ? `🧾 ${title}` : admMsg('🧾 Чек оплаты', '🧾 To‘lov cheki', '🧾 Payment Receipt');
-  const safeUrl = escapeHtml(url);
-  const cleanPath = String(url).split('?')[0].toLowerCase();
-  const isPdf = cleanPath.endsWith('.pdf') || String(url).toLowerCase().includes('application/pdf');
-  const openOrigLbl = admMsg('↗ Открыть оригинал в новой вкладке', '↗ Aslini yangi oynada ochish', '↗ Open original in new tab');
-
-  if (isPdf) {
-    bodyEl.innerHTML = `
-      <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
-        <iframe src="${safeUrl}" style="width:100%;height:65vh;border:1px solid var(--border-subtle);border-radius:12px;background:#fff;"></iframe>
-        <a href="${safeUrl}" target="_blank" rel="noopener" class="btn-primary" style="text-align:center;text-decoration:none;">${openOrigLbl}</a>
-      </div>`;
-  } else {
-    bodyEl.innerHTML = `
-      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;">
-        <a href="${safeUrl}" target="_blank" rel="noopener" style="display:block;max-width:100%;text-align:center;">
-          <img src="${safeUrl}" alt="Receipt" style="max-width:100%;max-height:70vh;object-fit:contain;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,0.22);background:#fff;" />
-        </a>
-        <a href="${safeUrl}" target="_blank" rel="noopener" class="btn-mini gold" style="text-decoration:none;padding:8px 14px;">${openOrigLbl}</a>
-      </div>`;
-  }
-  modal.classList.add('open');
-}
-function closeAdminReceiptModal() {
-  document.getElementById('admReceiptModal')?.classList.remove('open');
-}
-
-// Customer history modal (#admCustHistoryModal, #admCustHistoryTitle, #admCustHistoryBody)
-async function openAdminCustHistoryModal(phone, deviceId, name = '') {
-  const modal = document.getElementById('admCustHistoryModal');
-  const titleEl = document.getElementById('admCustHistoryTitle');
-  const bodyEl = document.getElementById('admCustHistoryBody');
-  if (!modal || !bodyEl) return;
-
-  const displayName = name || phone || admMsg('Клиент', 'Mijoz', 'Customer');
-  if (titleEl) titleEl.textContent = `📜 ${admMsg('История клиента', 'Mijoz tarixi', 'Customer History')}: ${displayName}`;
-  bodyEl.innerHTML = `<p class="form-hint" style="text-align:center;padding:24px;">⏳ ${admMsg('Загрузка...', 'Yuklanmoqda...', 'Loading...')}</p>`;
-  modal.classList.add('open');
-
-  let rows = [];
-  try {
-    const rpcRes = await db.rpc('admin_get_customer_history', {
-      p_phone: phone || null,
-      p_device_id: deviceId || null
-    });
-    if (!rpcRes.error && Array.isArray(rpcRes.data)) {
-      rows = rpcRes.data;
-    } else {
-      throw new Error(rpcRes.error?.message || 'RPC fallback');
-    }
-  } catch (_) {
-    const cleanPh = String(phone || '').replace(/\D/g, '');
-    try {
-      let queryRows = [];
-      if (deviceId) {
-        const r1 = await db.from('orders').select('*').eq('device_id', deviceId).order('created_at', { ascending: false }).limit(100);
-        if (Array.isArray(r1.data)) queryRows.push(...r1.data);
-      }
-      if (cleanPh.length >= 7) {
-        const r2 = await db.from('orders').select('*').ilike('customer_phone', `%${cleanPh.slice(-9)}%`).order('created_at', { ascending: false }).limit(100);
-        if (Array.isArray(r2.data)) queryRows.push(...r2.data);
-      }
-      const dedup = new Map();
-      queryRows.forEach(r => dedup.set(r.id, r));
-      rows = Array.from(dedup.values()).sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
-    } catch (_) {
-      rows = (state.orders || []).filter(o =>
-        (deviceId && o.device_id === deviceId) ||
-        (cleanPh.length >= 7 && String(o.customer_phone || '').replace(/\D/g, '').includes(cleanPh.slice(-9)))
-      );
-    }
-  }
-
-  const O = getOrderStatusLabels(state.lang);
-  if (!rows.length) {
-    bodyEl.innerHTML = `<p class="form-hint" style="text-align:center;padding:24px;">${admMsg('Предыдущих заказов не найдено', 'Oldingi buyurtmalar topilmadi', 'No previous orders found')}</p>`;
-    return;
-  }
-
-  const soldSum = rows.filter(r => r.status === 'sold').reduce((s, r) => s + (Number(r.price) || 0) * Math.max(1, Number(r.qty) || 1), 0);
-  const soldCnt = rows.filter(r => r.status === 'sold').length;
-  const hiddenTag = admMsg('Скрыт клиентом', 'Mijoz yashirgan', 'Hidden by customer');
-
-  bodyEl.innerHTML = `
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-      <div class="stat-box" style="flex:1;min-width:130px;padding:10px;">
-        <div class="stat-label">${admMsg('Всего позиций', 'Jami buyurtmalar', 'Total Items')}</div>
-        <div class="stat-val" style="font-size:18px;">${rows.length}</div>
-      </div>
-      <div class="stat-box" style="flex:1;min-width:130px;padding:10px;">
-        <div class="stat-label">${admMsg('Выкуплено', 'Tasdiqlangan', 'Confirmed')}</div>
-        <div class="stat-val" style="font-size:18px;color:var(--success);">${soldCnt}</div>
-      </div>
-      <div class="stat-box" style="flex:1;min-width:150px;padding:10px;">
-        <div class="stat-label">${admMsg('Сумма выкупа', 'Jami xarid', 'Total Spent')}</div>
-        <div class="stat-val" style="font-size:16px;color:var(--accent-gold);">${formatPrice(soldSum)}</div>
-      </div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;">
-      ${rows.map(r => {
-        const p = (state.allProducts || []).find(x => x.id === r.product_id);
-        const qty = Math.max(1, Number(r.qty) || 1);
-        const cleanSpec = formatOrderSpecClean(r.selected_size, r.color_name, p);
-        const isHidden = r.customer_hidden === true || r.hidden_by_customer === true;
-        return `
-          <div class="admin-item-row" style="padding:10px;">
-            <div class="admin-item-info">
-              <div class="admin-item-title" style="font-size:13px;">
-                ${escapeHtml(r.product_name || 'CABANI')}
-                ${isHidden ? `<span class="admin-badge" style="background:rgba(201,59,59,0.12);color:var(--danger);font-size:10px;">👁‍🗨 ${hiddenTag}</span>` : ''}
-              </div>
-              <div class="admin-item-sub">
-                ${escapeHtml(cleanSpec)} × <strong>${qty}</strong> • 💰 <strong>${formatPrice((Number(r.price) || 0) * qty)}</strong> • 🕒 ${formatDateTimeFull(r.created_at)}
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px;">
-                <span style="font-size:11.5px;font-weight:700;">${O.st[r.status] || escapeHtml(r.status || '—')}</span>
-                ${r.receipt_url ? `<button type="button" class="btn-mini gold" style="padding:2px 8px;font-size:11px;" onclick="openAdminReceiptModal('${escAttrJs(r.receipt_url)}','${escAttrJs(r.product_name || '')}')">${O.receiptBtn}</button>` : ''}
-                ${r.admin_note ? `<span style="font-size:11px;color:var(--text-secondary);">📝 ${escapeHtml(r.admin_note)}</span>` : ''}
-              </div>
-            </div>
-          </div>`;
-      }).join('')}
-    </div>`;
-}
-function closeAdminCustHistoryModal() {
-  document.getElementById('admCustHistoryModal')?.classList.remove('open');
-}
-
-// Helper: update a single order row in DB (RPC first, direct table fallback)
-async function persistSingleOrderUpdate(orderId, nextStatus, unitPrice, calcProfit, adminName, adminNote, nextPaymentStatus) {
-  let updated = false;
-  try {
-    const r = await db.rpc('admin_decide_order', {
-      p_order_id: orderId,
-      p_status: nextStatus,
-      p_price: unitPrice,
-      p_profit: calcProfit,
-      p_admin_name: adminName,
-      p_admin_note: adminNote
-    });
-    if (!r.error) updated = true;
-  } catch (_) {}
-
-  const patchObj = {
-    status: nextStatus,
-    price: unitPrice,
-    profit: calcProfit,
-    confirmed_by: adminName,
-    admin_note: adminNote,
-    reviewed_at: new Date().toISOString()
-  };
-  if (nextPaymentStatus) patchObj.payment_status = nextPaymentStatus;
-
-  if (!updated) {
-    const updRes = await db.from('orders').update(patchObj).eq('id', orderId);
-    if (!updRes.error) updated = true;
-  } else if (nextPaymentStatus) {
-    await db.from('orders').update({ payment_status: nextPaymentStatus }).eq('id', orderId).then(() => {}, () => {});
-  }
-  return updated;
-}
-
-// Group-level order decision (handles single & multi-item bundles atomically)
-async function handleAdminOrderGroupDecision(groupKey, decision) {
-  const groups = groupOrdersForAdmin(state.orders || []);
-  const grp = groups.find(g => g.key === groupKey);
-  if (!grp || !grp.items.length) return;
-  if (!grp.isMulti) {
-    return handleAdminOrderDecision(grp.items[0].id, decision);
-  }
-
-  let adminNote = grp.admin_note || '';
-  const nextStatus = decision === 'note_only' ? grp.status : decision;
-
-  if (decision === 'sold') {
-    const okConfirm = confirm(admMsg(
-      `✅ Подтвердить весь комплект (${grp.items.length} поз., ${grp.totalQty} ед.) на сумму ${formatPrice(grp.totalSum)}?\nВсе товары будут списаны со склада.`,
-      `✅ Butun to‘plamni (${grp.items.length} xil, ${grp.totalQty} dona) ${formatPrice(grp.totalSum)} summaga tasdiqlaysizmi?\nBarcha mahsulotlar ombordan ayriladi.`,
-      `✅ Confirm entire bundle (${grp.items.length} items, ${grp.totalQty} pcs) for ${formatPrice(grp.totalSum)}?\nAll items will be deducted from stock.`
-    ));
-    if (!okConfirm) return;
-  } else if (decision === 'cancelled') {
-    const r = prompt(admMsg('Укажите причину отказа:', 'Rad etish sababini yozing:', 'Enter rejection reason:'), adminNote);
-    if (r === null) return;
-    adminNote = r.trim() || '—';
-  } else if (decision === 'shipping') {
-    const n = prompt(admMsg('Комментарий по доставке:', 'Yetkazib berish izohi:', 'Delivery note:'), adminNote || admMsg('Заказ в пути', 'Buyurtma yo‘lda', 'On the way'));
-    if (n === null) return;
-    adminNote = n.trim();
-  } else if (decision === 'note_only') {
-    const n = prompt(admMsg('Комментарий админа:', 'Admin izohi:', 'Admin note:'), adminNote);
-    if (n === null) return;
-    adminNote = n.trim();
-  }
-
-  const adminName = state.currentAdminName || 'Admin';
-  const nextPayStatus = nextStatus === 'sold' ? 'paid' : nextStatus === 'cancelled' ? 'rejected' : grp.payment_status || '';
-  const deductedItems = [];
-  const returnedItems = [];
-
-  // Phase 1: atomic inventory mutation ONLY when entering/leaving 'sold' (never on awaiting_payment!)
-  if (nextStatus === 'sold') {
-    for (const ord of grp.items) {
-      if (ord.status === 'sold') continue;
-      const p = (state.allProducts || []).find(x => x.id === ord.product_id);
-      if (!p) continue;
-      const qty = Math.max(1, Number(ord.qty) || 1);
-      const unitPrice = Number(ord.price || 0);
-      const inv = await applyInventoryDeltaToProduct(p.id, ord.color_name || ord.color_id, ord.selected_size, -qty, 'online_sale', unitPrice, `Bundle confirmed (${ord.customer_name || ''})`);
-      if (!inv.ok) {
-        // Roll back previously deducted items in this bundle
-        for (const d of deductedItems) {
-          await applyInventoryDeltaToProduct(d.pid, d.col, d.size, d.qty, 'order_cancel_return', d.price, 'Auto-rollback: bundle stock failed');
-        }
-        showToast(`❌ ${p.name_ru || p.name_uz}: ${inv.error}`);
-        return;
-      }
-      deductedItems.push({ pid: p.id, col: ord.color_name || ord.color_id, size: ord.selected_size, qty, price: unitPrice });
-    }
-  } else if (decision !== 'note_only') {
-    for (const ord of grp.items) {
-      if (ord.status !== 'sold') continue;
-      const p = (state.allProducts || []).find(x => x.id === ord.product_id);
-      if (!p) continue;
-      const qty = Math.max(1, Number(ord.qty) || 1);
-      const unitPrice = Number(ord.price || 0);
-      const inv = await applyInventoryDeltaToProduct(p.id, ord.color_name || ord.color_id, ord.selected_size, qty, 'order_cancel_return', unitPrice, 'Bundle reverted — returned to stock');
-      if (inv.ok) returnedItems.push({ pid: p.id, col: ord.color_name || ord.color_id, size: ord.selected_size, qty, price: unitPrice });
-    }
-  }
-
-  // Phase 2: persist every item in group
-  let allUpdated = true;
-  for (const ord of grp.items) {
-    const p = (state.allProducts || []).find(x => x.id === ord.product_id);
-    const qty = Math.max(1, Number(ord.qty) || 1);
-    const unitPrice = Number(ord.price || 0);
-    const targetStatus = decision === 'note_only' ? (ord.status || 'new') : nextStatus;
-    const calcProfit = targetStatus === 'sold' ? ((unitPrice - (Number(p?.cost_price) || 0)) * qty) : 0;
-    const ok = await persistSingleOrderUpdate(ord.id, targetStatus, unitPrice, calcProfit, adminName, adminNote, nextPayStatus);
-    if (!ok) allUpdated = false;
-  }
-
-  if (!allUpdated) {
-    for (const d of deductedItems) {
-      await applyInventoryDeltaToProduct(d.pid, d.col, d.size, d.qty, 'order_cancel_return', d.price, 'Auto-rollback: bundle DB update failed');
-    }
-    for (const r of returnedItems) {
-      await applyInventoryDeltaToProduct(r.pid, r.col, r.size, -r.qty, 'online_sale', r.price, 'Auto-rollback: bundle revert DB update failed');
-    }
-    showToast(admMsg('❌ Ошибка обновления комплекта, склад восстановлен', '❌ To‘plam yangilanmadi, ombor qaytarildi', '❌ Bundle update failed, stock rolled back'));
-    return;
-  }
-
-  const decRu = nextStatus === 'sold' ? '✅ ПОДТВЕРДИЛ КОМПЛЕКТ' : nextStatus === 'shipping' ? '🚚 КОМПЛЕКТ В ПУТИ' : nextStatus === 'cancelled' ? '❌ ОТКЛОНИЛ КОМПЛЕКТ' : '📝 ПРИМЕЧАНИЕ';
-  if (typeof window.logAdminAudit === 'function') {
-    await window.logAdminAudit(
-      'order_decision',
-      'orders',
-      grp.items[0].id,
-      `${decRu} (${grp.items.length}): ${grp.customer_name || 'Клиент'} — ${grp.totalSum.toLocaleString('ru-RU')}`,
-      { prev_status: grp.status, item_ids: grp.items.map(i => i.id) },
-      { status: nextStatus, admin_note: adminNote, payment_status: nextPayStatus }
-    );
-  }
-
-  const lines = grp.items.map(i => `• ${escapeHtml(i.product_name || 'CABANI')} × ${Math.max(1, Number(i.qty) || 1)}`).join('\n');
-  db.rpc('send_telegram_order', {
-    p_text: `🔔 <b>Контроль комплектов:</b>\n👤 <b>Админ:</b> ${escapeHtml(adminName)}\n📌 <b>Действие:</b> ${decRu}\n${lines}\n💰 <b>Сумма:</b> ${grp.totalSum.toLocaleString('ru-RU')} сум${adminNote ? `\n📝 ${escapeHtml(adminNote)}` : ''}`
-  }).then(() => {}, () => {});
-
-  if (grp.device_id && decision !== 'note_only' && nextStatus !== grp.status) {
-    try {
-      const { data: th } = await db.from('chat_threads').select('customer_lang').eq('device_id', grp.device_id).maybeSingle();
-      const T = getOrderChatNoticeTemplates(th?.customer_lang || 'ru');
-      const bundleTitle = `${admMsg('Комплект', 'To‘plam', 'Bundle')} (${grp.items.length})`;
-      const sumStr = grp.totalSum.toLocaleString('ru-RU');
-      const autoMsg = nextStatus === 'sold'
-        ? T.confirmed(bundleTitle, '', sumStr)
-        : nextStatus === 'shipping'
-          ? T.shipping(bundleTitle, '', adminNote)
-          : nextStatus === 'cancelled'
-            ? T.rejected(bundleTitle, '', adminNote)
-            : '';
-      if (autoMsg) await pushAutomatedChatNotice(grp.device_id, 'admin', adminName || 'CABANI SHOES', autoMsg, null);
-    } catch (_) {}
-  }
-
-  await fetchStorefrontData();
-  await Promise.all([loadAdminOrders(), loadStockMovements()]);
-  renderAllAdminViews();
-  if (typeof window.renderWarehouseAll === 'function') window.renderWarehouseAll();
-  renderProducts();
-  if (state.adminRole === 'owner' && typeof window.loadControlCenter === 'function') window.loadControlCenter();
-  showToast(t('savedSuccess'));
 }
 
 async function handleAdminOrderDecision(orderId, decision) {
@@ -1941,9 +1253,7 @@ async function handleAdminOrderDecision(orderId, decision) {
 
   const adminName = state.currentAdminName || 'Admin', prevStatus = ord.status, wasSold = prevStatus === 'sold';
   const calcProfit = nextStatus === 'sold' ? ((unitPrice - (Number(p?.cost_price) || 0)) * qty) : 0;
-  const nextPayStatus = nextStatus === 'sold' ? 'paid' : nextStatus === 'cancelled' ? 'rejected' : (ord.payment_status || '');
 
-  // Never deduct on awaiting_payment — only when transitioning into 'sold'
   if (!wasSold && nextStatus === 'sold' && p) {
     const inv = await applyInventoryDeltaToProduct(p.id, ord.color_name || ord.color_id, ord.selected_size, -qty, 'online_sale', unitPrice, `Order confirmed (${ord.customer_name || ''})`);
     if (!inv.ok) { showToast('❌ ' + inv.error); return; }
@@ -1952,7 +1262,15 @@ async function handleAdminOrderDecision(orderId, decision) {
     await applyInventoryDeltaToProduct(p.id, ord.color_name || ord.color_id, ord.selected_size, qty, 'order_cancel_return', unitPrice, 'Order reverted — returned to stock');
   }
 
-  const updated = await persistSingleOrderUpdate(orderId, nextStatus, unitPrice, calcProfit, adminName, adminNote, nextPayStatus);
+  let updated = false;
+  try {
+    const r = await db.rpc('admin_decide_order', { p_order_id: orderId, p_status: nextStatus, p_price: unitPrice, p_profit: calcProfit, p_admin_name: adminName, p_admin_note: adminNote });
+    if (!r.error) updated = true;
+  } catch (_) {}
+  if (!updated) {
+    const updRes = await db.from('orders').update({ status: nextStatus, price: unitPrice, profit: calcProfit, confirmed_by: adminName, admin_note: adminNote, reviewed_at: new Date().toISOString() }).eq('id', orderId);
+    if (!updRes.error) updated = true;
+  }
   if (!updated) {
     if (!wasSold && nextStatus === 'sold' && p) {
       await applyInventoryDeltaToProduct(p.id, ord.color_name || ord.color_id, ord.selected_size, qty, 'order_cancel_return', unitPrice, 'Auto-rollback: order update failed');
@@ -1966,7 +1284,7 @@ async function handleAdminOrderDecision(orderId, decision) {
   const cleanSpec = formatOrderSpecClean(ord.selected_size, ord.color_name, p);
   const decRu = nextStatus === 'sold' ? '✅ ПОДТВЕРДИЛ' : nextStatus === 'shipping' ? '🚚 В ПУТИ' : nextStatus === 'cancelled' ? '❌ ОТКЛОНИЛ' : '📝 ПРИМЕЧАНИЕ';
   if (typeof window.logAdminAudit === 'function') {
-    await window.logAdminAudit('order_decision', 'orders', orderId, `${decRu}: ${ord.product_name}${cleanSpec !== '—' ? ` (${cleanSpec})` : ''} × ${qty} ${unitRu} — ${(unitPrice * qty).toLocaleString('ru-RU')}`, { prev_status: prevStatus, prev_price: ord.price }, { status: nextStatus, price: unitPrice, profit: calcProfit, admin_note: adminNote, payment_status: nextPayStatus });
+    await window.logAdminAudit('order_decision', 'orders', orderId, `${decRu}: ${ord.product_name}${cleanSpec !== '—' ? ` (${cleanSpec})` : ''} × ${qty} ${unitRu} — ${(unitPrice * qty).toLocaleString('ru-RU')}`, { prev_status: prevStatus, prev_price: ord.price }, { status: nextStatus, price: unitPrice, profit: calcProfit, admin_note: adminNote });
   }
   db.rpc('send_telegram_order', { p_text: `🔔 <b>Контроль заказов:</b>\n👤 <b>Админ:</b> ${escapeHtml(adminName)}\n📌 <b>Действие:</b> ${decRu}\n👟 <b>Товар:</b> ${escapeHtml(ord.product_name)} (${escapeHtml(cleanSpec)})\n💰 <b>Сумма:</b> ${(unitPrice * qty).toLocaleString('ru-RU')} сум${adminNote ? `\n📝 ${escapeHtml(adminNote)}` : ''}` }).then(() => {}, () => {});
 
@@ -1993,18 +1311,8 @@ async function deleteOrder(id) {
   await loadAdminOrders(); showToast(t('deletedSuccess'));
 }
 
-async function deleteOrderGroup(groupKey) {
-  const groups = groupOrdersForAdmin(state.orders || []);
-  const grp = groups.find(g => g.key === groupKey);
-  if (!grp || !grp.items.length) return;
-  if (!confirm(admMsg(`Удалить весь комплект (${grp.items.length} поз.)?`, `Butun to‘plamni (${grp.items.length} xil) o‘chirasizmi?`, `Delete entire bundle (${grp.items.length} items)?`))) return;
-  const ids = grp.items.map(i => i.id);
-  await db.from('orders').delete().in('id', ids);
-  await loadAdminOrders(); showToast(t('deletedSuccess'));
-}
-
 // ============================================================================
-// CABANI SHOES — 4_admin_panel.js (v5 Clean Architecture — 4/5-QISM)
+// CABANI SHOES — 4_admin_panel.js (v4 Clean Architecture — 3/4-QISM)
 // ============================================================================
 
 // ================= 10. WAREHOUSE ANALYTICS, TOOLBAR & MOVEMENTS =================
@@ -2445,16 +1753,20 @@ async function exportWarehouseCsv() {
 async function exportOrdersCsv() {
   if (!state.orders.length) await loadAdminOrders();
   const isOwner = state.adminRole === 'owner', l = state.lang || 'ru';
-  const headers = [admMsg('Дата и время', 'Sana va vaqt', 'Date & Time'), admMsg('Товар', 'Mahsulot', 'Product'), admMsg('Артикул', 'Artikul', 'Article'), admMsg('Цвет / Размер', 'Rang / Razmer', 'Spec'), admMsg('Кол-во', 'Miqdor', 'Qty'), admMsg('Ед.', 'Birlik', 'Unit'), admMsg('Цена', 'Narx', 'Price'), admMsg('Сумма', 'Jami', 'Total'), admMsg('Прибыль', 'Foyda', 'Profit'), admMsg('Источник', 'Manba', 'Source'), admMsg('Статус', 'Holat', 'Status'), admMsg('Оплата', 'To‘lov', 'Payment'), admMsg('Админ', 'Admin', 'Admin')];
+  const headers = [admMsg('Дата и время', 'Sana va vaqt', 'Date & Time'), admMsg('Товар', 'Mahsulot', 'Product'), admMsg('Артикул', 'Artikul', 'Article'), admMsg('Цвет / Размер', 'Rang / Razmer', 'Spec'), admMsg('Кол-во', 'Miqdor', 'Qty'), admMsg('Ед.', 'Birlik', 'Unit'), admMsg('Цена', 'Narx', 'Price'), admMsg('Сумма', 'Jami', 'Total'), admMsg('Прибыль', 'Foyda', 'Profit'), admMsg('Источник', 'Manba', 'Source'), admMsg('Статус', 'Holat', 'Status'), admMsg('Админ', 'Admin', 'Admin')];
   const rows = state.orders.map(o => {
     const p = (state.allProducts || []).find(x => x.id === o.product_id), qty = Math.max(1, Number(o.qty) || 1), price = Number(o.price) || 0;
     const unit = getUnitLabel(p || (isNoSizeToken(String(o.selected_size || '').split('|')[0]) ? 'accessory' : 'shoes'), l);
-    return [formatDateTimeFull(o.created_at), o.product_name || '—', o.article || '', formatOrderSpecClean(o.selected_size, o.color_name, p), qty, unit, price, price * qty, isOwner ? (Number(o.profit) || 0) : '', o.source === 'offline' ? 'Offline' : 'Online', o.status || '', o.payment_status || '', o.confirmed_by || ''];
+    return [formatDateTimeFull(o.created_at), o.product_name || '—', o.article || '', formatOrderSpecClean(o.selected_size, o.color_name, p), qty, unit, price, price * qty, isOwner ? (Number(o.profit) || 0) : '', o.source === 'offline' ? 'Offline' : 'Online', o.status || '', o.confirmed_by || ''];
   });
   if (!rows.length) { showToast(admMsg('Список заказов пуст', 'Buyurtmalar bo‘sh', 'No orders')); return; }
   triggerCsv(`cabani-orders-${todayStamp()}.csv`, headers, rows);
   showToast(t('savedSuccess'));
 }
+
+// ============================================================================
+// CABANI SHOES — 4_admin_panel.js (v4 Clean Architecture — 4/4-QISM)
+// ============================================================================
 
 // ================= 13. ADMIN CHAT (100% DB-RPC, NO LOCALSTORAGE) & PURCHASE OFFERS =================
 function startAdminChatPolling() {
@@ -2623,10 +1935,6 @@ async function confirmSendAdminOffer() {
   closeAdminOfferModal(); await loadAdminChatMessages(tid); await loadAdminChatThreads(true); showToast(t('savedSuccess'));
 }
 
-// ============================================================================
-// CABANI SHOES — 4_admin_panel.js (v5 Clean Architecture — 5/5-QISM / YAKUNIY)
-// ============================================================================
-
 // ================= 14. COMMENTS MODERATION =================
 function renderAdminCommentsControls() {
   const glob = document.getElementById('admGlobalCommentsToggle'); if (glob) glob.checked = state.settings.comments_enabled !== false;
@@ -2784,23 +2092,18 @@ async function revertAuditAction(logId) {
   }
 
   if ((log.action_type === 'order_decision' || log.action_type === 'order_status') && log.target_id) {
-    const prevSt = log.before_data?.prev_status || 'new';
-    const itemIds = Array.isArray(log.before_data?.item_ids) && log.before_data.item_ids.length ? log.before_data.item_ids : [log.target_id];
-    for (const oid of itemIds) {
-      const ord = (state.orders || []).find(o => String(o.id) === String(oid));
-      const prevPr = Number(log.before_data?.prev_price) || Number(ord?.price) || 0;
-      if (((ord && ord.status === 'sold') || log.after_data?.status === 'sold') && prevSt !== 'sold' && ord) {
-        await applyInventoryDeltaToProduct(ord.product_id, ord.color_name || ord.color_id, ord.selected_size, Math.max(1, Number(ord.qty) || 1), 'order_cancel_return', prevPr, 'Owner order revert');
-      }
-      const nextPay = prevSt === 'sold' ? 'paid' : prevSt === 'cancelled' ? 'rejected' : 'unpaid';
-      await persistSingleOrderUpdate(oid, prevSt, prevPr, 0, state.currentAdminName || 'Owner', 'Reverted', nextPay);
+    const ord = (state.orders || []).find(o => String(o.id) === String(log.target_id));
+    const prevSt = log.before_data?.prev_status || 'new', prevPr = Number(log.before_data?.prev_price) || Number(ord?.price) || 0;
+    if (((ord && ord.status === 'sold') || log.after_data?.status === 'sold') && prevSt !== 'sold' && ord) {
+      await applyInventoryDeltaToProduct(ord.product_id, ord.color_name || ord.color_id, ord.selected_size, Math.max(1, Number(ord.qty) || 1), 'order_cancel_return', prevPr, 'Owner order revert');
     }
+    const r = await db.rpc('admin_decide_order', { p_order_id: log.target_id, p_status: prevSt, p_price: prevPr, p_profit: 0, p_admin_name: state.currentAdminName || 'Owner', p_admin_note: 'Reverted' }).catch(() => ({ error: true }));
+    if (r?.error) await db.from('orders').update({ status: prevSt, price: prevPr, profit: 0 }).eq('id', log.target_id);
     await db.from('admin_audit_logs').update({ is_reverted: true }).eq('id', logId);
-    const firstOrd = (state.orders || []).find(o => String(o.id) === String(itemIds[0]));
-    if (firstOrd?.device_id) {
-      const { data: th } = await db.from('chat_threads').select('customer_lang').eq('device_id', firstOrd.device_id).maybeSingle();
+    if (ord?.device_id) {
+      const { data: th } = await db.from('chat_threads').select('customer_lang').eq('device_id', ord.device_id).maybeSingle();
       const T = getOrderChatNoticeTemplates(th?.customer_lang || 'ru');
-      await pushAutomatedChatNotice(firstOrd.device_id, 'admin', state.currentAdminName || 'CABANI SHOES', T.reverted(firstOrd.product_name || 'CABANI', formatOrderSpecClean(firstOrd.selected_size, firstOrd.color_name, null)), null);
+      await pushAutomatedChatNotice(ord.device_id, 'admin', state.currentAdminName || 'CABANI SHOES', T.reverted(ord.product_name || 'CABANI', formatOrderSpecClean(ord.selected_size, ord.color_name, null)), null);
     }
     await fetchStorefrontData(); await Promise.all([loadAdminOrders(), loadStockMovements(), loadControlCenter()]);
     renderAllAdminViews(); renderWarehouseAll(); renderProducts(); showToast(t('savedSuccess')); return;
@@ -2934,7 +2237,7 @@ async function deleteManagedAdmin(uid, lbl) {
   await loadManagedAdmins(); showToast(t('deletedSuccess'));
 }
 
-// ================= 17. OWNER DESIGN STUDIO, R2, PAYMENT SETTINGS & DYNAMIC LOCALE =================
+// ================= 17. OWNER DESIGN STUDIO, SETTINGS & DYNAMIC LOCALE =================
 function lPickAdm(obj) { return obj[state.lang] || obj.ru || obj.uz || obj.en || ''; }
 function renderOwnerDesignCard() {
   const card = document.getElementById('ownerDesignSettingsCard'); if (!card) return;
@@ -2979,26 +2282,13 @@ async function saveOwnerDesignDefaults() {
 function populateSettingsForm() {
   const isOwner = state.adminRole === 'owner';
   const ownerWrap = document.getElementById('ownerSettingsWrap'); if (ownerWrap) ownerWrap.style.display = isOwner ? 'flex' : 'none';
-  const r2Card = document.getElementById('ownerR2SettingsCard'); if (r2Card) r2Card.style.display = isOwner ? '' : 'none';
-  const payCard = document.getElementById('ownerPaymentSettingsCard'); if (payCard) payCard.style.display = isOwner ? '' : 'none';
   if (!isOwner) return;
-
-  const setV = (i, v) => { const el = document.getElementById(i); if (el) el.value = v ?? ''; };
+  const setV = (i, v) => { const el = document.getElementById(i); if (el) el.value = v; };
   setV('setAdminTg', state.settings.admin_telegram || 'cabanishoesuz');
   setV('setChannelTg', state.settings.channel_telegram || 'https://t.me/cabanishoesuz');
   setV('setInstagram', state.settings.instagram_url || 'https://instagram.com/cabanishoes.uz');
   setV('setDefaultTheme', state.settings.default_theme || 'light');
   setV('setWhatsapp', state.settings.whatsapp_url || '');
-
-  // V5 Cloudflare R2 Settings (#ownerR2SettingsCard)
-  setV('setR2WorkerUrl', state.settings.r2_worker_url || '');
-
-  // V5 Payment Settings (#ownerPaymentSettingsCard)
-  setV('setPaymentMode', state.settings.payment_mode === 'site_card' ? 'site_card' : 'telegram');
-  setV('setPaymentCardNumber', state.settings.payment_card_number || '');
-  setV('setPaymentCardHolder', state.settings.payment_card_holder || '');
-  setV('setPaymentNote', state.settings.payment_note || '');
-
   Object.assign(dState, { draftDesign: state.settings.design_template || 'signature', draftHeader: state.settings.header_bg || '#092240', draftAccent: state.settings.accent_color || 'auto', draftRadius: state.settings.card_radius || 'classic' });
   renderOwnerDesignCard();
 }
@@ -3009,54 +2299,6 @@ async function saveSiteSettings() {
   const { error } = await db.from('site_settings').upsert([payload]);
   if (error) { showToast('❌ ' + error.message); return; }
   state.settings = { ...state.settings, ...payload }; applySiteSettingsLinks(); showToast(t('savedSuccess'));
-}
-
-// V5 Cloudflare R2 Worker URL Settings (Owner only)
-async function saveR2Settings() {
-  if (state.adminRole !== 'owner') {
-    showToast(admMsg('⛔ Только для Главного админа', '⛔ Faqat Bosh admin uchun', '⛔ Owner only'));
-    return;
-  }
-  const workerUrl = (document.getElementById('setR2WorkerUrl')?.value || '').trim().replace(/\/+$/, '');
-  if (workerUrl && !/^https?:\/\//i.test(workerUrl)) {
-    showToast(admMsg('URL должен начинаться с https://', 'URL https:// bilan boshlanishi kerak', 'URL must start with https://'));
-    return;
-  }
-  const payload = { id: 1, r2_worker_url: workerUrl || null };
-  const { error } = await db.from('site_settings').upsert([payload]);
-  if (error) { showToast('❌ ' + (error.message || error)); return; }
-  state.settings.r2_worker_url = workerUrl || null;
-  if (typeof window.logAdminAudit === 'function') {
-    await window.logAdminAudit('update_r2_settings', 'site_settings', '1', `☁️ R2 Worker: ${workerUrl ? 'configured' : 'cleared'}`, null, payload);
-  }
-  showToast(t('savedSuccess'));
-}
-
-// V5 Payment Settings (Owner only)
-async function savePaymentSettings() {
-  if (state.adminRole !== 'owner') {
-    showToast(admMsg('⛔ Только для Главного админа', '⛔ Faqat Bosh admin uchun', '⛔ Owner only'));
-    return;
-  }
-  const modeRaw = (document.getElementById('setPaymentMode')?.value || 'telegram').trim();
-  const payment_mode = modeRaw === 'site_card' ? 'site_card' : 'telegram';
-  const payment_card_number = (document.getElementById('setPaymentCardNumber')?.value || '').trim() || null;
-  const payment_card_holder = (document.getElementById('setPaymentCardHolder')?.value || '').trim() || null;
-  const payment_note = (document.getElementById('setPaymentNote')?.value || '').trim() || null;
-
-  if (payment_mode === 'site_card' && !payment_card_number) {
-    showToast(admMsg('Укажите номер карты для оплаты на сайте', 'Saytda to‘lov uchun karta raqamini kiriting', 'Enter card number for site payment'));
-    return;
-  }
-
-  const payload = { id: 1, payment_mode, payment_card_number, payment_card_holder, payment_note };
-  const { error } = await db.from('site_settings').upsert([payload]);
-  if (error) { showToast('❌ ' + (error.message || error)); return; }
-  state.settings = { ...state.settings, ...payload };
-  if (typeof window.logAdminAudit === 'function') {
-    await window.logAdminAudit('update_payment_settings', 'site_settings', '1', `💳 Payment mode: ${payment_mode}`, null, payload);
-  }
-  showToast(t('savedSuccess'));
 }
 
 async function saveBotSecrets() {
@@ -3257,304 +2499,21 @@ function renderGlossaryList() {
     </div>`).join('');
 }
 
-// ================= 19. V5 «TRY THE LOOK» ADMIN MANAGEMENT =================
-const TRY_LOOK_ROLES = [
-  { key: 'shoes', ru: '👟 Обувь', uz: '👟 Oyoq kiyim', en: '👟 Shoes' },
-  { key: 'belt', ru: '🪢 Ремень', uz: '🪢 Kamar', en: '🪢 Belt' },
-  { key: 'bag', ru: '👜 Сумка', uz: '👜 Sumka', en: '👜 Bag' },
-  { key: 'wallet', ru: '👛 Кошелёк', uz: '👛 Hamyon', en: '👛 Wallet' },
-  { key: 'perfume', ru: '🧴 Парфюм', uz: '🧴 Atir', en: '🧴 Perfume' },
-  { key: 'clothing', ru: '🧥 Одежда', uz: '🧥 Kiyim', en: '🧥 Clothing' }
-];
-
-function getTryLookRoleLabel(roleKey) {
-  const f = TRY_LOOK_ROLES.find(r => r.key === roleKey) || TRY_LOOK_ROLES[0];
-  return f[state.lang] || f.ru;
-}
-
-async function saveTryLookSettings() {
-  const enabled = !!document.getElementById('admTryLookEnabledToggle')?.checked;
-  const rawDisc = Number(document.getElementById('admBundleDiscountInput')?.value);
-  const bundle_discount_percent = Number.isFinite(rawDisc) ? Math.max(0, Math.min(80, Math.round(rawDisc))) : 0;
-
-  if (state.adminRole !== 'owner') {
-    showToast(admMsg('⛔ Настройки образов доступны только Главному админу', '⛔ Obraz sozlamalari faqat Bosh admin uchun', '⛔ Look settings are Owner-only'));
-    return;
-  }
-  const payload = { id: 1, try_look_enabled: enabled, bundle_discount_percent };
-  const { error } = await db.from('site_settings').upsert([payload]);
-  if (error) { showToast('❌ ' + (error.message || error)); return; }
-  state.settings.try_look_enabled = enabled;
-  state.settings.bundle_discount_percent = bundle_discount_percent;
-  if (typeof window.logAdminAudit === 'function') {
-    await window.logAdminAudit('update_try_look_settings', 'site_settings', '1', `👔 Try the Look: ${enabled ? 'ON' : 'OFF'} (-${bundle_discount_percent}%)`, null, payload);
-  }
-  showToast(t('savedSuccess'));
-}
-
-async function loadAdminTryLooks() {
-  const enTgl = document.getElementById('admTryLookEnabledToggle');
-  if (enTgl) enTgl.checked = state.settings?.try_look_enabled !== false;
-  const discInp = document.getElementById('admBundleDiscountInput');
-  if (discInp) discInp.value = String(Number(state.settings?.bundle_discount_percent) || 0);
-
-  const catEl = document.getElementById('tlFormCategory');
-  if (catEl && catEl.tagName === 'SELECT') {
-    const prev = catEl.value;
-    catEl.innerHTML = `<option value="">— ${t('all')} —</option>` +
-      (state.categories || []).map(c => `<option value="${c.id}">${escapeHtml(getLoc(c, 'name'))}</option>`).join('');
-    if (prev) catEl.value = prev;
-  }
-
-  try {
-    const { data, error } = await db.from('try_looks').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false });
-    if (!error && Array.isArray(data)) state.adminTryLooks = data;
-    else if (!Array.isArray(state.adminTryLooks)) state.adminTryLooks = [];
-  } catch (_) {
-    if (!Array.isArray(state.adminTryLooks)) state.adminTryLooks = [];
-  }
-
-  const builder = document.getElementById('tlSlotItemsBuilder');
-  if (builder && !builder.children.length) {
-    addTryLookSlotRow({ role: 'shoes', product_id: '' });
-    addTryLookSlotRow({ role: 'belt', product_id: '' });
-  }
-  renderAdminTryLooks();
-}
-
-function addTryLookSlotRow(preset = null) {
-  const builder = document.getElementById('tlSlotItemsBuilder');
-  if (!builder) return;
-  const roleVal = (preset && typeof preset === 'object' && preset.role) ? String(preset.role) : 'shoes';
-  const prodVal = (preset && typeof preset === 'object' && preset.product_id) ? String(preset.product_id) : '';
-
-  const row = document.createElement('div');
-  row.className = 'tl-slot-row';
-  row.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px;border-radius:10px;background:var(--bg-surface-alt);border:1px solid var(--border-subtle);';
-
-  const roleOpts = TRY_LOOK_ROLES.map(r =>
-    `<option value="${r.key}" ${r.key === roleVal ? 'selected' : ''}>${escapeHtml(r[state.lang] || r.ru)}</option>`
-  ).join('');
-  const prodOpts = `<option value="">— ${admMsg('Выберите товар', 'Mahsulot tanlang', 'Select product')} —</option>` +
-    (state.allProducts || []).map(p =>
-      `<option value="${escapeHtml(p.id)}" ${String(p.id) === prodVal ? 'selected' : ''}>${escapeHtml(getLoc(p, 'name'))}${p.article ? ` (${escapeHtml(p.article)})` : ''} — ${formatPrice(p.price)}</option>`
-    ).join('');
-
-  row.innerHTML = `
-    <select class="form-select tl-slot-role" style="flex:0 0 155px;min-width:130px;">${roleOpts}</select>
-    <select class="form-select tl-slot-product" style="flex:1;min-width:190px;">${prodOpts}</select>
-    <button type="button" class="btn-mini danger" onclick="this.closest('.tl-slot-row')?.remove()">✕</button>
-  `;
-  builder.appendChild(row);
-}
-
-function resetTryLookAdminForm() {
-  const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-  setV('tlFormId', '');
-  setV('tlFormTitleRu', '');
-  setV('tlFormTitleUz', '');
-  setV('tlFormTitleEn', '');
-  setV('tlFormGender', 'men');
-  setV('tlFormCategory', '');
-  setV('tlFormSortOrder', String(((state.adminTryLooks || []).length) + 1));
-  const actEl = document.getElementById('tlFormIsActive');
-  if (actEl) actEl.checked = true;
-
-  const builder = document.getElementById('tlSlotItemsBuilder');
-  if (builder) {
-    builder.innerHTML = '';
-    addTryLookSlotRow({ role: 'shoes', product_id: '' });
-    addTryLookSlotRow({ role: 'belt', product_id: '' });
-  }
-}
-
-function editTryLook(id) {
-  const look = (state.adminTryLooks || []).find(x => String(x.id) === String(id));
-  if (!look) return;
-  const setV = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v ?? ''; };
-  setV('tlFormId', look.id || '');
-  setV('tlFormTitleRu', look.title_ru || '');
-  setV('tlFormTitleUz', look.title_uz || '');
-  setV('tlFormTitleEn', look.title_en || '');
-  setV('tlFormGender', look.gender || 'men');
-  setV('tlFormCategory', look.category || look.category_id || '');
-  setV('tlFormSortOrder', String(look.sort_order ?? 1));
-  const actEl = document.getElementById('tlFormIsActive');
-  if (actEl) actEl.checked = look.is_active !== false;
-
-  const builder = document.getElementById('tlSlotItemsBuilder');
-  if (builder) {
-    builder.innerHTML = '';
-    let parsedItems = look.items;
-    if (typeof parsedItems === 'string') {
-      try { parsedItems = JSON.parse(parsedItems); } catch (_) { parsedItems = []; }
-    }
-    if (Array.isArray(parsedItems) && parsedItems.length) {
-      parsedItems.forEach(it => addTryLookSlotRow(it));
-    } else {
-      addTryLookSlotRow({ role: 'shoes', product_id: '' });
-    }
-  }
-  document.getElementById('tlFormTitleRu')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-
-async function saveTryLookFromAdmin() {
-  const id = (document.getElementById('tlFormId')?.value || '').trim();
-  const title_ru = (document.getElementById('tlFormTitleRu')?.value || '').trim();
-  const title_uz = (document.getElementById('tlFormTitleUz')?.value || '').trim() || title_ru;
-  const title_en = (document.getElementById('tlFormTitleEn')?.value || '').trim() || title_ru;
-  const gRaw = (document.getElementById('tlFormGender')?.value || 'men').trim();
-  const gender = ['men', 'women', 'unisex'].includes(gRaw) ? gRaw : 'men';
-  const category = (document.getElementById('tlFormCategory')?.value || '').trim() || null;
-  const sort_order = parseInt(document.getElementById('tlFormSortOrder')?.value, 10) || 1;
-  const is_active = document.getElementById('tlFormIsActive') ? !!document.getElementById('tlFormIsActive').checked : true;
-
-  if (!title_ru) {
-    showToast(admMsg('Введите название образа (RU)', 'Obraz nomini (RU) kiriting', 'Enter look title (RU)'));
-    return;
-  }
-
-  const allowedRoles = new Set(TRY_LOOK_ROLES.map(r => r.key));
-  const items = [];
-  document.querySelectorAll('#tlSlotItemsBuilder .tl-slot-row').forEach(row => {
-    const roleRaw = (row.querySelector('.tl-slot-role')?.value || 'shoes').trim();
-    const role = allowedRoles.has(roleRaw) ? roleRaw : 'shoes';
-    const product_id = (row.querySelector('.tl-slot-product')?.value || '').trim();
-    if (product_id) items.push({ role, product_id });
-  });
-
-  if (!items.length) {
-    showToast(admMsg('Добавьте хотя бы 1 товар в образ', 'Obrazga kamida 1 ta mahsulot tanlang', 'Select at least 1 product for the look'));
-    return;
-  }
-
-  const payload = { title_ru, title_uz, title_en, gender, category, sort_order, is_active, items };
-  try {
-    let savedId = id;
-    if (id) {
-      const { error } = await db.from('try_looks').update(payload).eq('id', id);
-      if (error) throw error;
-    } else {
-      const { data, error } = await db.from('try_looks').insert([payload]).select('id').single();
-      if (error) throw error;
-      savedId = data?.id || '';
-    }
-    if (typeof window.logAdminAudit === 'function') {
-      await window.logAdminAudit(id ? 'update_try_look' : 'create_try_look', 'try_looks', savedId, `👔 ${title_ru} (${items.length})`, null, payload);
-    }
-    resetTryLookAdminForm();
-    await loadAdminTryLooks();
-    if (typeof window.fetchStorefrontData === 'function') await fetchStorefrontData().catch(() => {});
-    showToast(t('savedSuccess'));
-  } catch (err) {
-    showToast('❌ ' + (err.message || err));
-  }
-}
-
-async function deleteTryLook(id) {
-  const look = (state.adminTryLooks || []).find(x => String(x.id) === String(id));
-  if (!look) return;
-  if (!confirm(admMsg(`Удалить образ «${look.title_ru || look.title_uz}»?`, `«${look.title_uz || look.title_ru}» obrazini o‘chirasizmi?`, `Delete look "${look.title_en || look.title_ru}"?`))) return;
-  try {
-    const { error } = await db.from('try_looks').delete().eq('id', id);
-    if (error) throw error;
-    if (typeof window.logAdminAudit === 'function') {
-      await window.logAdminAudit('delete_try_look', 'try_looks', id, `🗑 ${look.title_ru || look.title_uz}`, look, null);
-    }
-    await loadAdminTryLooks();
-    if (typeof window.fetchStorefrontData === 'function') await fetchStorefrontData().catch(() => {});
-    showToast(t('deletedSuccess'));
-  } catch (err) {
-    showToast('❌ ' + (err.message || err));
-  }
-}
-
-function renderAdminTryLooks() {
-  const mount = document.getElementById('adminTryLooksList');
-  if (!mount) return;
-  const list = Array.isArray(state.adminTryLooks) ? state.adminTryLooks : [];
-  const enTgl = document.getElementById('admTryLookEnabledToggle');
-  if (enTgl) enTgl.checked = state.settings?.try_look_enabled !== false;
-  const discInp = document.getElementById('admBundleDiscountInput');
-  if (discInp) discInp.value = String(Number(state.settings?.bundle_discount_percent) || 0);
-
-  if (!list.length) {
-    mount.innerHTML = `<p class="form-hint" style="text-align:center;padding:18px;">${admMsg('Образов пока нет. Создайте первый комплект выше.', 'Hali obrazlar yo‘q. Yuqorida birinchi to‘plamni yarating.', 'No looks yet. Create the first bundle above.')}</p>`;
-    return;
-  }
-
-  const genderMap = {
-    men: admMsg('👨 Мужской', '👨 Erkaklar', '👨 Men'),
-    women: admMsg('👩 Женский', '👩 Ayollar', '👩 Women'),
-    unisex: admMsg('✨ Унисекс', '✨ Uniseks', '✨ Unisex')
-  };
-  const bundleDisc = Number(state.settings?.bundle_discount_percent) || 0;
-
-  mount.innerHTML = list.map(look => {
-    let items = look.items;
-    if (typeof items === 'string') {
-      try { items = JSON.parse(items); } catch (_) { items = []; }
-    }
-    if (!Array.isArray(items)) items = [];
-
-    const title = state.lang === 'uz'
-      ? (look.title_uz || look.title_ru || look.title_en || '—')
-      : state.lang === 'en'
-        ? (look.title_en || look.title_ru || look.title_uz || '—')
-        : (look.title_ru || look.title_uz || look.title_en || '—');
-
-    let lookSum = 0;
-    const thumbsHtml = items.map(it => {
-      const p = (state.allProducts || []).find(x => String(x.id) === String(it.product_id));
-      if (p) lookSum += Number(p.price) || 0;
-      const img = p ? getExactColorPhotoUrl(p, null, null) : '';
-      return `<div style="display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:8px;background:var(--bg-surface-alt);font-size:11px;">
-        ${img ? `<img src="${escapeHtml(img)}" alt="" style="width:20px;height:20px;border-radius:5px;object-fit:cover;" />` : ''}
-        <span>${escapeHtml(getTryLookRoleLabel(it.role))}${p ? `: ${escapeHtml(getLoc(p, 'name'))}` : ''}</span>
-      </div>`;
-    }).join('');
-
-    const discSum = bundleDisc > 0 ? Math.round((lookSum * (1 - bundleDisc / 100)) / 1000) * 1000 : lookSum;
-
-    return `
-      <div class="admin-item-row" style="flex-direction:column;align-items:stretch;gap:8px;opacity:${look.is_active !== false ? '1' : '0.55'};">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div class="admin-item-info">
-            <div class="admin-item-title">👔 ${escapeHtml(title)} <span class="admin-badge">#${look.sort_order ?? 1}</span> <span class="admin-badge">${genderMap[look.gender] || genderMap.men}</span></div>
-            <div class="admin-item-sub">
-              ${items.length} ${admMsg('товар(ов)', 'ta mahsulot', 'items')} •
-              ${bundleDisc > 0 && lookSum > 0
-                ? `<span style="text-decoration:line-through;color:var(--text-muted);">${formatPrice(lookSum)}</span> <strong style="color:var(--accent-gold);">${formatPrice(discSum)}</strong> <span style="color:var(--danger);font-weight:700;">(-${bundleDisc}%)</span>`
-                : `<strong>${formatPrice(lookSum)}</strong>`}
-            </div>
-          </div>
-          <div class="admin-item-actions">
-            <button type="button" class="btn-mini" onclick="editTryLook('${escapeHtml(look.id)}')">✏️</button>
-            <button type="button" class="btn-mini danger" onclick="deleteTryLook('${escapeHtml(look.id)}')">🗑</button>
-          </div>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">${thumbsHtml}</div>
-      </div>`;
-  }).join('');
-}
-
 registerV31Interval('bannerHealScan', scanAndHealBrokenBanners, 1500);
 
 Object.assign(window, {
-  uploadAdminMediaSmart,
   openAdminPanel, closeAdminPanel, logoutAdmin, switchAdminTab, renderAllAdminViews, renderAdminStats, populateAdminDropdowns,
   renderAdminProducts, getPfProductType, setPfProductType, syncPfSectionFieldsVisibility, renderPfCategoriesPicker, togglePfCategory,
   autoTranslateProduct, autoTranslateExtraSections, syncDiscountFromPrices, syncOldPriceFromPercent,
   handleMediaFilesSelected, renderPfMediaPreview, removePfMedia, movePfMedia,
   buildPfColorPalette, scrollToColorPicker, addPfColor, addCustomPfColor, removePfColor, handleColorPhotoUpload, removeColorGalleryPhoto,
   toggleColorSizeChip, addCustomSizeToColor, stepColorSizeQty, setColorSizeQty, toggleColorMarketingFlag, toggleSizeMarketingFlag, renderPfColorsList,
-  selectPf3dPreviewColor, renderPfLive3dPreview,
   renderPfSpecsPicker, toggleReadySpec, addCustomPfSpec, removeCustomSpec,
   openProductFormModal, closeProductFormModal, saveProductFromForm, toggleProductActive, deleteProduct, purgeExpiredTrash, renderAdminTrash,
   applyBulkDiscount, loadAdminHistory, renderAdminHistory,
   autoTranslateCategory, getDiscountMinPercent, pickDiscountMinPreset, updateDiscountMinMatchPreview, saveDiscountMinPercent, renderAdminCategories, moveCategory, editCategory, resetCategoryForm, saveCategory, deleteCategory,
   autoTranslateBanner, pickBannerColor, handleBannerImageSelected, removeBannerImage, updateBannerLivePreview, renderAdminBanners, editBanner, resetBannerForm, saveBanner, toggleBannerActive, deleteBanner, toggleBannerAutoplay,
-  getOrderGroupKey, groupOrdersForAdmin, loadAdminOrders, renderAdminOrders, openOrderCustomerChat, openAdminReceiptModal, closeAdminReceiptModal, openAdminCustHistoryModal, closeAdminCustHistoryModal, handleAdminOrderGroupDecision, handleAdminOrderDecision, deleteOrder, deleteOrderGroup,
+  loadAdminOrders, renderAdminOrders, handleAdminOrderDecision, deleteOrder,
   toggleWhExpand, setWhPeriod, toggleWhRulesBox, saveWhOwnerRules, refreshWarehouseData, loadStockMovements, renderWarehouseAll, renderWarehouseProducts, toggleWhProductExpand, renderStockMovements,
   promptWarehouseRestock, promptOfflineSale, openQuickWarehouseModal, closeQuickWarehouseModal, renderQwhProdVisualList, selectQwhVisualProduct, selectQwhVisualColor, onQwhProductChange, onQwhColorChange, renderQwhColorPillsAndPreview, submitQuickWarehouseAction,
   exportWarehouseCsv, exportOrdersCsv,
@@ -3565,80 +2524,6 @@ Object.assign(window, {
   submitPendingApproval, loadPendingChanges, renderPendingChanges, reviewPendingChange,
   loadManagedAdmins, renderManagedAdmins, generateAdminCredentials, copyAdminCredentials, editManagedAdmin, resetAdminManageForm, toggleManagedAdminActive, saveManagedAdmin, deleteManagedAdmin,
   renderOwnerDesignCard, ownerPickDesignDraft, ownerPickHeaderDraft, ownerPickAccentDraft, ownerPickRadiusDraft, saveOwnerDesignDefaults,
-  populateSettingsForm, saveSiteSettings, saveR2Settings, savePaymentSettings, saveBotSecrets, testTelegramBot, applyAdminDynamicLocale,
-  previewGlossaryTranslation, saveGlossaryItem, resetGlossaryForm, editGlossaryItem, deleteGlossaryItem, renderGlossaryList, updateGlossaryBadge,
-  saveTryLookSettings, loadAdminTryLooks, renderAdminTryLooks, addTryLookSlotRow, saveTryLookFromAdmin, editTryLook, deleteTryLook, resetTryLookAdminForm
+  populateSettingsForm, saveSiteSettings, saveBotSecrets, testTelegramBot, applyAdminDynamicLocale,
+  previewGlossaryTranslation, saveGlossaryItem, resetGlossaryForm, editGlossaryItem, deleteGlossaryItem, renderGlossaryList, updateGlossaryBadge
 });
-
-// ================= V5 AUDIT FIX PATCH (4_admin_panel.js) =================
-async function uploadAdminMediaSmart(blob, path, contentType, extraMeta = {}) {
-  if (typeof window.uploadMediaSmart === 'function') {
-    const folder = (extraMeta && extraMeta.folder) ? extraMeta.folder : (String(path || '').split('/')[0] || 'media');
-    const smartRes = await window.uploadMediaSmart(blob, folder, contentType);
-    if (typeof smartRes === 'string' && smartRes.trim()) return smartRes.trim();
-    if (smartRes && typeof smartRes === 'object') {
-      const smartUrl = smartRes.url || smartRes.publicUrl || smartRes.data?.publicUrl || '';
-      if (smartUrl) return String(smartUrl).trim();
-      if (smartRes.error) throw smartRes.error;
-    }
-  }
-  const { error } = await db.storage.from(STORAGE_BUCKET).upload(path, blob, { contentType, cacheControl: '3600' });
-  if (error) throw error;
-  return db.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
-}
-
-async function saveTryLookFromAdmin() {
-  const id = (document.getElementById('tlFormId')?.value || '').trim();
-  const title_ru = (document.getElementById('tlFormTitleRu')?.value || '').trim();
-  const title_uz = (document.getElementById('tlFormTitleUz')?.value || '').trim() || title_ru;
-  const title_en = (document.getElementById('tlFormTitleEn')?.value || '').trim() || title_ru;
-  const gRaw = (document.getElementById('tlFormGender')?.value || 'men').trim();
-  const gender = ['men', 'women', 'unisex'].includes(gRaw) ? gRaw : 'men';
-  const category_id = (document.getElementById('tlFormCategory')?.value || '').trim() || null;
-  const sort_order = parseInt(document.getElementById('tlFormSortOrder')?.value, 10) || 1;
-  const is_active = document.getElementById('tlFormIsActive') ? !!document.getElementById('tlFormIsActive').checked : true;
-
-  if (!title_ru) {
-    showToast(admMsg('Введите название образа (RU)', 'Obraz nomini (RU) kiriting', 'Enter look title (RU)'));
-    return;
-  }
-
-  const allowedRoles = new Set(TRY_LOOK_ROLES.map(r => r.key));
-  const items = [];
-  document.querySelectorAll('#tlSlotItemsBuilder .tl-slot-row').forEach(row => {
-    const roleRaw = (row.querySelector('.tl-slot-role')?.value || 'shoes').trim();
-    const role = allowedRoles.has(roleRaw) ? roleRaw : 'shoes';
-    const product_id = (row.querySelector('.tl-slot-product')?.value || '').trim();
-    if (product_id) items.push({ role, product_id });
-  });
-
-  if (!items.length) {
-    showToast(admMsg('Добавьте хотя бы 1 товар в образ', 'Obrazga kamida 1 ta mahsulot tanlang', 'Select at least 1 product for the look'));
-    return;
-  }
-
-  const payload = { title_ru, title_uz, title_en, gender, category_id, sort_order, is_active, items };
-  try {
-    let savedId = id;
-    if (id) {
-      const { error } = await db.from('try_looks').update(payload).eq('id', id);
-      if (error) throw error;
-    } else {
-      const { data, error } = await db.from('try_looks').insert([payload]).select('id').single();
-      if (error) throw error;
-      savedId = data?.id || '';
-    }
-    if (typeof window.logAdminAudit === 'function') {
-      await window.logAdminAudit(id ? 'update_try_look' : 'create_try_look', 'try_looks', savedId, `👔 ${title_ru} (${items.length})`, null, payload);
-    }
-    resetTryLookAdminForm();
-    await loadAdminTryLooks();
-    if (typeof window.fetchStorefrontData === 'function') await fetchStorefrontData().catch(() => {});
-    showToast(t('savedSuccess'));
-  } catch (err) {
-    showToast('❌ ' + (err.message || err));
-  }
-}
-
-window.uploadAdminMediaSmart = uploadAdminMediaSmart;
-window.saveTryLookFromAdmin = saveTryLookFromAdmin;
