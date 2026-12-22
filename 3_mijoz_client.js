@@ -1,14 +1,13 @@
 // ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 1A-QISM)
+// CABANI SHOES — 3_mijoz_client.js (v5 Payment + Bron + Splash + My Orders + Offer)
 // Developed by Dilmurod Xamroqulov (@dilmurod_tm)
 // ============================================================================
 
-const SUPABASE_URL = 'https://jhxxdfbovdwjtuoqnwph.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_GyKKZNpqIuqHhV0wRO1D4Q_wadHdK1u';
+const SUPABASE_URL = 'https://cptdbdaehqoywbovyste.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_1VEHHQp8wfCeg__XTrF_Hg_mVuVI0dh';
 const STORAGE_BUCKET = 'cabani-media';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const FEATURES = { tryon: false };
 const ALL_SIZES = [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46];
 const ACC_SIZES_PRESET = ['S', 'M', 'L', 'XL', '95', '100', '105', '110', '115', '120', '125', '130'];
 const CHAT_REACTIONS = ['👍', '❤️', '🔥', '👌', '🙏'];
@@ -149,446 +148,24 @@ const RADIUS_PRESETS = [
   { id: 'soft', px: '22px', label: { uz: 'Yumshoq', ru: 'Мягкие', en: 'Soft' } }
 ];
 
-const DEMO_PRODUCTS = [
-  // --- 1-10: OYOQ KIYIMLAR (Shoes) ---
-  {
-    id: 'demo-shoe-1', article: 'CB-101', featured_3d: true,
-    name_ru: 'Cabani Classic Oxford Премиум Кожа', name_uz: 'Cabani Classic Oxford Premium Charm', name_en: 'Cabani Classic Oxford Premium Leather',
-    desc_ru: 'Натуральная телячья кожа премиум-класса, дышащая анатомическая стелька и гибкая подошва.',
-    desc_uz: 'Premium toifadagi tabiiy buzoq charmi, nafas oluvchi anatomik patak va egiluvchan taglik.',
-    desc_en: 'Premium genuine calfskin leather with breathable anatomical insole and flexible sole.',
-    category_id: null, _demoCatNameRu: 'Туфли', _demoCatNameUz: 'Tuflilar', _demoCatNameEn: 'Dress Shoes',
-    price: 720000, old_price: 890000, discount_percent: 19, sizes: [39, 40, 41, 42, 43, 44], low_stock: true,
-    video_url: 'https://assets.mixkit.co/videos/preview/mixkit-man-tying-his-black-leather-shoes-42848-large.mp4',
-    colors: [
-      { id: 'c-s1-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-s1-brn', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-s1-tan', hex: '#C68B59', ru: 'Кэмел', uz: 'Och jigarrang', en: 'Tan', in_stock: true, gallery: ['https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-shoe-2', article: 'CB-102', featured_3d: true,
-    name_ru: 'Cabani Milano Penny Лоферы', name_uz: 'Cabani Milano Penny Lofer', name_en: 'Cabani Milano Penny Loafers',
-    desc_ru: 'Итальянская замша, мягкая посадка без шнуровки, идеальны для делового и повседневного стиля.',
-    desc_uz: 'Italiya zamshasi, bog‘ichsiz qulay qolip, rasmiy va kundalik uslub uchun ideal.',
-    desc_en: 'Italian suede slip-on loafers crafted for effortless business and smart-casual wear.',
-    category_id: null, _demoCatNameRu: 'Лоферы', _demoCatNameUz: 'Loferlar', _demoCatNameEn: 'Loafers',
-    price: 680000, old_price: 820000, discount_percent: 17, sizes: [39, 40, 41, 42, 43, 44], low_stock: false,
-    colors: [
-      { id: 'c-s2-brn', hex: '#5C3A21', ru: 'Тёмно-коричневый', uz: 'To‘q jigarrang', en: 'Dark Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-s2-nvy', hex: '#1B365D', ru: 'Тёмно-синий', uz: 'To‘q ko‘k', en: 'Navy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-s2-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-shoe-3', article: 'CB-103', featured_3d: true,
-    name_ru: 'Cabani Urban White Кожаные Кроссовки', name_uz: 'Cabani Urban White Charm Krossovka', name_en: 'Cabani Urban White Leather Sneakers',
-    desc_ru: 'Минималистичные кожаные кроссовки с ультралёгкой подошвой EVA на каждый день.',
-    desc_uz: 'Kundalik kiyish uchun yengil EVA taglikli minimalist charm krossovkalar.',
-    desc_en: 'Minimalist full-grain leather sneakers with ultra-light EVA outsole.',
-    category_id: null, _demoCatNameRu: 'Кроссовки', _demoCatNameUz: 'Krossovkalar', _demoCatNameEn: 'Sneakers',
-    price: 590000, old_price: 710000, discount_percent: 17, sizes: [38, 39, 40, 41, 42, 43, 44, 45], low_stock: false,
-    video_url: 'https://assets.mixkit.co/videos/preview/mixkit-close-up-of-white-sneakers-walking-42852-large.mp4',
-    colors: [
-      { id: 'c-s3-wht', hex: '#FFFFFF', ru: 'Белый', uz: 'Oq', en: 'White', in_stock: true, gallery: ['https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-s3-blk', hex: '#141414', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-s3-gry', hex: '#8E94A0', ru: 'Серый', uz: 'Kulrang', en: 'Grey', in_stock: true, gallery: ['https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-shoe-4', article: 'CB-104', featured_3d: true,
-    name_ru: 'Cabani Chelsea Heritage Ботинки', name_uz: 'Cabani Chelsea Heritage Botinka', name_en: 'Cabani Chelsea Heritage Boots',
-    desc_ru: 'Классические ботинки Челси из плотной натуральной кожи с эластичными вставками.',
-    desc_uz: 'Elastik qo‘shimchali qalin tabiiy charmdan ishlangan klassik Chelsi botinkalari.',
-    desc_en: 'Classic Chelsea boots crafted from rich leather with elastic side panels.',
-    category_id: null, _demoCatNameRu: 'Ботинки', _demoCatNameUz: 'Botinkalar', _demoCatNameEn: 'Boots',
-    price: 890000, old_price: 1050000, discount_percent: 15, sizes: [40, 41, 42, 43, 44], low_stock: true,
-    colors: [
-      { id: 'c-s4-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-s4-brn', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-shoe-5', article: 'CB-105', featured_3d: true,
-    name_ru: 'Cabani Comfort Мокасины Замша', name_uz: 'Cabani Comfort Zamsha Mokasin', name_en: 'Cabani Comfort Suede Moccasins',
-    desc_ru: 'Лёгкие дышащие мокасины из мягкой замши с нескользящей резиновой подошвой.',
-    desc_uz: 'Sirpanmaydigan rezina taglikli yumshoq zamshadan yengil mokasinlar.',
-    desc_en: 'Breathable soft suede moccasins with flexible anti-slip rubber sole.',
-    category_id: null, _demoCatNameRu: 'Мокасины', _demoCatNameUz: 'Mokasinlar', _demoCatNameEn: 'Moccasins',
-    price: 540000, old_price: 640000, discount_percent: 16, sizes: [39, 40, 41, 42, 43, 44], low_stock: false,
-    colors: [
-      { id: 'c-s5-bge', hex: '#D8C3A5', ru: 'Бежевый', uz: 'Bej', en: 'Beige', in_stock: true, gallery: ['https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-s5-nvy', hex: '#1B365D', ru: 'Тёмно-синий', uz: 'To‘q ko‘k', en: 'Navy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-shoe-6', article: 'CB-106', featured_3d: true,
-    name_ru: 'Cabani Derby Brogue Коньяк', name_uz: 'Cabani Derby Brogue Konyak', name_en: 'Cabani Derby Brogue Cognac',
-    desc_ru: 'Элегантные дерби с декоративной перфорацией из кожи коньячного оттенка.',
-    desc_uz: 'Konyak rangli tabiiy charmdan ishlangan nafis derbi tuflilar.',
-    desc_en: 'Refined cognac leather derby brogues with classic perforations.',
-    category_id: null, _demoCatNameRu: 'Туфли', _demoCatNameUz: 'Tuflilar', _demoCatNameEn: 'Dress Shoes',
-    price: 760000, old_price: 920000, discount_percent: 17, sizes: [40, 41, 42, 43, 44], low_stock: false,
-    colors: [
-      { id: 'c-s6-cog', hex: '#B86B35', ru: 'Коньячный', uz: 'Konyak', en: 'Cognac', in_stock: true, gallery: ['https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-s6-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-shoe-7', article: 'CB-107', featured_3d: false,
-    name_ru: 'Cabani Air Runner Кроссовки', name_uz: 'Cabani Air Runner Krossovka', name_en: 'Cabani Air Runner Sneakers',
-    desc_ru: 'Дышащий верх и амортизирующая подошва для активного ритма города.',
-    desc_uz: 'Shahar ritmi uchun nafas oluvchi ustki qism va yumshoq amortizatsiyali taglik.',
-    desc_en: 'Breathable mesh & leather runner with responsive cushioned sole.',
-    category_id: null, _demoCatNameRu: 'Кроссовки', _demoCatNameUz: 'Krossovkalar', _demoCatNameEn: 'Sneakers',
-    price: 620000, old_price: 0, discount_percent: 0, sizes: [39, 40, 41, 42, 43, 44, 45], low_stock: false,
-    colors: [
-      { id: 'c-s7-red', hex: '#B91C1C', ru: 'Красный', uz: 'Qizil', en: 'Red', in_stock: true, gallery: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-s7-wht', hex: '#F3F4F6', ru: 'Белый', uz: 'Oq', en: 'White', in_stock: true, gallery: ['https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-shoe-8', article: 'CB-108', featured_3d: false,
-    name_ru: 'Cabani Winter Fur Зимние Ботинки', name_uz: 'Cabani Winter Fur Qishki Botinka', name_en: 'Cabani Winter Fur Boots',
-    desc_ru: 'Утеплённые зимние ботинки с натуральным мехом и глубоким протектором.',
-    desc_uz: 'Tabiiy mo‘ynali va sirpanmaydigan chuqur protektorli qishki botinka.',
-    desc_en: 'Insulated winter boots with natural fur lining and rugged grip.',
-    category_id: null, _demoCatNameRu: 'Ботинки', _demoCatNameUz: 'Botinkalar', _demoCatNameEn: 'Boots',
-    price: 940000, old_price: 1120000, discount_percent: 16, sizes: [40, 41, 42, 43, 44], low_stock: true,
-    colors: [
-      { id: 'c-s8-brn', hex: '#4B2E1E', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-s8-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-shoe-9', article: 'CB-109', featured_3d: false,
-    name_ru: 'Cabani Double Monk Ремень Туфли', name_uz: 'Cabani Double Monk Tufli', name_en: 'Cabani Double Monk Strap Shoes',
-    desc_ru: 'Статусные туфли-монки с двойной металлической пряжкой и кожаной подкладкой.',
-    desc_uz: 'Qo‘sh metall tokali va charm astarli zamonaviy monk tuflilar.',
-    desc_en: 'Distinguished double monk strap dress shoes in polished leather.',
-    category_id: null, _demoCatNameRu: 'Туфли', _demoCatNameUz: 'Tuflilar', _demoCatNameEn: 'Dress Shoes',
-    price: 790000, old_price: 0, discount_percent: 0, sizes: [40, 41, 42, 43], low_stock: false,
-    colors: [
-      { id: 'c-s9-brd', hex: '#7A1C1C', ru: 'Бордовый', uz: 'Bordo', en: 'Burgundy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-s9-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-shoe-10', article: 'CB-110', featured_3d: false,
-    name_ru: 'Cabani Summer Slip-On Кеды', name_uz: 'Cabani Summer Slip-On Ked', name_en: 'Cabani Summer Slip-On Sneakers',
-    desc_ru: 'Лёгкие летние слипоны без шнурков для максимального комфорта в жару.',
-    desc_uz: 'Issiq kunlar uchun bog‘ichsiz yengil yozgi slip-on kedlar.',
-    desc_en: 'Lightweight laceless summer slip-ons built for breathable comfort.',
-    category_id: null, _demoCatNameRu: 'Кроссовки', _demoCatNameUz: 'Krossovkalar', _demoCatNameEn: 'Sneakers',
-    price: 490000, old_price: 580000, discount_percent: 16, sizes: [39, 40, 41, 42, 43, 44], low_stock: false,
-    colors: [
-      { id: 'c-s10-gry', hex: '#7D8491', ru: 'Серый', uz: 'Kulrang', en: 'Grey', in_stock: true, gallery: ['https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-s10-wht', hex: '#FFFFFF', ru: 'Белый', uz: 'Oq', en: 'White', in_stock: true, gallery: ['https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-
-  // --- 11-15: KAMARLAR (Belts) ---
-  {
-    id: 'demo-belt-1', article: 'CB-B01', featured_3d: true,
-    name_ru: 'Cabani Classic Ремень Натуральная Кожа', name_uz: 'Cabani Classic Tabiiy Charm Kamar', name_en: 'Cabani Classic Genuine Leather Belt',
-    desc_ru: 'Цельнокроеный кожаный ремень шириной 3.5 см с матовой стальной пряжкой.',
-    desc_uz: '3.5 sm kenglikdagi yaxlit tabiiy charm kamar, zanglamaydigan po‘lat toka.',
-    desc_en: 'Full-grain 3.5cm leather belt with brushed steel buckle.',
-    category_id: null, _demoCatNameRu: 'Ремни', _demoCatNameUz: 'Kamarlar', _demoCatNameEn: 'Belts',
-    price: 210000, old_price: 260000, discount_percent: 19, sizes: ['105', '110', '115', '120', '125'], low_stock: false,
-    specs: [{ _cabani_meta: true, product_type: 'accessory_sized', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
-    colors: [
-      { id: 'c-b1-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-b1-brn', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-belt-2', article: 'CB-B02', featured_3d: false,
-    name_ru: 'Cabani Auto-Lock Ремень Коричневый', name_uz: 'Cabani Auto-Lock Jigarrang Kamar', name_en: 'Cabani Auto-Lock Brown Belt',
-    desc_ru: 'Удобная автоматическая пряжка без отверстий, мягкая телячья кожа.',
-    desc_uz: 'Teshiksiz qulay avtomat tokali yumshoq buzoq charmi kamari.',
-    desc_en: 'Ratchet auto-lock buckle belt in smooth calfskin leather.',
-    category_id: null, _demoCatNameRu: 'Ремни', _demoCatNameUz: 'Kamarlar', _demoCatNameEn: 'Belts',
-    price: 240000, old_price: 0, discount_percent: 0, sizes: ['110', '115', '120', '125'], low_stock: false,
-    specs: [{ _cabani_meta: true, product_type: 'accessory_sized', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
-    colors: [
-      { id: 'c-b2-brn', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-b2-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-belt-3', article: 'CB-B03', featured_3d: false,
-    name_ru: 'Cabani Suede Замшевый Ремень', name_uz: 'Cabani Suede Zamsha Kamar', name_en: 'Cabani Suede Belt',
-    desc_ru: 'Идеально сочетается с замшевыми лоферами и мокасинами CABANI.',
-    desc_uz: 'CABANI zamsha lofer va mokasinlari bilan mukammal uyg‘unlashadi.',
-    desc_en: 'Crafted to pair seamlessly with CABANI suede loafers and moccasins.',
-    category_id: null, _demoCatNameRu: 'Ремни', _demoCatNameUz: 'Kamarlar', _demoCatNameEn: 'Belts',
-    price: 195000, old_price: 230000, discount_percent: 15, sizes: ['105', '110', '115', '120'], low_stock: true,
-    specs: [{ _cabani_meta: true, product_type: 'accessory_sized', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
-    colors: [
-      { id: 'c-b3-nvy', hex: '#1B365D', ru: 'Тёмно-синий', uz: 'To‘q ko‘k', en: 'Navy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-b3-bge', hex: '#D8C3A5', ru: 'Бежевый', uz: 'Bej', en: 'Beige', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-belt-4', article: 'CB-B04', featured_3d: false,
-    name_ru: 'Cabani Reversible Двусторонний Ремень', name_uz: 'Cabani Reversible Ikki Tomonlama Kamar', name_en: 'Cabani Reversible Leather Belt',
-    desc_ru: 'Чёрный с одной стороны, коричневый с другой — поворотная пряжка 2-в-1.',
-    desc_uz: 'Bir tomoni qora, ikkinchi tomoni jigarrang — aylanadigan 2-si-1 da toka.',
-    desc_en: 'Black on one side, brown on the other with twist-buckle mechanism.',
-    category_id: null, _demoCatNameRu: 'Ремни', _demoCatNameUz: 'Kamarlar', _demoCatNameEn: 'Belts',
-    price: 265000, old_price: 0, discount_percent: 0, sizes: ['110', '115', '120', '125'], low_stock: false,
-    specs: [{ _cabani_meta: true, product_type: 'accessory_sized', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
-    colors: [
-      { id: 'c-b4-mix', hex: '#2B1F1A', ru: 'Чёрный / Коричневый', uz: 'Qora / Jigarrang', en: 'Black / Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-belt-5', article: 'CB-B05', featured_3d: false,
-    name_ru: 'Cabani Casual Плетёный Ремень', name_uz: 'Cabani Casual To‘qilgan Kamar', name_en: 'Cabani Casual Braided Belt',
-    desc_ru: 'Стильный кожаный плетёный ремень под джинсы и повседневные образы.',
-    desc_uz: 'Jinsi va kundalik uslub uchun zamonaviy to‘qilgan charm kamar.',
-    desc_en: 'Hand-braided leather belt ideal for jeans and casual outfits.',
-    category_id: null, _demoCatNameRu: 'Ремни', _demoCatNameUz: 'Kamarlar', _demoCatNameEn: 'Belts',
-    price: 225000, old_price: 0, discount_percent: 0, sizes: ['105', '110', '115', '120'], low_stock: false,
-    specs: [{ _cabani_meta: true, product_type: 'accessory_sized', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
-    colors: [
-      { id: 'c-b5-tan', hex: '#C68B59', ru: 'Рыжий / Кэмел', uz: 'Och jigarrang', en: 'Tan', in_stock: true, gallery: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-
-  // --- 16-20: PORTFELLAR VA SUMKALAR (Briefcases & Bags) ---
-  {
-    id: 'demo-bag-1', article: 'CB-P01', featured_3d: true,
-    name_ru: 'Cabani Executive Кожаный Портфель', name_uz: 'Cabani Executive Charm Portfel', name_en: 'Cabani Executive Leather Briefcase',
-    desc_ru: 'Деловой портфель для ноутбука 15.6" и документов формата A4 со съёмным плечевым ремнём.',
-    desc_uz: '15.6" noutbuk va A4 hujjatlar uchun yechiladigan yelka kamarli biznes portfel.',
-    desc_en: 'Executive leather briefcase fitting 15.6" laptops and A4 documents with detachable strap.',
-    category_id: null, _demoCatNameRu: 'Портфели', _demoCatNameUz: 'Portfellar', _demoCatNameEn: 'Briefcases',
-    price: 1150000, old_price: 1380000, discount_percent: 17, sizes: [ONE_SIZE_TOKEN], low_stock: true,
-    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '40 × 30 × 10 см, A4', dim_uz: '40 × 30 × 10 sm, A4', dim_en: '40 × 30 × 10 cm, A4' }],
-    colors: [
-      { id: 'c-p1-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-p1-brn', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-bag-2', article: 'CB-P02', featured_3d: true,
-    name_ru: 'Cabani Nomad Кожаный Рюкзак', name_uz: 'Cabani Nomad Charm Ryukzak', name_en: 'Cabani Nomad Leather Backpack',
-    desc_ru: 'Городской рюкзак из зернистой кожи с мягким отделением для ноутбука и скрытым карманом.',
-    desc_uz: 'Noutbuk bo‘limi va yashirin cho‘ntakli tabiiy charmdan shahar ryukzagi.',
-    desc_en: 'Pebbled leather city backpack with padded laptop sleeve and hidden pocket.',
-    category_id: null, _demoCatNameRu: 'Сумки', _demoCatNameUz: 'Sumkalar', _demoCatNameEn: 'Bags',
-    price: 980000, old_price: 1150000, discount_percent: 15, sizes: [ONE_SIZE_TOKEN], low_stock: false,
-    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '42 × 31 × 14 см', dim_uz: '42 × 31 × 14 sm', dim_en: '42 × 31 × 14 cm' }],
-    colors: [
-      { id: 'c-p2-brn', hex: '#5C3A21', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-p2-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-bag-3', article: 'CB-P03', featured_3d: false,
-    name_ru: 'Cabani Crossbody Сумка через плечо', name_uz: 'Cabani Crossbody Yelka Sumkasi', name_en: 'Cabani Crossbody Shoulder Bag',
-    desc_ru: 'Компактная мужская сумка через плечо для телефона, документов и ключей.',
-    desc_uz: 'Telefon, hujjat va kalitlar uchun ixcham erkaklar yelka sumkasi.',
-    desc_en: 'Compact leather crossbody bag organized for phone, passport, and keys.',
-    category_id: null, _demoCatNameRu: 'Сумки', _demoCatNameUz: 'Sumkalar', _demoCatNameEn: 'Bags',
-    price: 490000, old_price: 590000, discount_percent: 17, sizes: [ONE_SIZE_TOKEN], low_stock: false,
-    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '24 × 19 × 6 см', dim_uz: '24 × 19 × 6 sm', dim_en: '24 × 19 × 6 cm' }],
-    colors: [
-      { id: 'c-p3-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-bag-4', article: 'CB-P04', featured_3d: false,
-    name_ru: 'Cabani Weekender Дорожная Сумка', name_uz: 'Cabani Weekender Safar Sumkasi', name_en: 'Cabani Weekender Travel Bag',
-    desc_ru: 'Вместительная кожаная дорожная сумка для командировок и выходных.',
-    desc_uz: 'Xizmat safarlari va dam olish kunlari uchun keng charm safar sumkasi.',
-    desc_en: 'Spacious leather weekender duffle bag for business trips and getaways.',
-    category_id: null, _demoCatNameRu: 'Сумки', _demoCatNameUz: 'Sumkalar', _demoCatNameEn: 'Bags',
-    price: 1450000, old_price: 1690000, discount_percent: 14, sizes: [ONE_SIZE_TOKEN], low_stock: true,
-    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '52 × 28 × 24 см', dim_uz: '52 × 28 × 24 sm', dim_en: '52 × 28 × 24 cm' }],
-    colors: [
-      { id: 'c-p4-cog', hex: '#8B5A2B', ru: 'Коньячный', uz: 'Konyak', en: 'Cognac', in_stock: true, gallery: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-bag-5', article: 'CB-P05', featured_3d: false,
-    name_ru: 'Cabani Clutch Барсетка Кожаная', name_uz: 'Cabani Clutch Charm Barsetka', name_en: 'Cabani Leather Clutch Pouch',
-    desc_ru: 'Элегантный клатч-барсетка на молнии с ремешком на запястье.',
-    desc_uz: 'Bilak tasmali zamokli nafis charm barsetka-klatch.',
-    desc_en: 'Zippered leather wrist clutch pouch with internal card organizer.',
-    category_id: null, _demoCatNameRu: 'Сумки', _demoCatNameUz: 'Sumkalar', _demoCatNameEn: 'Bags',
-    price: 380000, old_price: 0, discount_percent: 0, sizes: [ONE_SIZE_TOKEN], low_stock: false,
-    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '22 × 13 × 4 см', dim_uz: '22 × 13 × 4 sm', dim_en: '22 × 13 × 4 cm' }],
-    colors: [
-      { id: 'c-p5-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-
-  // --- 21-24: AKSESSUARLAR (Wallets, Cardholders, Shoe Care) ---
-  {
-    id: 'demo-acc-1', article: 'CB-A01', featured_3d: true,
-    name_ru: 'Cabani Slim Кошелёк Портмоне', name_uz: 'Cabani Slim Charm Hamyon', name_en: 'Cabani Slim Leather Wallet',
-    desc_ru: 'Тонкий кожаный кошелёк на 8 карт и купюры, поставляется в подарочной коробке.',
-    desc_uz: '8 ta karta va naqd pul uchun yupqa charm hamyon, sovg‘a qutisida.',
-    desc_en: 'Slim bifold leather wallet for 8 cards and cash in gift box.',
-    category_id: null, _demoCatNameRu: 'Аксессуары', _demoCatNameUz: 'Aksessuarlar', _demoCatNameEn: 'Accessories',
-    price: 220000, old_price: 270000, discount_percent: 19, sizes: [ONE_SIZE_TOKEN], low_stock: false,
-    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true, dim_ru: '11 × 9 см', dim_uz: '11 × 9 sm', dim_en: '11 × 9 cm' }],
-    colors: [
-      { id: 'c-a1-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-a1-brn', hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true, gallery: ['https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-acc-2', article: 'CB-A02', featured_3d: false,
-    name_ru: 'Cabani Cardholder Картхолдер', name_uz: 'Cabani Karta-Holder', name_en: 'Cabani Leather Cardholder',
-    desc_ru: 'Ультратонкий картхолдер из натуральной кожи с RFID-защитой.',
-    desc_uz: 'RFID himoyali tabiiy charmdan ultra-yupqa karta-holder.',
-    desc_en: 'Ultra-slim genuine leather cardholder with RFID protection.',
-    category_id: null, _demoCatNameRu: 'Аксессуары', _demoCatNameUz: 'Aksessuarlar', _demoCatNameEn: 'Accessories',
-    price: 135000, old_price: 0, discount_percent: 0, sizes: [ONE_SIZE_TOKEN], low_stock: false,
-    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
-    colors: [
-      { id: 'c-a2-nvy', hex: '#1B365D', ru: 'Тёмно-синий', uz: 'To‘q ko‘k', en: 'Navy', in_stock: true, gallery: ['https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85'] },
-      { id: 'c-a2-blk', hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true, gallery: ['https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-acc-3', article: 'CB-A03', featured_3d: false,
-    name_ru: 'Cabani Care Kit Набор по уходу за обувью', name_uz: 'Cabani Care Kit Poyabzal Parvarish To‘plami', name_en: 'Cabani Premium Shoe Care Kit',
-    desc_ru: 'Крем, щётка из конского волоса и водоотталкивающий спрей для кожи и замши.',
-    desc_uz: 'Krem, ot yolidan cho‘tka va charm/zamsha uchun suv o‘tkazmaydigan sprey.',
-    desc_en: 'Polish cream, horsehair brush, and waterproof spray for leather & suede.',
-    category_id: null, _demoCatNameRu: 'Аксессуары', _demoCatNameUz: 'Aksessuarlar', _demoCatNameEn: 'Accessories',
-    price: 160000, old_price: 195000, discount_percent: 18, sizes: [ONE_SIZE_TOKEN], low_stock: false,
-    specs: [{ _cabani_meta: true, product_type: 'accessory', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
-    colors: [
-      { id: 'c-a3-std', hex: '#B89146', ru: 'Универсальный', uz: 'Universal', en: 'Universal', in_stock: true, gallery: ['https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'demo-acc-4', article: 'CB-A04', featured_3d: false,
-    name_ru: 'Cabani Cedar Формодержатели для обуви', name_uz: 'Cabani Cedar Poyabzal Qolipi', name_en: 'Cabani Cedar Shoe Trees',
-    desc_ru: 'Натуральный кедр сохраняет идеальную форму туфель и впитывает влагу.',
-    desc_uz: 'Tabiiy kedr yog‘ochi tufli shaklini saqlaydi va namlikni shimadi.',
-    desc_en: 'Natural aromatic cedar shoe trees that preserve shape and absorb moisture.',
-    category_id: null, _demoCatNameRu: 'Аксессуары', _demoCatNameUz: 'Aksessuarlar', _demoCatNameEn: 'Accessories',
-    price: 185000, old_price: 0, discount_percent: 0, sizes: ['39-40', '41-42', '43-44'], low_stock: false,
-    specs: [{ _cabani_meta: true, product_type: 'accessory_sized', show_size_chart: false, show_material: true, show_sole: false, show_delivery: true, show_store: true }],
-    colors: [
-      { id: 'c-a4-ced', hex: '#A47148', ru: 'Кедр', uz: 'Kedr', en: 'Cedar', in_stock: true, gallery: ['https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85'] }
-    ],
-    media: [{ type: 'image', url: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85' }],
-    created_at: new Date().toISOString()
-  }
-];
-
-// 5 TA TAYYOR TO'PLAM (Kiyim YO'Q — faqat Oyoq kiyim + Kamar + Portfel/Sumka/Hamyon)
-const DEMO_TRY_LOOKS = [
-  {
-    id: 'demo-set-1', is_active: true, gender: 'men',
-    title_ru: '01 Деловой Статус', title_uz: '01 Rasmiy Maqom', title_en: '01 Executive Status',
-    cover_image: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85',
-    discount_percent: 10,
-    items: [
-      { product_id: 'demo-shoe-1', slot: 'shoes' },
-      { product_id: 'demo-belt-1', slot: 'belt' },
-      { product_id: 'demo-bag-1', slot: 'bag' }
-    ]
-  },
-  {
-    id: 'demo-set-2', is_active: true, gender: 'men',
-    title_ru: '02 Итальянский Smart-Casual', title_uz: '02 Italiya Smart-Casual', title_en: '02 Italian Smart-Casual',
-    cover_image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85',
-    discount_percent: 10,
-    items: [
-      { product_id: 'demo-shoe-2', slot: 'shoes' },
-      { product_id: 'demo-belt-3', slot: 'belt' },
-      { product_id: 'demo-acc-1', slot: 'wallet' }
-    ]
-  },
-  {
-    id: 'demo-set-3', is_active: true, gender: 'unisex',
-    title_ru: '03 Городской Минимализм', title_uz: '03 Shahar Minimalizmi', title_en: '03 Urban Minimal',
-    cover_image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85',
-    discount_percent: 8,
-    items: [
-      { product_id: 'demo-shoe-3', slot: 'shoes' },
-      { product_id: 'demo-bag-2', slot: 'bag' },
-      { product_id: 'demo-acc-2', slot: 'wallet' }
-    ]
-  },
-  {
-    id: 'demo-set-4', is_active: true, gender: 'men',
-    title_ru: '04 Командировка Премиум', title_uz: '04 Xizmat Safari Premium', title_en: '04 Business Travel',
-    cover_image: 'https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=85',
-    discount_percent: 12,
-    items: [
-      { product_id: 'demo-shoe-4', slot: 'shoes' },
-      { product_id: 'demo-belt-4', slot: 'belt' },
-      { product_id: 'demo-bag-4', slot: 'bag' }
-    ]
-  },
-  {
-    id: 'demo-set-5', is_active: true, gender: 'men',
-    title_ru: '05 Коньячная Классика', title_uz: '05 Konyak Klassikasi', title_en: '05 Cognac Classic',
-    cover_image: 'https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?auto=format&fit=crop&w=800&q=85',
-    discount_percent: 10,
-    items: [
-      { product_id: 'demo-shoe-6', slot: 'shoes' },
-      { product_id: 'demo-belt-2', slot: 'belt' },
-      { product_id: 'demo-bag-5', slot: 'bag' }
-    ]
-  }
-];
+const DEMO_PRODUCTS = [{
+  id: 'demo-1', article: 'CB-104',
+  name_ru: 'Cabani Classic Oxford Премиум Кожа', name_uz: 'Cabani Classic Oxford Premium Charm', name_en: 'Cabani Classic Oxford Premium Leather',
+  desc_ru: 'Натуральная телячья кожа премиум-класса, дышащая анатомическая стелька.',
+  desc_uz: 'Premium toifadagi tabiiy buzoq charmi, nafas oluvchi anatomik patak.',
+  desc_en: 'Premium genuine calfskin leather with breathable anatomical insole.',
+  category_id: null, _demoCatNameRu: 'Туфли', _demoCatNameUz: 'Tuflilar', _demoCatNameEn: 'Dress Shoes',
+  price: 680000, old_price: 850000, discount_percent: 20, sizes: [40, 41, 42, 43], low_stock: true,
+  colors: [
+    { hex: '#111111', ru: 'Чёрный', uz: 'Qora', en: 'Black', in_stock: true },
+    { hex: '#6B4226', ru: 'Коричневый', uz: 'Jigarrang', en: 'Brown', in_stock: true }
+  ],
+  media: [
+    { type: 'image', url: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=85' },
+    { type: 'image', url: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85' }
+  ],
+  created_at: new Date().toISOString()
+}];
 
 // ================= UNIFIED 100% 3-LANGUAGE DICTIONARY (RU / UZ / EN) =================
 const I18N = {
@@ -597,14 +174,6 @@ const I18N = {
     appearance: 'Оформление', themeLight: '☀️ День', themeDark: '🌙 Ночь',
     forYou: 'Для вас', personalSettings: 'Персональный подбор',
     navigation: 'Навигация и связь', savedItems: 'Сохранённые модели',
-    myOrdersTitle: 'Мои заказы', restoreOrdersBtn: 'Восстановить по номеру',
-    writeAdminBtn: 'Написать админу', callStoreBtn: 'Позвонить',
-    payModalTitle: 'Оплата заказа', cancelUnpaidBtn: 'Отменить заказ',
-    tryLookEntryTitle: 'Соберите идеальный образ',
-    tryLookEntrySub: 'Обувь, аксессуары и детали стиля в одной композиции',
-    tryLookOpenBtn: 'Попробовать образ', tryLookTitle: 'Конструктор образа',
-    tlAskChatBtn: 'Спросить по образу', tlAddBundleBtn: 'Добавить образ в корзину',
-    admTabLooks: 'Комплекты', sc3dTitle: 'Коллекция в фокусе', sc3dSub: 'Вращайте витрину вперёд и назад, выбирайте цвет и смотрите детали.', dragRulerHint: 'DRAG', setTitle: 'Соберите комплект.', setSub: 'Обувь, ремень, портфель и аксессуары в едином стиле.', inThisSet: 'В этом комплекте', completeSetTotal: 'Итого за комплект', addSetToBag: 'Добавить комплект в корзину →',
     contactAdmin: 'Написать администратору', socialMedia: 'Мы в соцсетях',
     branchesTitle: 'Наши филиалы (Самарканд)', creatorCredit: 'Разработка сайта: @dilmurod_tm',
     personalTitle: 'Персональный подбор', personalDesc: 'Настройте каталог под себя. Выбор сохранится на вашем устройстве.',
@@ -631,7 +200,7 @@ const I18N = {
     sizeChartMotto: 'Правильно подобранный размер — залог вашего комфорта!',
     sizeFromPh: 'От (39)', sizeToPh: 'До (42)', priceFromPh: 'От', priceToPh: 'До',
     trustOrig: '100% Оригинал', trustFast: 'Быстрый ответ в TG',
-    addToCartShort: 'В корзину', orderNowShort: '⚡ Заказать в одно нажатие',
+    addToCartShort: 'В корзину', orderNowShort: '⚡ Купить в один клик',
     similarModels: 'Похожие модели', recentlyViewed: 'Вы недавно смотрели', clear: 'Очистить',
     clearBtnWithIcon: '🗑 Очистить', articlePrefix: 'Арт:',
     savedModalTitle: '🔖 Сохранённые модели', cartModalTitle: '🛒 Корзина',
@@ -728,20 +297,11 @@ const I18N = {
     admOfferSizeLbl: '📏 Размер *', admOfferQtyLbl: '🔢 Кол-во', admOfferPriceLbl: '💰 Цена (за 1 ед.)',
     admOfferTextLbl: '💬 Текст предложения', admOfferSendBtn: '🛍 Отправить клиенту'
   },
-
   uz: {
     all: 'Barchasi', discounts: '🔥 Chegirmalar', filterAndSort: 'Filtr va saralash',
     appearance: 'Dizayn', themeLight: '☀️ Kun', themeDark: '🌙 Tun',
     forYou: 'Siz uchun', personalSettings: 'Shaxsiy sozlamalar',
     navigation: 'Navigatsiya va aloqa', savedItems: 'Saqlangan modellar',
-    myOrdersTitle: 'Mening buyurtmalarim', restoreOrdersBtn: 'Raqam orqali tiklash',
-    writeAdminBtn: 'Adminga yozish', callStoreBtn: 'Qo‘ng‘iroq qilish',
-    payModalTitle: 'Buyurtma to‘lovi', cancelUnpaidBtn: 'Buyurtmani bekor qilish',
-    tryLookEntryTitle: 'Mukammal obraz yarating',
-    tryLookEntrySub: 'Poyabzal, aksessuarlar va stil detallari bitta kompozitsiyada',
-    tryLookOpenBtn: 'Obrazni sinash', tryLookTitle: 'Obraz konstruktori',
-    tlAskChatBtn: 'Obraz bo‘yicha savol', tlAddBundleBtn: 'Obrazni savatga qo‘shish',
-    admTabLooks: 'To‘plamlar', sc3dTitle: 'Fokusdagi kolleksiya', sc3dSub: 'Vitrinani oldinga va orqaga aylantiring, rang va tafsilotlarni tanlang.', dragRulerHint: 'SURING', setTitle: 'To‘plamni yig‘ing.', setSub: 'Oyoq kiyim, kamar, portfel va aksessuarlar yagona uslubda.', inThisSet: 'Ushbu to‘plamda', completeSetTotal: 'To‘plam jami', addSetToBag: 'To‘plamni savatga qo‘shish →',
     contactAdmin: 'Adminga murojaat', socialMedia: 'Ijtimoiy tarmoqlar',
     branchesTitle: 'Filiallarimiz (Samarqand)', creatorCredit: 'Sayt yaratuvchisi: @dilmurod_tm',
     personalTitle: 'Shaxsiy sozlamalar', personalDesc: 'Katalogni o‘zingizga moslang. Tanlovingiz qurilmangizda saqlanadi.',
@@ -768,7 +328,7 @@ const I18N = {
     sizeChartMotto: 'To‘g‘ri tanlangan razmer — qulayligingiz garovi!',
     sizeFromPh: 'Dan (39)', sizeToPh: 'Gacha (42)', priceFromPh: 'Dan', priceToPh: 'Gacha',
     trustOrig: '100% Original', trustFast: 'Telegramda tezkor javob',
-    addToCartShort: 'Savatga', orderNowShort: '⚡ Bir bosishda buyurtma',
+    addToCartShort: 'Savatga', orderNowShort: '⚡ Bir bosishda xarid qilish',
     similarModels: 'O‘xshash modellar', recentlyViewed: 'Oxirgi ko‘rilganlar', clear: 'Tozalash',
     clearBtnWithIcon: '🗑 Tozalash', articlePrefix: 'Art:',
     savedModalTitle: '🔖 Saqlangan modellar', cartModalTitle: '🛒 Savatcha',
@@ -870,14 +430,6 @@ const I18N = {
     appearance: 'Theme', themeLight: '☀️ Light', themeDark: '🌙 Dark',
     forYou: 'For You', personalSettings: 'Personal Preferences',
     navigation: 'Navigation & Contact', savedItems: 'Saved Models',
-    myOrdersTitle: 'My Orders', restoreOrdersBtn: 'Restore by phone',
-    writeAdminBtn: 'Message admin', callStoreBtn: 'Call store',
-    payModalTitle: 'Order Payment', cancelUnpaidBtn: 'Cancel order',
-    tryLookEntryTitle: 'Build the complete look',
-    tryLookEntrySub: 'Footwear, accessories, and style pieces curated together',
-    tryLookOpenBtn: 'Try the Look', tryLookTitle: 'Look Builder',
-    tlAskChatBtn: 'Ask about this look', tlAddBundleBtn: 'Add look to cart',
-    admTabLooks: 'Sets', sc3dTitle: 'Collection in Focus', sc3dSub: 'Rotate forward and back, pick a color, and explore details.', dragRulerHint: 'DRAG', setTitle: 'Complete the Set.', setSub: 'Footwear, belt, briefcase & accessories curated together.', inThisSet: 'In this set', completeSetTotal: 'Complete set total', addSetToBag: 'Add full set to bag →',
     contactAdmin: 'Message Manager', socialMedia: 'Social Media',
     branchesTitle: 'Our Stores (Samarkand)', creatorCredit: 'Developed by @dilmurod_tm',
     personalTitle: 'Personal Preferences', personalDesc: 'Customize your catalog. Preferences are saved on your device.',
@@ -904,7 +456,7 @@ const I18N = {
     sizeChartMotto: 'The right size is the key to your comfort!',
     sizeFromPh: 'From (39)', sizeToPh: 'To (42)', priceFromPh: 'From', priceToPh: 'To',
     trustOrig: '100% Original', trustFast: 'Fast TG Reply',
-    addToCartShort: 'Add to Cart', orderNowShort: '⚡ One-click order',
+    addToCartShort: 'Add to Cart', orderNowShort: '⚡ Buy in One Click',
     similarModels: 'Similar Models', recentlyViewed: 'Recently Viewed', clear: 'Clear',
     clearBtnWithIcon: '🗑 Clear', articlePrefix: 'Art:',
     savedModalTitle: '🔖 Saved Models', cartModalTitle: '🛒 Cart',
@@ -1004,7 +556,7 @@ const I18N = {
 };
 
 // ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 2-BLOK)
+// CABANI SHOES — 3_mijoz_client.js (v4 Clean Architecture — 2/5-QISM)
 // ============================================================================
 
 function setCookie90d(name, val) {
@@ -1043,19 +595,6 @@ const state = {
   categories: [], products: [], allProducts: [], productColors: [], productVariants: [],
   banners: [], allBanners: [], orders: [], priceHistory: [], adminComments: [],
   stockMovements: [], managedAdmins: [], auditLogs: [], pendingChanges: [],
-  tryLooks: [],
-  myOrders: [],
-  myOrdersPhone: localStorage.getItem('cabani_my_orders_phone') || '',
-  activePayOrderGroup: null,
-  activePayToken: localStorage.getItem('cabani_active_pay_token') || null,
-  payReceiptFile: null,
-  payStep: 'info',
-  tryLookState: {
-    gender: 'men',
-    categoryId: 'all',
-    outfitId: null,
-    selectedItems: []
-  },
   trash: JSON.parse(localStorage.getItem('cabani_trash_90d') || '[]'),
   settings: {
     admin_telegram: 'cabanishoesuz',
@@ -1063,16 +602,9 @@ const state = {
     instagram_url: 'https://instagram.com/cabanishoes.uz',
     whatsapp_url: '+998973955515',
     default_theme: 'light', design_template: 'signature', header_bg: '#092240',
-    accent_color: 'auto', card_radius: 'classic', comments_enabled: true,
-    banner_autoplay: true, discounts_min_percent: 1,
-    payment_mode: 'telegram',
-    payment_card_number: '',
-    payment_card_holder: '',
-    payment_note: '',
-    payment_phone: '',
-    try_look_enabled: true,
-    bundle_discount_percent: 0,
-    r2_worker_url: ''
+    accent_color: 'auto', card_radius: 'classic', comments_enabled: true, banner_autoplay: true, discounts_min_percent: 1,
+    payment_mode: 'telegram', payment_card_number: '', payment_card_note: '',
+    payment_qr_url: '', payment_qr_mime: '', payment_support_phone: '+998 97 395 55 15'
   },
   savedIds: JSON.parse(localStorage.getItem('cabani_saved') || '[]'),
   recentIds: JSON.parse(localStorage.getItem('cabani_recent') || '[]'),
@@ -1088,6 +620,10 @@ const state = {
   activeDetailProduct: null, selectedSize: null, selectedColor: null, selectedColorId: null,
   detailSlideIdx: 0, detailCombos: [], detailAccQty: 1,
   pendingCheckoutItems: [], pendingCheckoutFromCart: false, checkoutEditingProfile: false,
+  checkoutPayMethod: 'online', checkoutOfferAccepted: false, checkoutPickupDate: '', checkoutPickupTime: '',
+  activePaymentOrder: null, pendingReceiptFile: null, lastSuccessOrder: null,
+  myOrders: [], myOrdersFilter: 'all', myOrdersLookupQuery: '',
+  warehouseReserves: [],
   chatMessages: [], pendingChatCard: null,
   adminChatThreads: [], adminActiveThreadId: null, adminActiveChatMsgs: [],
   adminLoggedIn: false, adminUser: null, adminRole: null, currentAdminName: 'Admin',
@@ -1319,16 +855,13 @@ function getAccessoryColorStock(p, colorId) {
   return activeCol && activeCol.in_stock === false ? 0 : null;
 }
 
-// ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 3-BLOK)
-// ============================================================================
-
-// ================= ENHANCED FREE TRANSLATOR ENGINE (v5 + CACHE) =================
+// ================= ENHANCED FREE TRANSLATOR ENGINE (v4 + CACHE) =================
 const TR_CACHE_KEY = 'cabani_tr_cache_v5';
 try { localStorage.removeItem('cabani_tr_cache_v4'); } catch (_) {}
 const trCacheMem = (() => { try { return JSON.parse(localStorage.getItem(TR_CACHE_KEY) || '{}'); } catch (_) { return {}; } })();
 const PROTECTED_BRAND_RE = /(^|[^\p{L}\p{N}])(CABANI\s+SHOES|CABANI|Gagarina\s+150|Abdurahmon\s+Jomiy\s+66|EVA|TR\/EU|TR|EU|UK|US)(?![\p{L}\p{N}])/gu;
 
+// --- Unicode-aware word helpers (JS \b does NOT work with Cyrillic and with o‘ / g‘) ---
 const TR_WORD_CLASS = '\\p{L}\\p{N}';
 function trWordRe(src, flags) { return new RegExp('(^|[^' + TR_WORD_CLASS + '])(' + src + ')(?![' + TR_WORD_CLASS + '])', flags || 'giu'); }
 function trCapFirst(s) { s = String(s || ''); return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
@@ -1341,11 +874,18 @@ function trRule(src, rep) {
   }];
 }
 
+// --- GLOSSARY: footwear & clothing terms (RU / UZ / EN) ---
+// Row: [type, ruPattern, uzPattern, enPattern, ruOut, uzOut, enOut]
+// type: 'f' = fixed idiom, 'm' = material / part, 'n' = noun, 'a' = adjective (goes before noun in UZ/EN), 'p' = "без шнуровки"-type modifier (after noun in RU)
+// Patterns are matched on the SOURCE text (Uzbek source is normalized to o‘ / g‘ first); the *Out value is inserted into the TARGET text.
+// Order matters: longer phrases first. For Russian target only 'f' rows are used (Russian needs case/gender agreement - left to the translator).
 const R = String.raw;
 const TR_GLOSS_ROWS = [
+  // ---- fixed phrases ----
   ['f', R`цельн(?:ый|ого|ым|ом)\s+образ(?:а|у|ом|е)?`, R`yaxlit\s+obraz|to‘liq\s+obraz|butun\s+obraz`, R`complete\s+look|full\s+look|total\s+look`, 'цельный образ', 'to‘liq obraz', 'complete look'],
   ['f', R`с\s+головы\s+до\s+ног`, R`boshdan(?:-|\s+)oyoq(?:qacha|gacha)?|yuqoridan\s+oyoqgacha`, R`from\s+head\s+to\s+toe|head[-\s]to[-\s]toe`, 'с головы до ног', 'boshdan-oyoq', 'from head to toe'],
   ['f', R`на\s+каждый\s+день`, R`har\s+kuni\s+uchun|kundalik\s+kiyish\s+uchun`, R`for\s+every\s*day|for\s+daily\s+wear`, 'на каждый день', 'har kuni uchun', 'for everyday wear'],
+  // ---- materials ----
   ['m', R`из\s+натуральной\s+кожи`, R`tabiiy\s+charmdan`, R`made\s+of\s+genuine\s+leather`, 'из натуральной кожи', 'tabiiy charmdan', 'made of genuine leather'],
   ['m', R`натуральн(?:ая|ой|ую|ые|ых|ый)\s+кож(?:а|и|у|ей)|кож(?:а|и|у)\s+натуральн(?:ая|ой|ую)|настоящ(?:ая|ей)\s+кож(?:а|и)`, R`tabiiy\s+charm|haqiqiy\s+charm`, R`genuine\s+leather|natural\s+leather|real\s+leather|true\s+leather|full[-\s]grain\s+leather`, 'натуральная кожа', 'tabiiy charm', 'genuine leather'],
   ['m', R`искусственн(?:ая|ой|ую)\s+кож(?:а|и|у)|эко[-\s]?кож(?:а|и|у)`, R`sun‘iy\s+charm|eko\s*charm`, R`faux\s+leather|artificial\s+leather|eco[-\s]leather|vegan\s+leather`, 'эко-кожа', 'eko charm', 'faux leather'],
@@ -1354,8 +894,10 @@ const TR_GLOSS_ROWS = [
   ['m', R`текстил(?:ь|я|ем|ьный|ьные|ьная)`, R`tekstil`, R`textile`, 'текстиль', 'tekstil', 'textile'],
   ['m', R`стельк(?:а|и|у|ой)`, R`patak|ichki\s+taglik|stelka`, R`insoles?`, 'стелька', 'patak', 'insole'],
   ['m', R`подошв(?:а|ы|у|ой|е)`, R`taglik|tagcharm|tag\s+qism(?:i)?`, R`outsole|sole`, 'подошва', 'taglik', 'sole'],
+  // ---- lacing ----
   ['p', R`без\s+шнуровк(?:и|а|у)|без\s+шнурков|безшнуров(?:очные|очный|очная)`, R`bog‘ichsiz|ipsiz|shnurovkasiz`, R`slip-?on|laceless|lace[-\s]?free|without\s+laces|no[-\s]lace`, 'без шнуровки', 'bog‘ichsiz', 'slip-on'],
   ['p', R`на\s+шнуровк(?:е|и)|со\s+шнуровкой|на\s+шнурках`, R`bog‘ichli|shnurovkali`, R`lace-?up|with\s+laces`, 'на шнуровке', 'bog‘ichli', 'lace-up'],
+  // ---- footwear nouns ----
   ['n', R`кроссовк(?:а|и|ов|ам|ами|ах|у|е|ой)?`, R`krossovka(?:lar|si|lari)?`, R`sneakers?|trainers?`, 'кроссовки', 'krossovka', 'sneakers'],
   ['n', R`кед(?:ы|ов|ам|ами|ах|а)`, R`ked(?:lar|i)?`, R`keds|canvas\s+sneakers`, 'кеды', 'ked', 'canvas sneakers'],
   ['n', R`туфл(?:и|ей|ям|ями|ях|я)`, R`tufli(?:lar|si)?`, R`dress\s+shoes|formal\s+shoes`, 'туфли', 'tufli', 'dress shoes'],
@@ -1368,6 +910,7 @@ const TR_GLOSS_ROWS = [
   ['n', R`тапочк(?:и|ов|ам|ами|ах|а)`, R`tapochka(?:lar)?|uy\s+poyabzali`, R`slippers?`, 'тапочки', 'tapochka', 'slippers'],
   ['n', R`слипон(?:ы|ов|ам|ами|ах)|слип-?он(?:ы|ов)`, R`slip-?onlar|slipon`, R`slip-?ons`, 'слипоны', 'slip-on', 'slip-ons'],
   ['n', R`обув(?:ь|и|ью)`, R`poyabzal(?:lar|i)?|oyoq\s+kiyim(?:i|lar)?`, R`footwear|shoes?`, 'обувь', 'poyabzal', 'footwear'],
+  // ---- clothing & accessories nouns ----
   ['n', R`куртк(?:а|и|у|ой|ах|ам)`, R`kurtka(?:lar|si)?`, R`jackets?`, 'куртка', 'kurtka', 'jacket'],
   ['n', R`пальто`, R`palto(?:lar|si)?`, R`coats?`, 'пальто', 'palto', 'coat'],
   ['n', R`рубашк(?:а|и|у|ой|ах)|сорочк(?:а|и)`, R`ko‘ylak(?:lar|i)?`, R`shirts?`, 'рубашка', 'ko‘ylak', 'shirt'],
@@ -1386,6 +929,7 @@ const TR_GLOSS_ROWS = [
   ['n', R`шапк(?:а|и|у|ой)`, R`shapka(?:lar|si)?`, R`beanies?|hats?`, 'шапка', 'shapka', 'hat'],
   ['n', R`перчатк(?:и|ам|ами|ах)`, R`qo‘lqop(?:lar|i)?`, R`gloves`, 'перчатки', 'qo‘lqop', 'gloves'],
   ['n', R`шарф(?:а|ы|ов|ом)?`, R`sharf(?:lar|i)?`, R`scarf|scarves`, 'шарф', 'sharf', 'scarf'],
+  // ---- adjectives ----
   ['a', R`комбинированн(?:ые|ый|ая|ое|ых|ой|ую)`, R`kombinatsiyalangan|kombinirlangan`, R`combination|combined`, 'комбинированные', 'kombinatsiyalangan', 'combination'],
   ['a', R`мужск(?:ие|ой|ая|ое|их|ую)`, R`erkaklar(?:\s+uchun)?|erkaklarning`, R`men['’]s|mens`, 'мужские', 'erkaklar', "men's"],
   ['a', R`женск(?:ие|ой|ая|ое|их|ую)`, R`ayollar(?:\s+uchun)?|ayollarning`, R`women['’]s|womens|ladies['’]?`, 'женские', 'ayollar', "women's"],
@@ -1396,6 +940,7 @@ const TR_GLOSS_ROWS = [
   ['a', R`зимн(?:ие|ий|яя|ее|их)`, R`qishki`, R`winter`, 'зимние', 'qishki', 'winter'],
   ['a', R`дышащ(?:ие|ий|ая|ее|их)`, R`nafas\s+oluvchi`, R`breathable`, 'дышащие', 'nafas oluvchi', 'breathable'],
   ['a', R`водонепроницаем(?:ые|ый|ая|ое|ых)`, R`suv\s+o‘tkazmaydigan`, R`waterproof`, 'водонепроницаемые', 'suv o‘tkazmaydigan', 'waterproof'],
+  // ---- colors ----
   ['a', R`ч[её]рн(?:ые|ый|ая|ое|ых|ого|ую)`, R`qora`, R`black`, 'чёрные', 'qora', 'black'],
   ['a', R`бел(?:ые|ый|ая|ое|ых|ого|ую)`, R`oq`, R`white`, 'белые', 'oq', 'white'],
   ['a', R`сер(?:ые|ый|ая|ое|ых|ого|ую)`, R`kulrang`, R`gr[ae]y`, 'серые', 'kulrang', 'gray'],
@@ -1406,7 +951,7 @@ const TR_GLOSS_ROWS = [
   ['a', R`зел[её]н(?:ые|ый|ая|ое|ых|ого|ую)`, R`yashil`, R`green`, 'зелёные', 'yashil', 'green'],
   ['a', R`хаки`, R`xaki|haki|khaki`, R`khaki`, 'хаки', 'xaki', 'khaki']
 ];
-
+// --- Compact glossary builder: "out|variant|variant" per language, '*' = any common ending. First variant is the output. ---
 function trVariantToRe(v, lang) {
   const wild = lang === 'ru' ? '\\p{L}{0,4}' : lang === 'uz' ? '(?:lar|lari|si|i|ni|ning|ga|da|dan)?' : '(?:s|es)?';
   let out = '';
@@ -1433,7 +978,7 @@ function trBuildEntry(type, ruS, uzS, enS, autoWild) {
     let outOnly = false;
     if (vs[0].startsWith('~')) { outOnly = true; vs[0] = vs[0].slice(1); }
     e.out[lang] = vs[0].replace(/\*/g, '').replace(/\$$/, '');
-    const matchList = outOnly ? vs.slice(1) : vs;
+    const matchList = outOnly ? vs.slice(1) : vs;   // '~word' = used only as output, never matched in source text
     if (!matchList.length) return;
     const withWild = matchList.map(v => (autoWild && !v.endsWith('*') && !v.endsWith('$')) ? v + '*' : v.replace(/\$$/, ''));
     e.pat[lang] = withWild.slice().sort((a, b) => b.length - a.length).map(v => trVariantToRe(v, lang)).join('|');
@@ -1448,6 +993,7 @@ function trParseGlossText(text) {
   });
 }
 
+// Format per line:  type ; RU ; UZ ; EN      (types: m = term / material / part, n = noun, a = adjective, p = after-noun modifier)
 const TR_GLOSS_EXT_PHRASES = `
 a;тёмно-сер*|темно-сер*;to‘q kulrang;dark gray|dark grey
 a;светло-сер*;och kulrang;light gray|light grey
@@ -1533,10 +1079,6 @@ m;доставка по Самарканду;Samarqand bo‘ylab yetkazib berish
 m;сделано в турции|производство турция;Turkiyada ishlab chiqarilgan;made in Turkey
 m;сделано в узбекистане|производство узбекистан;O‘zbekistonda ishlab chiqarilgan;made in Uzbekistan
 `;
-
-// ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 4-BLOK)
-// ============================================================================
 
 const TR_GLOSS_EXT_WORDS = `
 # ===== footwear =====
@@ -1710,8 +1252,10 @@ const TR_GLOSS_MAIN = TR_GLOSS_ROWS.map(r => ({
   out: { ru: r[4], uz: r[5], en: r[6] },
   re: {}
 }));
+// order: multi-word phrases -> core rows -> single words
 const TR_GLOSS = [...trParseGlossText(TR_GLOSS_EXT_PHRASES), ...TR_GLOSS_MAIN, ...trParseGlossText(TR_GLOSS_EXT_WORDS)];
 
+// --- Admin's own glossary (site_settings.translation_glossary), applied BEFORE the built-in one ---
 let trCustomCache = { raw: null, rows: [], sig: '0' };
 function trGetCustomList() {
   let l = (typeof state !== 'undefined' && state && state.settings) ? state.settings.translation_glossary : null;
@@ -1730,6 +1274,7 @@ function trCustomRows() {
   return trCustomCache;
 }
 
+// --- Uzbek possessive (izafet) after "erkaklar / ayollar / bolalar": "erkaklar krossovka" -> "erkaklar krossovkasi" ---
 const TR_UZ_POSS = {
   'krossovka': 'krossovkasi', 'ked': 'kedi', 'tufli': 'tuflisi', 'loafer': 'loaferi', 'mokasin': 'mokasini', 'etik': 'etigi',
   'botinka': 'botinkasi', 'sandal': 'sandali', 'shippak': 'shippagi', 'tapochka': 'tapochkasi', 'poyabzal': 'poyabzali',
@@ -1743,6 +1288,7 @@ const TR_UZ_POSS = {
 };
 const TR_UZ_POSS_RE = new RegExp('(^|[^' + TR_WORD_CLASS + '])(erkaklar|ayollar|bolalar)(\\s+)(' + Object.keys(TR_UZ_POSS).join('|') + ')(?![' + TR_WORD_CLASS + '])', 'giu');
 
+// --- POST-FIX: cleans typical machine-translation wording after the API answered ---
 const POST_FIX_RULES = {
   uz: [
     trRule(R`tabiiy\s+teri|haqiqiy\s+teri|echki\s+terisi|natural\s+teri|asl\s+teri`, 'tabiiy charm'),
@@ -1772,10 +1318,6 @@ const POST_FIX_RULES = {
     trRule(R`without\s+lacing|no\s+lacing|unlaced`, 'slip-on')
   ]
 };
-
-// ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 5-BLOK)
-// ============================================================================
 
 function normalizeUzApostrophes(str) {
   return String(str || '')
@@ -1807,15 +1349,16 @@ function protectTerms(text) {
   return { masked, tokens };
 }
 
+// Replaces known shop terms in the SOURCE text with placeholders (ZZG0ZZ...) so the translator cannot mangle them.
 function maskGlossary(text, srcLang, tgtLang, mode) {
   const toks = [];
   if (!TR_GLOSS_LANGS.includes(srcLang) || !TR_GLOSS_LANGS.includes(tgtLang) || srcLang === tgtLang) return { masked: text, toks };
   let out = String(text || '');
   const custom = trCustomRows().rows;
-  const list = mode === 1 ? custom : custom.concat(TR_GLOSS);
+  const list = mode === 1 ? custom : custom.concat(TR_GLOSS);   // mode 2 = admin glossary + built-in, mode 1 = admin glossary only
   for (const row of list) {
     if (!row.pat[srcLang] || !row.out[tgtLang]) continue;
-    if (tgtLang === 'ru' && row.type !== 'f' && row.type !== 'x') continue;
+    if (tgtLang === 'ru' && row.type !== 'f' && row.type !== 'x') continue; // Russian needs gender/case agreement: only fixed idioms and admin entries
     const re = row.re[srcLang] || (row.re[srcLang] = trWordRe(row.pat[srcLang], 'giu'));
     out = out.replace(re, (m, pre, w) => {
       const idx = toks.push({ text: row.out[tgtLang], type: row.type, cap: trStartsUpper(w) }) - 1;
@@ -1829,6 +1372,7 @@ function hasGlossPlaceholder(text, idx) {
   return new RegExp('ZZG\\s*' + idx + '\\s*ZZ', 'i').test(text);
 }
 
+// Russian "noun + modifiers" -> Uzbek/English "modifiers + noun": "кроссовки без шнуровки комбинированные" -> "bog‘ichsiz kombinatsiyalangan krossovka"
 function trReorderRun(ids, toks, srcLang, tgtLang) {
   if (srcLang !== 'ru' || tgtLang === 'ru') return ids;
   const res = [];
@@ -1888,6 +1432,7 @@ async function translateChunkFrom(chunk, sourceLang, targetLang) {
   if (!chunk || !chunk.trim() || sourceLang === targetLang) return chunk;
   const sl = sourceLang || 'auto';
 
+  // 1. Google GTX
   try {
     const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${targetLang}&dt=t&q=${encodeURIComponent(chunk)}`);
     if (res.ok) {
@@ -1899,6 +1444,7 @@ async function translateChunkFrom(chunk, sourceLang, targetLang) {
     }
   } catch (_) {}
 
+  // 2. Google Dict
   try {
     const res = await fetch(`https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=${sl}&tl=${targetLang}&q=${encodeURIComponent(chunk)}`);
     if (res.ok) {
@@ -1908,6 +1454,7 @@ async function translateChunkFrom(chunk, sourceLang, targetLang) {
     }
   } catch (_) {}
 
+  // 3. MyMemory
   try {
     if (chunk.length <= 480 && sl !== 'auto') {
       const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${sl}|${targetLang}`);
@@ -1919,6 +1466,7 @@ async function translateChunkFrom(chunk, sourceLang, targetLang) {
     }
   } catch (_) {}
 
+  // 4. Lingva
   for (const host of ['https://lingva.ml', 'https://lingva.thedaviddelta.com']) {
     try {
       const res = await fetch(`${host}/api/v1/${sl}/${targetLang}/${encodeURIComponent(chunk)}`);
@@ -1947,6 +1495,7 @@ async function trRunPipeline(cleanSrc, sourceLang, targetLang, mode) {
   const out = [];
   let failed = false;
   for (const ch of chunks) {
+    // nothing left to translate (only placeholders / punctuation / digits)
     if (!ch.replace(/ZZ(?:CB|G)\d+ZZ/g, '').replace(/[^\p{L}]/gu, '')) { out.push(ch); continue; }
     const res = await translateChunkFrom(ch, sourceLang, targetLang);
     if (res === null) { failed = true; out.push(ch); } else out.push(res);
@@ -1968,8 +1517,10 @@ async function translateSmart(text, sourceLang, targetLang) {
   if (trCacheMem[cacheKey]) return trCacheMem[cacheKey];
 
   let res = await trRunPipeline(cleanSrc, sourceLang, targetLang, 2);
+  // the translator dropped a placeholder -> retry with the admin glossary only, then without any glossary (post-fix rules still apply)
   if (res.lost && cache.rows.length) res = await trRunPipeline(cleanSrc, sourceLang, targetLang, 1);
   if (res.lost) res = await trRunPipeline(cleanSrc, sourceLang, targetLang, 0);
+  // all providers failed -> return the original text untouched and do not cache it
   if (res.failed || !res.text) return text;
 
   if (res.text.toLowerCase() !== cleanSrc.toLowerCase()) saveTrCache(cacheKey, res.text);
@@ -1999,54 +1550,8 @@ async function autoTranslateTriplet(idRu, idUz, idEn) {
   return true;
 }
 
-// ================= MEDIA, CLOUDFLARE R2 SMART UPLOAD & STORAGE =================
+// ================= MEDIA, STORAGE & STOREFRONT DATA SYNC =================
 const bannerBlobCache = {};
-
-function mimeToExt(mime, fileName) {
-  const m = String(mime || '').toLowerCase();
-  if (m.includes('webp')) return 'webp';
-  if (m.includes('gif')) return 'gif';
-  if (m.includes('png')) return 'png';
-  if (m.includes('pdf')) return 'pdf';
-  if (m.includes('mp4')) return 'mp4';
-  if (m.includes('webm')) return 'webm';
-  if (m.includes('quicktime') || m.includes('mov')) return 'mov';
-  if (m.includes('jpeg') || m.includes('jpg')) return 'jpg';
-  const match = String(fileName || '').toLowerCase().match(/\.([a-z0-9]{2,5})$/);
-  return match ? match[1] : 'bin';
-}
-
-async function uploadMediaSmart(blobOrFile, folder = 'media', contentType = '') {
-  const safeFolder = String(folder || 'media').replace(/[^a-zA-Z0-9_/-]/g, '') || 'media';
-  const mime = contentType || blobOrFile?.type || 'application/octet-stream';
-  const ext = mimeToExt(mime, blobOrFile?.name);
-  const fileName = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
-  const workerUrl = String(state.settings?.r2_worker_url || '').trim();
-
-  if (workerUrl) {
-    const fd = new FormData();
-    fd.append('file', blobOrFile, fileName);
-    fd.append('folder', safeFolder);
-    fd.append('contentType', mime);
-    const resp = await fetch(workerUrl, { method: 'POST', body: fd });
-    if (!resp.ok) throw new Error(`R2 upload failed (${resp.status})`);
-    const txt = await resp.text();
-    let pubUrl = '';
-    try {
-      const json = JSON.parse(txt);
-      pubUrl = json?.url || json?.publicUrl || json?.file_url || json?.data?.url || '';
-    } catch (_) {
-      if (/^https?:\/\//i.test(txt.trim())) pubUrl = txt.trim();
-    }
-    if (!pubUrl) throw new Error('R2 worker did not return a public URL');
-    return pubUrl;
-  }
-
-  const path = `${safeFolder}/${fileName}`;
-  const { error } = await db.storage.from(STORAGE_BUCKET).upload(path, blobOrFile, { contentType: mime });
-  if (error) throw error;
-  return db.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
-}
 
 function compressImageFile(file) {
   return new Promise((resolve) => {
@@ -2135,11 +1640,14 @@ function renderSmartBannerMedia(url, altText, customStyle) {
   return `<img src="${cu}" data-banner-url="${cu}" alt="${ca}" ${st} onerror="healBannerElement(this)" onload="if(this.naturalWidth===0)healBannerElement(this)" />`;
 }
 
-// ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 6-BLOK)
-// ============================================================================
-
 function syncVariantsFromProductsJson() {
+  const dbVarMap = new Map();
+  (state._dbVariantsRaw || []).forEach(v => {
+    const k1 = `${v.product_id}__${v.color_id || ''}__${String(v.size || '').toUpperCase()}`;
+    const k2 = `${v.product_id}____${String(v.size || '').toUpperCase()}`;
+    dbVarMap.set(k1, v);
+    if (!dbVarMap.has(k2)) dbVarMap.set(k2, v);
+  });
   const freshColors = [], freshVariants = [];
   (state.allProducts || []).forEach(p => {
     const cols = (Array.isArray(p.colors) && p.colors.length > 0)
@@ -2149,22 +1657,27 @@ function syncVariantsFromProductsJson() {
       const colId = c.id || ('col_' + p.id + '_' + cIdx);
       const szArr = (Array.isArray(c.sizes) && c.sizes.length > 0)
         ? c.sizes
-        : (Array.isArray(p.sizes) ? p.sizes.map(s => ({ size: String(s), qty: c.in_stock === false ? 0 : 5, initial_qty: 5, sold_qty: 0 })) : []);
-      const colTotalQty = szArr.reduce((s, x) => s + Math.max(0, Number(x.qty ?? x.physical_qty ?? 0) || 0), 0);
+        : (Array.isArray(p.sizes) ? p.sizes.map(s => ({ size: String(s), qty: c.in_stock === false ? 0 : 5, initial_qty: 5, reserved_qty: 0, sold_qty: 0 })) : []);
+      let colAvailQty = 0;
+      szArr.forEach((sObj, sIdx) => {
+        const szKey = String(sObj.size || '').toUpperCase();
+        const dbV = dbVarMap.get(`${p.id}__${colId}__${szKey}`) || dbVarMap.get(`${p.id}____${szKey}`) || null;
+        const phys = Math.max(0, Number(dbV?.physical_qty ?? sObj.qty ?? sObj.physical_qty ?? 0) || 0);
+        const resv = Math.max(0, Math.min(phys, Number(dbV?.reserved_qty ?? sObj.reserved_qty ?? 0) || 0));
+        const initQ = Math.max(phys, Number(dbV?.initial_qty ?? sObj.initial_qty ?? phys) || phys);
+        const soldQ = Math.max(0, Number(dbV?.sold_qty ?? sObj.sold_qty ?? 0) || 0);
+        colAvailQty += Math.max(0, phys - resv);
+        freshVariants.push({
+          id: dbV?.id || sObj.variant_id || ('var_' + p.id + '_' + cIdx + '_' + sIdx),
+          product_id: p.id, color_id: colId, size: String(sObj.size),
+          initial_qty: initQ, physical_qty: phys, reserved_qty: resv, sold_qty: soldQ,
+          marketing_low_stock: !!(dbV?.marketing_low_stock ?? sObj.marketing_low_stock)
+        });
+      });
       freshColors.push({
         id: colId, product_id: p.id, name_ru: c.ru || c.name || 'Цвет', name_uz: c.uz || c.ru || 'Rang', name_en: c.en || c.ru || 'Color',
         hex_code: c.hex || '#111111', gallery: Array.isArray(c.gallery) ? c.gallery : [],
-        marketing_low_stock: !!c.marketing_low_stock, is_active: szArr.length > 0 ? colTotalQty > 0 : (c.in_stock !== false)
-      });
-      szArr.forEach((sObj, sIdx) => {
-        const q = Math.max(0, Number(sObj.qty ?? sObj.physical_qty ?? 0) || 0);
-        const initQ = Math.max(q, Number(sObj.initial_qty ?? q) || q);
-        freshVariants.push({
-          id: sObj.variant_id || ('var_' + p.id + '_' + cIdx + '_' + sIdx),
-          product_id: p.id, color_id: colId, size: String(sObj.size),
-          initial_qty: initQ, physical_qty: q, reserved_qty: 0, sold_qty: Math.max(0, Number(sObj.sold_qty ?? 0)),
-          marketing_low_stock: !!sObj.marketing_low_stock
-        });
+        marketing_low_stock: !!c.marketing_low_stock, is_active: szArr.length > 0 ? colAvailQty > 0 : (c.in_stock !== false)
       });
     });
   });
@@ -2174,34 +1687,27 @@ function syncVariantsFromProductsJson() {
 
 async function fetchStorefrontData() {
   try {
-    const [catRes, prodRes, banRes, setRes, colRes, varRes] = await Promise.all([
+    const [catRes, prodRes, banRes, setRes, colRes, varRes, snapRes] = await Promise.all([
       db.from('categories').select('*').order('sort_order', { ascending: true }),
       db.from('products').select('*').order('created_at', { ascending: false }),
       db.from('banners').select('*').order('created_at', { ascending: false }),
       db.from('site_settings').select('*').eq('id', 1).maybeSingle(),
       db.from('product_colors').select('*'),
-      db.from('product_variants').select('*')
+      db.from('product_variants').select('*'),
+      db.rpc('get_public_stock_snapshot_v5').then(r => r, () => ({ data: null }))
     ]);
     if (catRes.data) state.categories = catRes.data;
     if (prodRes.data) { state.allProducts = prodRes.data; state.products = prodRes.data.filter(p => p.is_active !== false); }
     if (banRes.data) { state.allBanners = banRes.data; state.banners = banRes.data.filter(b => b.is_active !== false); }
     if (setRes.data) state.settings = { ...state.settings, ...setRes.data };
     if (colRes.data) state.productColors = colRes.data;
+    state._dbVariantsRaw = (Array.isArray(snapRes?.data) && snapRes.data.length) ? snapRes.data : (varRes.data || []);
     if (varRes.data) state.productVariants = varRes.data;
-
-    try {
-      const lookRes = await db.from('try_looks').select('*').order('created_at', { ascending: false });
-      state.tryLooks = (!lookRes.error && Array.isArray(lookRes.data)) ? lookRes.data : [];
-    } catch (_) {
-      state.tryLooks = [];
-    }
-
     syncVariantsFromProductsJson();
     if (typeof applyEffectiveDesign === 'function') applyEffectiveDesign();
-  } catch (err) {
-    console.error('Supabase fetch error:', err);
-    if (!Array.isArray(state.tryLooks)) state.tryLooks = [];
-  }
+    if (typeof syncPaymentModeUI === 'function') syncPaymentModeUI();
+    if (typeof saveCatalogCache === 'function') saveCatalogCache();
+  } catch (err) { console.error('Supabase fetch error:', err); }
 }
 
 function getSourceProducts() { return state.products.length > 0 ? state.products : (state.demoMode ? DEMO_PRODUCTS : []); }
@@ -2264,6 +1770,10 @@ function getLowStockInfo(p, colorId = null, sizeVal = null) {
   if (isMarketing) return { show: true, text: t('lowStock') };
   return { show: false };
 }
+
+// ============================================================================
+// CABANI SHOES — 3_mijoz_client.js (v4 Clean Architecture — 3/5-QISM)
+// ============================================================================
 
 // ================= BRAND DESIGN SYSTEM, THEME, LANGUAGE & LINKS =================
 const LS_DESIGN = 'cabani_design_template';
@@ -2367,9 +1877,6 @@ function setLanguage(lang) {
   applyLanguageUI();
   renderPromoBanner();
   renderHeroSlider();
-  renderHero3DShowcase();
-  renderHomeTryLookCarousel();
-  renderTryLookEntry();
   renderCategories();
   renderPersonalBar();
   renderProducts();
@@ -2378,12 +1885,12 @@ function setLanguage(lang) {
   updateCartBadges();
 
   if (state.activeDetailProduct) renderProductDetailContent();
-  if (document.getElementById('cabaniSavedModal')?.classList.contains('open')) renderSavedModal();
   if (document.getElementById('cabaniMyOrdersModal')?.classList.contains('open')) renderMyOrdersModal();
+  if (document.getElementById('cabaniPaymentModal')?.classList.contains('open')) renderPaymentModalBody();
+  if (document.getElementById('cabaniOfferModal')?.classList.contains('open')) renderPublicOfferContent();
+  if (typeof syncPaymentModeUI === 'function') syncPaymentModeUI();
   if (document.getElementById('cabaniCartModal')?.classList.contains('open')) renderCabaniCartModal();
   if (document.getElementById('cabaniCheckoutModal')?.classList.contains('open')) renderCheckoutModalBody();
-  if (document.getElementById('cabaniPaymentModal')?.classList.contains('open') && typeof renderPaymentModalUI === 'function') renderPaymentModalUI();
-  if (document.getElementById('cabaniTryLookModal')?.classList.contains('open') && typeof renderTryLookModal === 'function') renderTryLookModal();
   if (document.getElementById('cabaniCustomerChatModal')?.classList.contains('open')) loadCustomerChatMessages();
 
   if (document.getElementById('adminPanel')?.classList.contains('open')) {
@@ -2529,10 +2036,6 @@ async function attemptAdminLogin() {
     if (typeof window.openAdminPanel === 'function') window.openAdminPanel();
   } catch (_) { showToast(t('wrongCreds')); }
 }
-
-// ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 7-BLOK)
-// ============================================================================
 
 // ================= PROMO BANNER & HERO SLIDER (10 EFFECTS) =================
 function renderPromoBanner() {
@@ -2809,7 +2312,7 @@ function getFilteredProducts() {
   return list;
 }
 
-// ================= CATALOG GRID & PRODUCT CARDS =================
+// ================= CATALOG GRID, CARDS, RECENT & SHARE =================
 function getDiscountBadgeText(p, mode) {
   if (!p.old_price || Number(p.old_price) <= Number(p.price)) return '';
   const pct = p.discount_percent || Math.round(((p.old_price - p.price) / p.old_price) * 100);
@@ -2858,7 +2361,7 @@ function renderProductCard(p) {
     subMetaHtml = dimTxt ? `<div class="card-acc-tag">📐 ${escapeHtml(dimTxt)}</div>` : `<div class="card-acc-tag">👜 ${accTag}</div>`;
   } else {
     const pVars = (state.productVariants || []).filter(v => v.product_id === p.id);
-    const rawSizes = pVars.length ? [...new Set(pVars.filter(v => (Number(v.physical_qty) || 0) > 0).map(v => String(v.size)))] : (Array.isArray(p.sizes) ? p.sizes.map(String) : []);
+    const rawSizes = pVars.length ? [...new Set(pVars.filter(v => Math.max(0, (Number(v.physical_qty) || 0) - (Number(v.reserved_qty) || 0)) > 0).map(v => String(v.size)))] : (Array.isArray(p.sizes) ? p.sizes.map(String) : []);
     const cleanSizes = rawSizes.filter(s => !isNoSizeToken(s)).sort((a, b) => Number(a) - Number(b));
     if (cleanSizes.length) subMetaHtml = `<div class="card-sizes">${cleanSizes.slice(0, 6).map(s => `<span class="size-tag">${escapeHtml(s)}</span>`).join('')}</div>`;
     else if (dimTxt) subMetaHtml = `<div class="card-acc-tag">📐 ${escapeHtml(dimTxt)}</div>`;
@@ -2875,8 +2378,9 @@ function renderProductCard(p) {
           ${hasDisc ? `<span class="badge-discount" onclick="event.stopPropagation();toggleDiscountDisplay('${p.id}')">${discText}</span>` : ''}
           ${totalAvail === 0 ? `<span class="badge-low-stock" style="background:#374151;">${t('outOfStock')}</span>` : (lowInfo?.show ? `<span class="badge-low-stock">${escapeHtml(lowInfo.text)}</span>` : '')}
         </div>
-        <button class="card-save-btn ${isSaved ? 'saved' : ''}" onclick="event.stopPropagation();toggleSave('${p.id}')" aria-label="Save">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+        <button class="card-cart-btn ${((state.cart || []).some(ci => ci.productId === p.id)) ? 'has-in-cart' : ''}" onclick="event.stopPropagation();quickCardCartAction('${p.id}')" aria-label="Cart">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          ${(() => { const n = (state.cart || []).filter(ci => ci.productId === p.id).reduce((s, x) => s + Math.max(1, Number(x.qty) || 1), 0); return n > 0 ? `<span class="card-cart-count">${n}</span>` : ''; })()}
         </button>
       </div>
       <div class="card-body">
@@ -2903,10 +2407,6 @@ function toggleDiscountDisplay(id) {
   renderProducts();
   if (state.activeDetailProduct?.id === id) renderProductDetailContent();
 }
-
-// ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 8-BLOK)
-// ============================================================================
 
 function addRecentlyViewed(id) {
   state.recentIds = [id, ...state.recentIds.filter(x => x !== id)].slice(0, 12);
@@ -2983,7 +2483,7 @@ async function shareProduct(p) {
   showToast(t('copiedShare'));
 }
 
-function toggleDemoMode(enable) { state.demoMode = typeof enable === 'boolean' ? enable : !state.demoMode; renderHero3DShowcase(); renderHomeTryLookCarousel(); renderCategories(); renderProducts(); }
+function toggleDemoMode(enable) { state.demoMode = typeof enable === 'boolean' ? enable : !state.demoMode; renderCategories(); renderProducts(); }
 
 function resetAllToHome() {
   state.activeCategory = 'all'; state.searchQuery = '';
@@ -2995,145 +2495,11 @@ function resetAllToHome() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ================= PRODUCT DETAIL MODAL + 3D VITRINA & DEPTH COLORS =================
-let depthSwipeBound = false;
-let depthTouchStartX = 0;
+// ============================================================================
+// CABANI SHOES — 3_mijoz_client.js (v4 Clean Architecture — 4/5-QISM)
+// ============================================================================
 
-function getDetailActiveMediaList(p, activeColorObj) {
-  let media = (activeColorObj?.gallery?.length)
-    ? activeColorObj.gallery.map(item => (typeof item === 'string' ? { type: 'image', url: item } : item))
-    : (p?.media?.length ? p.media : [{ type: 'image', url: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85' }]);
-  return media.filter(m => m && m.url);
-}
-
-function getAllProductVideos(p) {
-  const vids = [];
-  if (!p) return vids;
-  if (Array.isArray(p.media)) p.media.forEach(m => { if (m && m.type === 'video' && m.url) vids.push(m.url); });
-  getProductColorsFor(p).forEach(c => {
-    if (Array.isArray(c.gallery)) c.gallery.forEach(g => {
-      if (typeof g === 'object' && g?.type === 'video' && g.url && !vids.includes(g.url)) vids.push(g.url);
-    });
-  });
-  return vids;
-}
-
-function selectDepthColor(colId) {
-  const p = state.activeDetailProduct;
-  if (!p) return;
-  const cols = getProductColorsFor(p);
-  const col = cols.find(c => String(c.id) === String(colId));
-  if (!col) return;
-  if (col.in_stock === false) { showToast(t('outOfStock')); return; }
-  state.selectedColorId = col.id;
-  state.selectedColor = getColorName(col);
-  state.selectedSize = isUnsizedAccessory(p) ? ONE_SIZE_TOKEN : null;
-  state.detailAccQty = 1;
-  state.detailSlideIdx = 0;
-  renderProductDetailContent();
-}
-
-function openDetailVideoPreview() {
-  const p = state.activeDetailProduct;
-  if (!p) return;
-  const vids = getAllProductVideos(p);
-  if (!vids.length) return;
-  const track = document.getElementById('detailMediaTrack');
-  if (track) {
-    const idx = Array.from(track.children).findIndex(sl => sl.querySelector('video'));
-    if (idx >= 0) {
-      goToDetailSlide(idx);
-      const vidEl = track.children[idx].querySelector('video');
-      vidEl?.play?.().catch(() => {});
-      return;
-    }
-  }
-  window.open(vids[0], '_blank');
-}
-
-function openDetailLightboxCurrent() {
-  const p = state.activeDetailProduct;
-  if (!p) return;
-  const cols = getProductColorsFor(p);
-  const activeCol = cols.find(c => c.id === state.selectedColorId) || cols[0] || null;
-  const imgs = getDetailActiveMediaList(p, activeCol).filter(m => m.type !== 'video').map(m => m.url);
-  if (!imgs.length) return;
-  const track = document.getElementById('detailMediaTrack');
-  let startIdx = 0;
-  if (track && track.children[state.detailSlideIdx]) {
-    const curImg = track.children[state.detailSlideIdx].querySelector('img')?.getAttribute('src');
-    const found = imgs.indexOf(curImg);
-    if (found >= 0) startIdx = found;
-  }
-  openLightbox(imgs, startIdx);
-}
-
-function renderDetail3DStage(p, activeColorObj, cols) {
-  const topBadges = document.getElementById('detailTopBadges');
-  if (topBadges) {
-    const hasDisc = p.old_price && Number(p.old_price) > Number(p.price);
-    const discText = hasDisc ? getDiscountBadgeText(p, state.discountDisplayMode[p.id] || 'percent') : '';
-    topBadges.innerHTML = [
-      isNewProduct(p) ? '<span class="badge-new">NEW</span>' : '',
-      hasDisc ? `<span class="badge-discount" onclick="event.stopPropagation();toggleDetailDiscountDisplay()">${escapeHtml(discText)}</span>` : ''
-    ].filter(Boolean).join('');
-  }
-
-  const vids = getAllProductVideos(p);
-  const vidBtn = document.getElementById('detailVideoBtn');
-  if (vidBtn) vidBtn.style.display = vids.length > 0 ? 'inline-flex' : 'none';
-
-  const zoomBtn = document.getElementById('detailZoomBtn');
-  if (zoomBtn) {
-    const hasImg = getDetailActiveMediaList(p, activeColorObj).some(m => m.type !== 'video');
-    zoomBtn.style.display = hasImg ? 'inline-flex' : 'none';
-  }
-
-  const depthWrap = document.getElementById('detailDepthColors');
-  if (!depthWrap) return;
-  if (!cols || cols.length === 0) { depthWrap.innerHTML = ''; depthWrap.style.display = 'none'; return; }
-  depthWrap.style.display = 'flex';
-
-  const activeIdx = Math.max(0, cols.findIndex(c => c.id === (activeColorObj?.id || state.selectedColorId)));
-  const len = cols.length;
-  const items = [];
-  if (len === 1) {
-    items.push({ col: cols[0], pos: 'center' });
-  } else if (len === 2) {
-    items.push({ col: cols[(activeIdx + 1) % len], pos: 'right' });
-    items.push({ col: cols[activeIdx], pos: 'center' });
-  } else {
-    items.push({ col: cols[(activeIdx - 1 + len) % len], pos: 'left' });
-    items.push({ col: cols[activeIdx], pos: 'center' });
-    items.push({ col: cols[(activeIdx + 1) % len], pos: 'right' });
-  }
-
-  depthWrap.innerHTML = items.map(({ col, pos }) => {
-    const imgUrl = getExactColorPhotoUrl(p, col.id, null);
-    const cName = getColorName(col);
-    const out = col.in_stock === false;
-    return `
-      <button type="button" class="depth-color-item ${pos} ${out ? 'out' : ''}" onclick="selectDepthColor('${escapeHtml(col.id)}')" aria-label="${escapeHtml(cName)}">
-        ${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(cName)}" />` : `<span class="depth-color-swatch" style="background:${escapeHtml(col.hex || '#111')};"></span>`}
-        <span class="depth-color-label">${escapeHtml(cName)}</span>
-      </button>`;
-  }).join('');
-
-  if (!depthSwipeBound) {
-    depthSwipeBound = true;
-    depthWrap.addEventListener('touchstart', (e) => { depthTouchStartX = e.touches[0]?.clientX || 0; }, { passive: true });
-    depthWrap.addEventListener('touchend', (e) => {
-      const dx = (e.changedTouches[0]?.clientX || 0) - depthTouchStartX;
-      if (Math.abs(dx) < 35 || !state.activeDetailProduct) return;
-      const cs = getProductColorsFor(state.activeDetailProduct);
-      if (cs.length < 2) return;
-      const cur = Math.max(0, cs.findIndex(c => c.id === state.selectedColorId));
-      const next = dx < 0 ? (cur + 1) % cs.length : (cur - 1 + cs.length) % cs.length;
-      if (cs[next]?.in_stock !== false) selectDepthColor(cs[next].id);
-    }, { passive: true });
-  }
-}
-
+// ================= PRODUCT DETAIL MODAL (SHOES + ACCESSORIES) =================
 function openProductDetail(id) {
   const p = getSourceProducts().find(x => x.id === id);
   if (!p) return;
@@ -3238,10 +2604,6 @@ function buildUnsizedAccessoryItem(p) {
   };
 }
 
-// ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 9-BLOK)
-// ============================================================================
-
 function renderProductDetailContent() {
   const p = state.activeDetailProduct;
   if (!p) return;
@@ -3257,8 +2619,9 @@ function renderProductDetailContent() {
   let activeColorObj = cols.find(c => c.id === state.selectedColorId) || cols[0] || null;
   if (activeColorObj && !state.selectedColorId) { state.selectedColorId = activeColorObj.id; state.selectedColor = getColorName(activeColorObj); }
 
-  const media = getDetailActiveMediaList(p, activeColorObj);
-  renderDetail3DStage(p, activeColorObj, cols);
+  let media = (activeColorObj?.gallery?.length)
+    ? activeColorObj.gallery.map(item => (typeof item === 'string' ? { type: 'image', url: item } : item))
+    : (p.media?.length ? p.media : [{ type: 'image', url: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85' }]);
 
   const track = document.getElementById('detailMediaTrack'), thumbs = document.getElementById('detailThumbs');
   if (track) {
@@ -3342,9 +2705,11 @@ function renderProductDetailContent() {
     if (sizesGrid) {
       if (vSizes.length) {
         sizesGrid.innerHTML = vSizes.filter(v => !isNoSizeToken(v.size)).map(v => {
-          const q = Math.max(0, Number(v.physical_qty ?? v.qty) || 0), isOut = q <= 0;
+          const phys = Math.max(0, Number(v.physical_qty ?? v.qty) || 0);
+          const resv = Math.max(0, Number(v.reserved_qty) || 0);
+          const avail = Math.max(0, phys - resv), isOut = avail <= 0;
           const isPicked = state.detailCombos.some(c => c.productId === p.id && c.colorId === (activeColorObj?.id || null) && String(c.size) === String(v.size));
-          return `<button type="button" class="size-pill ${isOut ? 'out-of-stock' : ''} ${isPicked ? 'active' : ''}" ${isOut ? 'disabled' : ''} onclick="selectDetailSize('${escapeHtml(v.size)}')"><span>${escapeHtml(v.size)}</span>${q > 0 && q <= 3 ? `<small style="font-size:9px;opacity:.78;">${q}</small>` : ''}</button>`;
+          return `<button type="button" class="size-pill ${isOut ? 'out-of-stock' : ''} ${isPicked ? 'active' : ''}" ${isOut ? 'disabled' : ''} onclick="selectDetailSize('${escapeHtml(v.size)}')"><span>${escapeHtml(v.size)}</span></button>`;
         }).join('');
       } else {
         sizesGrid.innerHTML = (Array.isArray(p.sizes) ? p.sizes.filter(s => !isNoSizeToken(s)) : []).map(sz => {
@@ -3380,7 +2745,6 @@ function selectDetailColor(colId, name, isOut) {
   state.selectedColor = name;
   state.selectedSize = isUnsizedAccessory(state.activeDetailProduct) ? ONE_SIZE_TOKEN : null;
   state.detailAccQty = 1;
-  state.detailSlideIdx = 0;
   renderProductDetailContent();
 }
 
@@ -3394,7 +2758,7 @@ function selectDetailSize(sz) {
   let maxQty = 50;
   if (activeCol) {
     const mv = getVariantsFor(p.id, activeCol.id).find(v => String(v.size) === String(sz));
-    if (mv) maxQty = Math.max(0, Number(mv.physical_qty) || 0);
+    if (mv) maxQty = Math.max(0, (Number(mv.physical_qty) || 0) - (Number(mv.reserved_qty) || 0));
     if (maxQty === 0) { showToast(t('outOfStock')); return; }
   }
   state.selectedSize = sz;
@@ -3563,10 +2927,6 @@ function onFootCmInput(rawVal) {
 }
 function applyRecommendedSize(sz) { closeSizeChartModal(); if (state.activeDetailProduct) selectDetailSize(sz); }
 
-// ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 10-BLOK)
-// ============================================================================
-
 // ================= PRODUCT COMMENTS =================
 let pendingCommentImageFile = null;
 function isCommentsAllowedForProduct(product) {
@@ -3616,7 +2976,9 @@ async function submitProductComment() {
     let imageUrl = null;
     if (pendingCommentImageFile) {
       const blob = await compressImageFile(pendingCommentImageFile);
-      imageUrl = await uploadMediaSmart(blob, 'comments', 'image/webp');
+      const path = `comments/${Date.now()}_${Math.random().toString(36).slice(2, 7)}.webp`;
+      const { error } = await db.storage.from(STORAGE_BUCKET).upload(path, blob, { contentType: 'image/webp' });
+      if (!error) imageUrl = db.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
     }
     const { error } = await db.from('product_comments').insert([{ product_id: p.id, product_name: p.name_ru || p.name_uz || '', author_name: author, comment_text: text, image_url: imageUrl, device_token: DEVICE_TOKEN }]);
     if (error) throw error;
@@ -3653,7 +3015,7 @@ async function deleteCommentItem(id, imageUrl, isAdminView) {
   else if (state.activeDetailProduct) loadProductReactionsAndComments(state.activeDetailProduct);
 }
 
-// ================= SAVED COMPATIBILITY (NULL-SAFE) =================
+// ================= INDEPENDENT SAVED MODAL (100% SEPARATE FROM CART) =================
 function toggleSave(id) {
   const idx = state.savedIds.indexOf(id);
   if (idx >= 0) { state.savedIds.splice(idx, 1); showToast(t('savedRemoved')); }
@@ -3667,303 +3029,69 @@ function toggleSave(id) {
     if (btn) { btn.classList.toggle('saved', saved); btn.querySelector('svg')?.setAttribute('fill', saved ? 'currentColor' : 'none'); }
   }
 }
+
 function updateSavedBadges() {
-  const count = (state.savedIds || []).length;
+  const count = state.savedIds.length;
   const badge = document.getElementById('savedBadge');
   if (badge) { badge.textContent = count; badge.classList.toggle('show', count > 0); }
   const sb = document.getElementById('sidebarSavedCount'); if (sb) sb.textContent = count;
 }
+
 function openSavedModal() {
-  if (!document.getElementById('cabaniSavedModal')) { openMyOrdersModal(); return; }
   closeAllOverlays();
   renderSavedModal();
   document.getElementById('overlay')?.classList.add('open');
   document.getElementById('cabaniSavedModal')?.classList.add('open');
 }
+
 function closeSavedModal() {
   document.getElementById('cabaniSavedModal')?.classList.remove('open');
   if (!document.getElementById('productDetailModal')?.classList.contains('open')) document.getElementById('overlay')?.classList.remove('open');
 }
+
 function openSavedFromSidebar() { openSavedModal(); }
+
 function renderSavedModal() {
   const body = document.getElementById('cabaniSavedModalBody');
   if (!body) return;
-  const l = state.lang || 'ru', src = getSourceProducts();
+  const l = state.lang || 'ru';
+  const src = getSourceProducts();
   const savedProds = (state.savedIds || []).map(id => src.find(x => x.id === id)).filter(Boolean);
   if (!savedProds.length) {
-    body.innerHTML = `<div style="text-align:center;padding:34px 14px;color:var(--text-muted);">${l === 'uz' ? 'Saqlangan modellar yo‘q.' : l === 'en' ? 'No saved models yet.' : 'Нет сохранённых моделей.'}</div>`;
+    const emptyTxt = l === 'uz' ? 'Saqlangan modellar yo‘q. Yoqqan mahsulot ustidagi 🔖 belgisini bosing.'
+      : l === 'en' ? 'No saved models yet. Tap 🔖 on any item to save it.'
+      : 'Нет сохранённых моделей. Нажмите 🔖 на карточке товара, чтобы сохранить.';
+    body.innerHTML = `<div style="text-align:center;padding:34px 14px;color:var(--text-muted);">${emptyTxt}</div>`;
     return;
   }
   const openTxt = l === 'uz' ? 'Ko‘rish →' : l === 'en' ? 'View →' : 'Открыть →';
-  body.innerHTML = savedProds.map(p => `<div class="uzum-item-card" onclick="closeSavedModal();openProductDetail('${p.id}')" style="cursor:pointer;">${getExactColorPhotoUrl(p, null, null) ? `<img class="uzum-item-img" src="${escapeHtml(getExactColorPhotoUrl(p, null, null))}" alt="" />` : ''}<div class="uzum-item-body"><div class="uzum-item-title">${escapeHtml(getLoc(p, 'name'))}</div><div style="font-size:13.5px;font-weight:800;color:var(--accent-gold);">${formatPrice(p.price)}</div><div style="font-size:11.5px;color:var(--text-muted);">${openTxt}</div></div><button type="button" class="btn-mini danger" onclick="event.stopPropagation();toggleSave('${p.id}')">✕</button></div>`).join('');
-}
-function clearSavedItems() {
-  if (!state.savedIds.length) return;
-  state.savedIds = []; persistCartAndSaved90d(); updateSavedBadges(); renderProducts(); renderSavedModal(); showToast(t('deletedSuccess'));
-}
-
-// ================= «MY ORDERS» (REPLACES SAVED IN v5) =================
-function getMyOrderStatusMeta(status, paymentStatus) {
-  const l = state.lang || 'ru';
-  if (status === 'awaiting_payment' || (paymentStatus === 'unpaid' && status === 'new' && state.settings?.payment_mode === 'site_card')) {
-    return { cls: 'st-awaiting', txt: l === 'uz' ? '⏳ To‘lov kutilmoqda' : l === 'en' ? '⏳ Awaiting payment' : '⏳ Ожидает оплаты' };
-  }
-  if (paymentStatus === 'receipt_sent' || status === 'payment_review') {
-    return { cls: 'st-review', txt: l === 'uz' ? '🧾 Chek tekshirilmoqda' : l === 'en' ? '🧾 Verifying receipt' : '🧾 Проверка чека' };
-  }
-  if (status === 'contacted' || status === 'confirmed') {
-    return { cls: 'st-contacted', txt: l === 'uz' ? '🔵 Tasdiqlandi / Jarayonda' : l === 'en' ? '🔵 Confirmed / Processing' : '🔵 Подтверждён / В работе' };
-  }
-  if (status === 'shipping') {
-    return { cls: 'st-shipping', txt: l === 'uz' ? '🚚 Yo‘lda!' : l === 'en' ? '🚚 On the way!' : '🚚 В пути!' };
-  }
-  if (status === 'sold' || status === 'delivered' || status === 'completed') {
-    return { cls: 'st-done', txt: l === 'uz' ? '✅ Yetkazildi / Yakunlandi' : l === 'en' ? '✅ Delivered / Completed' : '✅ Доставлен / Завершён' };
-  }
-  if (status === 'cancelled') {
-    return { cls: 'st-cancelled', txt: l === 'uz' ? '🔴 Bekor qilindi' : l === 'en' ? '🔴 Cancelled' : '🔴 Отменён' };
-  }
-  return { cls: 'st-new', txt: l === 'uz' ? '🟡 Tekshirilmoqda' : l === 'en' ? '🟡 Pending review' : '🟡 Ожидает ответа' };
-}
-
-function groupOrdersForCustomer(rows) {
-  const map = new Map();
-  (Array.isArray(rows) ? rows : []).forEach(r => {
-    if (!r || r.hidden_by_customer === true) return;
-    const key = r.access_token || r.order_group_id || r.id;
-    if (!map.has(key)) {
-      map.set(key, {
-        key,
-        accessToken: r.access_token || r.order_group_id || r.id,
-        orderGroupId: r.order_group_id || r.access_token || r.id,
-        createdAt: r.created_at,
-        status: r.status || 'new',
-        paymentStatus: r.payment_status || 'unpaid',
-        receiptUrl: r.receipt_url || '',
-        adminNote: r.admin_note || '',
-        deliveryMethod: r.delivery_method || 'delivery',
-        customerAddress: r.customer_address || '',
-        totalSum: 0,
-        items: []
-      });
-    }
-    const g = map.get(key);
-    const qty = Math.max(1, Number(r.qty) || 1);
-    const price = Number(r.price) || 0;
-    g.items.push(r);
-    g.totalSum += price * qty;
-    if (!g.adminNote && r.admin_note) g.adminNote = r.admin_note;
-    if (!g.receiptUrl && r.receipt_url) g.receiptUrl = r.receipt_url;
-  });
-  return Array.from(map.values()).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-}
-
-function updateMyOrdersBadges() {
-  const groups = groupOrdersForCustomer(state.myOrders);
-  const activeCount = groups.filter(g => !['cancelled', 'sold', 'delivered', 'completed'].includes(g.status)).length;
-  const displayCount = activeCount || groups.length;
-  const badge = document.getElementById('myOrdersBadge');
-  if (badge) { badge.textContent = displayCount; badge.classList.toggle('show', activeCount > 0); }
-  const sb = document.getElementById('sidebarMyOrdersCount');
-  if (sb) sb.textContent = groups.length;
-}
-
-async function fetchMyOrdersByDevice() {
-  try {
-    const devId = typeof getCustomerCanonicalThreadId === 'function' ? getCustomerCanonicalThreadId() : DEVICE_TOKEN;
-    const { data, error } = await db.rpc('get_customer_orders_by_device', { p_device_id: devId });
-    if (!error && Array.isArray(data)) {
-      state.myOrders = data;
-      updateMyOrdersBadges();
-      return data;
-    }
-  } catch (_) {}
-  return state.myOrders || [];
-}
-
-async function openMyOrdersModal() {
-  closeAllOverlays();
-  const phoneInp = document.getElementById('myOrdersPhoneInput');
-  if (phoneInp && !phoneInp.value) phoneInp.value = state.myOrdersPhone || state.customerProfile?.phone || '';
-  document.getElementById('overlay')?.classList.add('open');
-  document.getElementById('cabaniMyOrdersModal')?.classList.add('open');
-  renderMyOrdersModal();
-  await fetchMyOrdersByDevice();
-  if ((!state.myOrders || !state.myOrders.length) && state.myOrdersPhone) {
-    try {
-      const { data, error } = await db.rpc('get_customer_orders_by_phone', { p_phone: state.myOrdersPhone });
-      if (!error && Array.isArray(data) && data.length) { state.myOrders = data; updateMyOrdersBadges(); }
-    } catch (_) {}
-  }
-  renderMyOrdersModal();
-}
-
-function closeMyOrdersModal() {
-  document.getElementById('cabaniMyOrdersModal')?.classList.remove('open');
-  if (!document.getElementById('productDetailModal')?.classList.contains('open')) document.getElementById('overlay')?.classList.remove('open');
-}
-
-function openMyOrdersFromSidebar() { openMyOrdersModal(); }
-
-async function restoreMyOrdersByPhone() {
-  const l = state.lang || 'ru';
-  const raw = (document.getElementById('myOrdersPhoneInput')?.value || '').trim();
-  if (raw.replace(/\D/g, '').length < 9) {
-    showToast(l === 'uz' ? 'To‘liq telefon raqamingizni kiriting (+998...)' : l === 'en' ? 'Enter a valid phone number (+998...)' : 'Введите корректный номер телефона (+998...)');
-    return;
-  }
-  showToast(l === 'uz' ? '⏳ Buyurtmalar qidirilmoqda...' : l === 'en' ? '⏳ Searching orders...' : '⏳ Поиск заказов...');
-  try {
-    const { data, error } = await db.rpc('get_customer_orders_by_phone', { p_phone: raw });
-    if (error) throw error;
-    state.myOrdersPhone = raw;
-    localStorage.setItem('cabani_my_orders_phone', raw);
-    state.myOrders = Array.isArray(data) ? data : [];
-    updateMyOrdersBadges();
-    renderMyOrdersModal();
-    if (state.myOrders.length) showToast(l === 'uz' ? '✅ Buyurtmalar tiklandi!' : l === 'en' ? '✅ Orders restored!' : '✅ Заказы восстановлены!');
-    else showToast(l === 'uz' ? 'Bu raqam bo‘yicha buyurtma topilmadi' : l === 'en' ? 'No orders found for this number' : 'По этому номеру заказы не найдены');
-  } catch (e) {
-    showToast('❌ ' + (e.message || 'Error'));
-  }
-}
-
-async function hideMyOrderGroup(accessToken) {
-  const l = state.lang || 'ru';
-  if (!accessToken) return;
-  if (!confirm(l === 'uz' ? 'Bu buyurtmani ro‘yxatingizdan yashirasizmi?' : l === 'en' ? 'Hide this order from your list?' : 'Скрыть этот заказ из вашего списка?')) return;
-  try {
-    const { error } = await db.rpc('customer_hide_order', { p_access_token: String(accessToken) });
-    if (error) throw error;
-    state.myOrders = (state.myOrders || []).filter(r => (r.access_token || r.order_group_id || r.id) !== accessToken);
-    updateMyOrdersBadges();
-    renderMyOrdersModal();
-    showToast(t('deletedSuccess'));
-  } catch (e) { showToast('❌ ' + (e.message || 'Error')); }
-}
-
-function resumePaymentForOrder(accessToken) {
-  if (!accessToken) return;
-  closeMyOrdersModal();
-  if (typeof openPaymentModal === 'function') openPaymentModal(String(accessToken));
-}
-
-function renderMyOrdersModal() {
-  const body = document.getElementById('cabaniMyOrdersBody');
-  if (!body) return;
-  const l = state.lang || 'ru', cur = t('currency');
-  const groups = groupOrdersForCustomer(state.myOrders);
-  const storePhone = (state.settings?.whatsapp_url || '+998973955515').replace(/[^+\d]/g, '') || '+998973955515';
-
-  if (!groups.length) {
-    const emptyTxt = l === 'uz' ? 'Hozircha buyurtmalaringiz yo‘q. Yuqorida telefon raqamingizni kiritib oldingi buyurtmalarni tiklashingiz mumkin.'
-      : l === 'en' ? 'No orders yet. Enter your phone number above to restore past orders.'
-      : 'Заказов пока нет. Введите номер телефона выше, чтобы восстановить прошлые заказы.';
-    body.innerHTML = `<div style="text-align:center;padding:30px 14px;color:var(--text-muted);font-size:13px;">${emptyTxt}</div>`;
-    return;
-  }
-
-  const payBtnTxt = l === 'uz' ? '💳 To‘lovni yakunlash' : l === 'en' ? '💳 Complete payment' : '💳 Оплатить заказ';
-  const hideBtnTxt = l === 'uz' ? '🗑 Yashirish' : l === 'en' ? '🗑 Hide' : '🗑 Скрыть';
-
-  body.innerHTML = groups.map(g => {
-    const st = getMyOrderStatusMeta(g.status, g.paymentStatus);
-    const canPay = g.status === 'awaiting_payment' && g.paymentStatus === 'unpaid';
-    const itemsHtml = g.items.map(it => {
-      const p = getSourceProducts().find(x => x.id === it.product_id) || (state.allProducts || []).find(x => x.id === it.product_id);
-      const img = getExactColorPhotoUrl(p, it.color_id, it.color_name);
-      const qty = Math.max(1, Number(it.qty) || 1);
-      return `<div class="my-order-item">${img ? `<img src="${escapeHtml(img)}" alt="" />` : ''}<div style="min-width:0;flex:1;"><div style="font-weight:700;font-size:13px;">${escapeHtml(it.product_name || (p ? getLoc(p, 'name') : 'CABANI'))}</div><div style="font-size:12px;color:var(--text-muted);">${escapeHtml(it.selected_size || '')} • ${qty} × ${(Number(it.price) || 0).toLocaleString('ru-RU')} ${cur}</div></div></div>`;
-    }).join('');
+  body.innerHTML = savedProds.map(p => {
+    const img = getExactColorPhotoUrl(p, null, null);
+    const title = getLoc(p, 'name');
     return `
-      <div class="my-order-card">
-        <div class="my-order-head">
-          <span class="cart-order-pill ${st.cls}">${st.txt}</span>
-          <span style="font-size:11.5px;color:var(--text-muted);">${formatDateTimeFull(g.createdAt)}</span>
+      <div class="uzum-item-card" onclick="closeSavedModal();openProductDetail('${p.id}')" style="cursor:pointer;">
+        ${img ? `<img class="uzum-item-img" src="${escapeHtml(img)}" alt="" />` : ''}
+        <div class="uzum-item-body">
+          <div class="uzum-item-title">${escapeHtml(title)}</div>
+          <div style="font-size:13.5px;font-weight:800;color:var(--accent-gold);">${formatPrice(p.price)}</div>
+          <div style="font-size:11.5px;color:var(--text-muted);">${openTxt}</div>
         </div>
-        <div class="my-order-items">${itemsHtml}</div>
-        ${g.adminNote ? `<div class="cart-admin-note">💬 ${escapeHtml(g.adminNote)}</div>` : ''}
-        <div class="my-order-total"><span>${l === 'uz' ? 'Jami' : l === 'en' ? 'Total' : 'Итого'}:</span><b>${g.totalSum.toLocaleString('ru-RU')} ${cur}</b></div>
-        <div class="my-order-actions">
-          ${canPay ? `<button type="button" class="btn-primary" onclick="resumePaymentForOrder('${escapeHtml(g.accessToken)}')">${payBtnTxt}</button>` : ''}
-          <button type="button" class="btn-mini" onclick="openChatWithOrderContext('${escapeHtml(g.accessToken)}')">💬 ${t('writeAdminBtn')}</button>
-          <a href="tel:${escapeHtml(storePhone)}" class="btn-mini" style="text-decoration:none;">📞 ${t('callStoreBtn')}</a>
-          <button type="button" class="btn-mini danger" onclick="hideMyOrderGroup('${escapeHtml(g.accessToken)}')">${hideBtnTxt}</button>
-        </div>
+        <button type="button" class="btn-mini danger" onclick="event.stopPropagation();toggleSave('${p.id}')" aria-label="Remove">✕</button>
       </div>`;
   }).join('');
 }
 
-// ================= FLY-TO-BAG ANIMATION (CABANI PAPER BAG) =================
-function playFlyToBagAnimation(sourceImgEl, imgUrlOverride) {
-  const fxWrap = document.getElementById('cabaniBagFx');
-  const ghost = document.getElementById('flyingItemGhost');
-  const cartBadge = document.getElementById('cartBadge');
-  const bumpBadge = () => {
-    if (!cartBadge) return;
-    cartBadge.classList.remove('cart-badge-bump');
-    void cartBadge.offsetWidth;
-    cartBadge.classList.add('cart-badge-bump');
-    setTimeout(() => cartBadge.classList.remove('cart-badge-bump'), 650);
-  };
-
-  let imgSrc = imgUrlOverride || '';
-  let startRect = { left: window.innerWidth / 2 - 42, top: window.innerHeight / 2 - 42, width: 84, height: 84 };
-  if (sourceImgEl && typeof sourceImgEl.getBoundingClientRect === 'function') {
-    startRect = sourceImgEl.getBoundingClientRect();
-    if (!imgSrc && sourceImgEl.tagName === 'IMG' && sourceImgEl.src) imgSrc = sourceImgEl.src;
-    if (!imgSrc) {
-      const innerImg = sourceImgEl.querySelector?.('img');
-      if (innerImg?.src) imgSrc = innerImg.src;
-    }
-  }
-  if (!imgSrc && state.activeDetailProduct) {
-    imgSrc = getExactColorPhotoUrl(state.activeDetailProduct, state.selectedColorId, state.selectedColor);
-  }
-
-  if (!fxWrap || !ghost) { bumpBadge(); return; }
-
-  fxWrap.classList.remove('is-bounce');
-  fxWrap.classList.add('is-open');
-
-  const bagEl = fxWrap.querySelector('.cabani-paper-bag');
-  const bagRect = bagEl ? bagEl.getBoundingClientRect() : { left: window.innerWidth - 110, top: window.innerHeight - 130, width: 100, height: 120 };
-
-  if (imgSrc) {
-    ghost.classList.remove('is-flying');
-    ghost.src = imgSrc;
-    ghost.style.transform = `translate3d(${startRect.left}px, ${startRect.top}px, 0) scale(1) rotate(0deg)`;
-    ghost.style.opacity = '1';
-    void ghost.offsetWidth;
-
-    requestAnimationFrame(() => {
-      const tx = bagRect.left + bagRect.width / 2 - 42;
-      const ty = bagRect.top + 14;
-      ghost.classList.add('is-flying');
-      ghost.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(0.32) rotate(14deg)`;
-      ghost.style.opacity = '0.18';
-    });
-
-    setTimeout(() => {
-      ghost.classList.remove('is-flying');
-      ghost.style.opacity = '0';
-    }, 680);
-  }
-
-  setTimeout(() => {
-    fxWrap.classList.add('is-bounce');
-    bumpBadge();
-  }, 560);
-
-  setTimeout(() => {
-    fxWrap.classList.remove('is-open', 'is-bounce');
-  }, 1450);
+function clearSavedItems() {
+  if (!state.savedIds.length) return;
+  const l = state.lang || 'ru';
+  if (!confirm(l === 'uz' ? 'Barcha saqlanganlarni o‘chirasizmi?' : l === 'en' ? 'Remove all saved items?' : 'Удалить все сохранённые товары?')) return;
+  state.savedIds = [];
+  persistCartAndSaved90d();
+  updateSavedBadges();
+  renderProducts();
+  renderSavedModal();
+  showToast(t('deletedSuccess'));
 }
-const playAddToBagAnimation = playFlyToBagAnimation;
-
-// ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 11-BLOK)
-// ============================================================================
 
 // ================= INDEPENDENT CART MODAL & 90-DAY PERSISTENCE =================
 function getCartText() {
@@ -3975,11 +3103,11 @@ function getCartText() {
       addedToCart: '✅ Добавлено в корзину!',
       selectedCombosTitle: 'Выбранные размеры и количество:',
       tapSizesHint: '👆 Нажмите на один или несколько размеров выше, чтобы указать количество (- / +)',
-      maxStockToast: (m) => `На складе осталось максимум ${m} ед.`,
+      maxStockToast: (m) => `Извините, на складе осталось ${m} шт. Закажите пока ${m} или свяжитесь с админом`,
       pickColorFirst: 'Пожалуйста, сначала выберите цвет!',
       pickSizeAndQty: 'Пожалуйста, выберите размер и количество!',
       selectedSummary: (m, q, u) => `Выбрано: ${m} поз. (${q} ${u})`,
-      orderSelectedTg: (q, u) => `✈️ Оформить заказ (${q} ${u})`,
+      orderSelectedTg: (q, u) => `✈️ Заказать в Telegram (${q} ${u})`,
       cleared: 'Корзина очищена', sizeWord: 'Размер', qtyWord: 'Кол-во',
       clearCartConfirm: 'Очистить всю корзину?'
     },
@@ -3989,11 +3117,11 @@ function getCartText() {
       addedToCart: '✅ Savatchaga qo‘shildi!',
       selectedCombosTitle: 'Tanlangan razmer va soni:',
       tapSizesHint: '👆 Yuqoridan bir yoki bir nechta razmerni bosing va sonini (- / +) belgilang',
-      maxStockToast: (m) => `Omborda ko‘pi bilan ${m} ta qolgan`,
+      maxStockToast: (m) => `Kechirasiz, omborda ${m} ta qolgan. Hozircha ${m} ta oling yoki admin bilan bog‘laning`,
       pickColorFirst: 'Iltimos, avval rangni tanlang!',
       pickSizeAndQty: 'Iltimos, razmer va sonini tanlang!',
       selectedSummary: (m, q, u) => `Tanlandi: ${m} xil (${q} ${u})`,
-      orderSelectedTg: (q, u) => `✈️ Buyurtma berish (${q} ${u})`,
+      orderSelectedTg: (q, u) => `✈️ Telegramda buyurtma berish (${q} ${u})`,
       cleared: 'Savatcha tozalandi', sizeWord: 'Razmer', qtyWord: 'Soni',
       clearCartConfirm: 'Butun savatchani tozalaysizmi?'
     },
@@ -4003,11 +3131,11 @@ function getCartText() {
       addedToCart: '✅ Added to cart!',
       selectedCombosTitle: 'Selected sizes & quantities:',
       tapSizesHint: '👆 Tap one or more sizes above to set quantities (- / +)',
-      maxStockToast: (m) => `Only ${m} left in stock`,
+      maxStockToast: (m) => `Sorry, only ${m} left in stock. Order ${m} for now or contact admin`,
       pickColorFirst: 'Please select a color first!',
       pickSizeAndQty: 'Please select a size and quantity!',
       selectedSummary: (m, q, u) => `Selected: ${m} items (${q} ${u})`,
-      orderSelectedTg: (q, u) => `✈️ Checkout (${q} ${u})`,
+      orderSelectedTg: (q, u) => `✈️ Order in Telegram (${q} ${u})`,
       cleared: 'Cart cleared', sizeWord: 'Size', qtyWord: 'Qty',
       clearCartConfirm: 'Clear all items from cart?'
     }
@@ -4016,8 +3144,10 @@ function getCartText() {
 
 function updateCartBadges() {
   const totalQty = (state.cart || []).reduce((s, x) => s + Math.max(1, Number(x.qty) || 1), 0);
-  const badge = document.getElementById('cartBadge');
-  if (badge) { badge.textContent = totalQty; badge.classList.toggle('show', totalQty > 0); }
+  ['cartBadge', 'detailCartTopBadge'].forEach(id => {
+    const badge = document.getElementById(id);
+    if (badge) { badge.textContent = totalQty; badge.classList.toggle('show', totalQty > 0); }
+  });
 }
 
 function filterExpired90d(list) {
@@ -4080,7 +3210,6 @@ async function restoreCartAndSaved90d() {
 function addSelectedCombosToCart() {
   const p = state.activeDetailProduct, L = getCartText();
   if (!p) return;
-  const activeImgEl = document.querySelector('#detailMediaTrack .detail-slide img');
   if (isUnsizedAccessory(p)) {
     const item = buildUnsizedAccessoryItem(p);
     if (!item) return;
@@ -4090,7 +3219,6 @@ function addSelectedCombosToCart() {
     state.detailAccQty = 1;
     saveCartToStorage();
     renderAccessoryDetailQtyBox();
-    playFlyToBagAnimation(activeImgEl);
     showToast(L.addedToCart);
     return;
   }
@@ -4108,7 +3236,6 @@ function addSelectedCombosToCart() {
   state.detailCombos = []; state.selectedSize = null;
   saveCartToStorage();
   renderProductDetailContent();
-  playFlyToBagAnimation(activeImgEl);
   showToast(L.addedToCart);
 }
 
@@ -4143,7 +3270,6 @@ function renderCabaniCartModal() {
   const unitSel = getMixedUnitLabel(checkedItems, l);
   const askLbl = l === 'uz' ? '💬 So‘rash' : l === 'en' ? '💬 Ask' : '💬 Спросить';
   const stMap = {
-    awaiting_payment: { txt: l === 'uz' ? '⏳ To‘lov kutilmoqda' : l === 'en' ? '⏳ Awaiting payment' : '⏳ Ожидает оплаты', cls: 'st-awaiting' },
     new: { txt: l === 'uz' ? '🟡 Tekshirilmoqda' : l === 'en' ? '🟡 Pending review' : '🟡 Ожидает ответа', cls: 'st-new' },
     contacted: { txt: l === 'uz' ? '🔵 Ko‘rib chiqilmoqda' : l === 'en' ? '🔵 In progress' : '🔵 В обработке', cls: 'st-contacted' },
     shipping: { txt: l === 'uz' ? '🚚 Yo‘lda!' : l === 'en' ? '🚚 On the way!' : '🚚 В пути!', cls: 'st-shipping' },
@@ -4195,7 +3321,7 @@ function renderCabaniCartModal() {
       <span style="color:var(--text-secondary);font-weight:600;">${L.selectedSummary(checkedItems.length, selQty, unitSel)}</span>
       <span style="font-size:16px;font-weight:800;color:var(--accent-gold);">${selSum.toLocaleString('ru-RU')} ${cur}</span>
     </div>
-    <button type="button" class="btn-telegram-order" style="width:100%;" ${checkedItems.length === 0 ? 'disabled' : ''} onclick="checkoutCheckedCartItems()">${L.orderSelectedTg(selQty, unitSel)}</button>`;
+    <button type="button" class="btn-telegram-order ${isOnlinePaymentMode() ? 'online-mode' : ''}" style="width:100%;" ${checkedItems.length === 0 ? 'disabled' : ''} onclick="checkoutCheckedCartItems()">${isOnlinePaymentMode() ? (l === 'uz' ? `🛍 Rasmiylashtirish (${selQty} ${unitSel})` : l === 'en' ? `🛍 Checkout (${selQty} ${unitSel})` : `🛍 Оформить заказ (${selQty} ${unitSel})`) : L.orderSelectedTg(selQty, unitSel)}</button>`;
 }
 
 function toggleCartItemCheck(idx, v) { if (state.cart[idx]) { state.cart[idx].checked = v; saveCartToStorage(); renderCabaniCartModal(); } }
@@ -4237,7 +3363,11 @@ async function syncCartWithOrderStatuses() {
   } catch (_) {}
 }
 
-// ================= CHECKOUT PROFILE & SAMARKAND BRANCHES =================
+// ============================================================================
+// CABANI SHOES — 3_mijoz_client.js (v4 Clean Architecture — 5/5-QISM)
+// ============================================================================
+
+// ================= CHECKOUT, SAMARKAND BRANCHES & STRICT DB-FIRST ORDER =================
 function hasValidCustomerProfile() {
   const p = state.customerProfile || {};
   return !!(p.name && p.name.trim().length >= 2 && p.phone && p.phone.replace(/\D/g, '').length >= 9);
@@ -4270,10 +3400,6 @@ function openCheckoutForItems(items, fromCart) {
   document.getElementById('cabaniCheckoutModal')?.classList.add('open');
 }
 function closeCheckoutModal() { document.getElementById('cabaniCheckoutModal')?.classList.remove('open'); }
-
-// ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 12-BLOK)
-// ============================================================================
 
 function setCheckoutDelivery(mode) {
   state.customerProfile.delivery = mode;
@@ -4338,8 +3464,7 @@ function renderCheckoutModalBody() {
       delivLbl: 'Способ получения', deliv: '🚚 Доставка', pickup: '🏪 Самовывоз (Магазин)',
       pickBranchLbl: 'Выберите филиал (Самарканд) *', checkMap: '🗺 На карте ↗', gpsBtn: '📍 Моя локация',
       addrLbl: 'Адрес доставки *', addrPh: 'Район, улица, дом, ориентир...',
-      noteLbl: 'Комментарий к заказу (необязательно)', notePh: 'Например: позвонить перед доставкой',
-      siteCardHint: '💳 После подтверждения откроется окно оплаты по карте'
+      noteLbl: 'Комментарий к заказу (необязательно)', notePh: 'Например: позвонить перед доставкой'
     },
     uz: {
       summary: `Jami: ${totalQty} ${unit} • Summa: ${totalSum.toLocaleString('ru-RU')} ${cur}`,
@@ -4348,8 +3473,7 @@ function renderCheckoutModalBody() {
       delivLbl: 'Olish usuli', deliv: '🚚 Yetkazib berish', pickup: '🏪 Do‘kondan olib ketish',
       pickBranchLbl: 'Filialni tanlang (Samarqand) *', checkMap: '🗺 Kartadan tekshirish ↗', gpsBtn: '📍 Mening lokatsiyam',
       addrLbl: 'Yetkazib berish manzili *', addrPh: 'Tuman, ko‘cha, uy, mo‘ljal...',
-      noteLbl: 'Buyurtma uchun izoh (ixtiyoriy)', notePh: 'Masalan: yetkazishdan oldin qo‘ng‘iroq qiling',
-      siteCardHint: '💳 Tasdiqlagandan so‘ng karta orqali to‘lov oynasi ochiladi'
+      noteLbl: 'Buyurtma uchun izoh (ixtiyoriy)', notePh: 'Masalan: yetkazishdan oldin qo‘ng‘iroq qiling'
     },
     en: {
       summary: `Total: ${totalQty} ${unit} • Sum: ${totalSum.toLocaleString('ru-RU')} ${cur}`,
@@ -4358,17 +3482,14 @@ function renderCheckoutModalBody() {
       delivLbl: 'Delivery Method', deliv: '🚚 Delivery', pickup: '🏪 Store Pickup',
       pickBranchLbl: 'Select Store Branch (Samarkand) *', checkMap: '🗺 Check on Map ↗', gpsBtn: '📍 My GPS',
       addrLbl: 'Delivery Address *', addrPh: 'District, street, house, landmark...',
-      noteLbl: 'Order Note (optional)', notePh: 'E.g.: call before delivery',
-      siteCardHint: '💳 Card payment window will open after confirmation'
+      noteLbl: 'Order Note (optional)', notePh: 'E.g.: call before delivery'
     }
   }[l];
 
   const bodyEl = document.getElementById('chkModalBody');
   if (!bodyEl) return;
-  const isSiteCardDeliv = state.settings?.payment_mode === 'site_card' && isDeliv;
   bodyEl.innerHTML = `
     <div style="padding:10px 12px;border-radius:12px;background:var(--bg-surface-alt);font-size:13px;font-weight:700;color:var(--accent-gold);">🛍 ${L.summary}</div>
-    ${isSiteCardDeliv ? `<div style="font-size:12px;color:var(--text-secondary);padding:6px 10px;border-radius:10px;background:var(--accent-gold-soft);">${L.siteCardHint}</div>` : ''}
     ${showSaved ? `
       <div class="chk-saved-card">
         <div style="font-size:13px;line-height:1.45;"><div style="font-size:11px;color:var(--text-muted);font-weight:600;">${L.savedTitle}</div><div><strong>👤 ${escapeHtml(prof.name)}</strong></div><div>📞 ${escapeHtml(prof.phone)}</div></div>
@@ -4426,7 +3547,7 @@ async function finalizeCheckoutOrder() {
   const delivRu = isDeliv ? 'Доставка' : `Самовывоз (${br.name})`;
   const errEl = document.getElementById('chkErrMsg');
 
-  if (!prof.name || !/^(998)?\d{9}$/.test((prof.phone || '').replace(/\D/g, ''))) {
+  if (!prof.name || (prof.phone || '').replace(/\D/g, '').length < 9) {
     if (errEl) { errEl.style.display = 'block'; errEl.textContent = l === 'uz' ? 'Ism familiya va telefon raqamini (+998...) kiriting!' : l === 'en' ? 'Enter full name and phone (+998...)!' : 'Введите имя, фамилию и телефон (+998...)!'; }
     return;
   }
@@ -4436,22 +3557,18 @@ async function finalizeCheckoutOrder() {
   }
   if (errEl) errEl.style.display = 'none';
   saveCustomerProfile(prof);
-  state.myOrdersPhone = prof.phone; localStorage.setItem('cabani_my_orders_phone', prof.phone);
 
   const items = state.pendingCheckoutItems || [], fromCart = state.pendingCheckoutFromCart;
-  if (!items.length || state.submittingOrder) return;
-  state.submittingOrder = true;
+  if (!items.length) return;
   const isDemo = items.every(it => String(it.productId).startsWith('demo-'));
-  const useSiteCard = state.settings?.payment_mode === 'site_card' && isDeliv && !isDemo;
   const btn = document.getElementById('chkSubmitBtn'); if (btn) btn.disabled = true;
 
   try {
-    let createdAccessToken = null;
     if (!isDemo) {
       syncVariantsFromProductsJson();
       const orderRows = items.filter(it => !String(it.productId).startsWith('demo-')).map(it => {
         const p = it.product || getSourceProducts().find(x => x.id === it.productId) || (state.allProducts || []).find(x => x.id === it.productId);
-        const ruTitle = p ? (p.name_ru || p.name_uz || p.name_en || 'CABANI') : (it.title || 'CABANI');
+        const ruTitle = p ? (p.name_ru || p.name_uz || p.name_en || 'CABANI') : 'CABANI';
         const ruColor = getRussianColorName(p, it.colorId, it.colorName);
         const unsized = p ? isUnsizedAccessory(p) : isNoSizeToken(it.size);
         const vars = getVariantsFor(it.productId, it.colorId);
@@ -4463,33 +3580,15 @@ async function finalizeCheckoutOrder() {
           variant_id: String(mv?.id || ''), color_name: ruColor || '', qty: Math.max(1, Number(it.qty) || 1),
           price: Number(it.price) || 0, source: 'online', device_id: getCustomerCanonicalThreadId(),
           customer_name: prof.name, customer_phone: prof.phone, customer_address: finalAddr,
-          delivery_method: isDeliv ? 'delivery' : 'pickup', customer_note: custNote || '',
-          status: useSiteCard ? 'awaiting_payment' : 'new',
-          payment_status: useSiteCard ? 'unpaid' : 'telegram'
+          delivery_method: isDeliv ? 'delivery' : 'pickup', customer_note: custNote || ''
         };
       });
       const rpcRes = await db.rpc('create_customer_order', { p_orders: orderRows });
       if (rpcRes.error || !rpcRes.data?.ok) {
-        if (errEl) { errEl.style.display = 'block'; errEl.textContent = l === 'uz' ? '❌ Buyurtma saqlanmadi. Qoldiqni tekshirib, qayta urinib ko‘ring.' : l === 'en' ? '❌ Order not saved. Check stock and retry.' : '❌ Заказ не сохранён. Проверьте наличие и повторите.'; }
-        console.error('create_customer_order:', rpcRes.error || rpcRes.data);
+        if (errEl) { errEl.style.display = 'block'; errEl.textContent = `❌ ${rpcRes.error?.message || rpcRes.data?.error || 'DB error'}`; }
         return;
       }
       const ids = rpcRes.data.ids || [];
-      createdAccessToken = rpcRes.data.access_token || rpcRes.data.token || rpcRes.data.order_group_id || ids[0] || null;
-
-      if (useSiteCard && createdAccessToken) {
-        localStorage.setItem('cabani_active_pay_token', String(createdAccessToken));
-        state.activePayToken = String(createdAccessToken);
-        if (fromCart) {
-          const orderedKeys = new Set(items.map(x => x.key).filter(Boolean));
-          state.cart = (state.cart || []).filter(c => !orderedKeys.has(c.key));
-          saveCartToStorage();
-        }
-        closeCheckoutModal();
-        if (fromCart) closeCabaniCartModal();
-        await openPaymentModal(String(createdAccessToken));
-        return;
-      }
       items.forEach((it, idx) => {
         const ci = it.key ? state.cart.find(c => c.key === it.key) : null;
         if (ci) { if (ids[idx]) ci.lastOrderId = ids[idx]; ci.orderStatus = 'new'; ci.adminNote = ''; }
@@ -4512,487 +3611,41 @@ async function finalizeCheckoutOrder() {
       if (!unsized) g.sizes[String(it.size)] = (g.sizes[String(it.size)] || 0) + qty;
       g.groupQty += qty; g.groupSum += unitPrice * qty; grandQty += qty; grandSum += unitPrice * qty;
     });
-    const groups = Array.from(groupMap.values()).map((g, idx) => ({ ...g, index: idx + 1, specLine: g.isUnsized ? `Кол-во: ${g.groupQty} ${g.ruUnit}` : `Разм: ${Object.entries(g.sizes).sort((a, b) => Number(a[0]) - Number(b[0])).map(([s, q]) => `${s} (${q}x)`).join(', ')}` }));
+
+    const groups = Array.from(groupMap.values()).map((g, idx) => ({
+      ...g, index: idx + 1,
+      specLine: g.isUnsized ? `Кол-во: ${g.groupQty} ${g.ruUnit}` : `Разм: ${Object.entries(g.sizes).sort((a, b) => Number(a[0]) - Number(b[0])).map(([s, q]) => `${s} (${q}x)`).join(', ')}`
+    }));
+
     const clientLang = l === 'uz' ? "O'zbekcha (UZ)" : l === 'en' ? 'English (EN)' : 'Русский (RU)';
-    const footer = [`Язык клиента: ${clientLang}`, `Клиент: ${prof.name}`, `Тел: ${prof.phone}`, `Получение: ${delivRu}`, `Адрес: ${finalAddr}`, custNote ? `Комментарий: ${custNote}` : '', `ИТОГО К ОПЛАТЕ: ${grandQty} ${getMixedUnitLabel(items, 'ru')} = ${grandSum.toLocaleString('ru-RU')} сум`].filter(Boolean).join('\n');
+    const footer = [
+      `Язык клиента: ${clientLang}`, `Клиент: ${prof.name}`, `Тел: ${prof.phone}`,
+      `Получение: ${delivRu}`, `Адрес: ${finalAddr}`, custNote ? `Комментарий: ${custNote}` : '',
+      `ИТОГО К ОПЛАТЕ: ${grandQty} ${getMixedUnitLabel(items, 'ru')} = ${grandSum.toLocaleString('ru-RU')} сум`
+    ].filter(Boolean).join('\n');
+
     if (!isDemo) {
       const botHtml = `<b>Заказ CABANI SHOES:</b>\n\n` + groups.map(g => `<b>${g.index}) ${escapeHtml(g.ruTitle)}</b>${g.article ? ` (${escapeHtml(g.article)})` : ''}\n${g.ruColor ? `Цвет: <b>${escapeHtml(g.ruColor)}</b>\n` : ''}<b>${escapeHtml(g.specLine)}</b>\nЦена: ${g.unitPrice.toLocaleString('ru-RU')} x ${g.groupQty} = <b>${g.groupSum.toLocaleString('ru-RU')} сум</b>`).join('\n\n') + `\n\n` + escapeHtml(footer);
       db.rpc('send_telegram_order_album', { p_photos: groups.map(g => g.photoUrl).filter(Boolean), p_caption: botHtml }).then(() => {}, () => {});
     }
-    const buildMsg = (maxL) => `Заказ CABANI SHOES:\n\n` + groups.map(g => [`${g.index}) ${maxL && g.ruTitle.length > maxL ? g.ruTitle.slice(0, maxL) + '..' : g.ruTitle}${g.article ? ` (${g.article})` : ''}`, g.photoUrl ? `Фото: ${g.photoUrl}` : '', g.ruColor ? `Цвет: ${g.ruColor}` : '', g.specLine, `Цена: ${g.unitPrice.toLocaleString('ru-RU')} x ${g.groupQty} = ${g.groupSum.toLocaleString('ru-RU')} сум`].filter(Boolean).join('\n')).join('\n\n') + `\n\n${footer}`;
-    let msg = buildMsg(40); if (encodeURIComponent(msg).length > 1880) msg = buildMsg(18);
-    closeCheckoutModal(); if (fromCart) closeCabaniCartModal();
-    if (!isDemo) showToast(l === 'uz' ? '✅ Buyurtma saqlandi! Telegram ochilmoqda...' : l === 'en' ? '✅ Order saved! Opening Telegram...' : '✅ Заказ сохранён! Открываем Telegram...');
-    if (isDemo) { showToast(l === 'uz' ? 'Demo rejim: buyurtma yuborilmadi' : l === 'en' ? 'Demo mode: order not sent' : 'Демо-режим: заказ не отправлен'); return; }
+
+    const buildMsg = (maxL) => `Заказ CABANI SHOES:\n\n` + groups.map(g => [
+      `${g.index}) ${maxL && g.ruTitle.length > maxL ? g.ruTitle.slice(0, maxL) + '..' : g.ruTitle}${g.article ? ` (${g.article})` : ''}`,
+      g.photoUrl ? `Фото: ${g.photoUrl}` : '', g.ruColor ? `Цвет: ${g.ruColor}` : '', g.specLine,
+      `Цена: ${g.unitPrice.toLocaleString('ru-RU')} x ${g.groupQty} = ${g.groupSum.toLocaleString('ru-RU')} сум`
+    ].filter(Boolean).join('\n')).join('\n\n') + `\n\n${footer}`;
+
+    let msg = buildMsg(40);
+    if (encodeURIComponent(msg).length > 1880) msg = buildMsg(18);
+    closeCheckoutModal();
+    if (fromCart) closeCabaniCartModal();
+    showToast(l === 'uz' ? '✅ Buyurtma saqlandi! Telegram ochilmoqda...' : l === 'en' ? '✅ Order saved! Opening Telegram...' : '✅ Заказ сохранён! Открываем Telegram...');
     const tgUrl = `https://t.me/${(state.settings.admin_telegram || 'cabanishoesuz').replace(/^@+/, '').trim() || 'cabanishoesuz'}?text=${encodeURIComponent(msg)}`;
     const w = window.open(tgUrl, '_blank'); if (!w) window.location.href = tgUrl;
-  } finally { state.submittingOrder = false; if (btn) btn.disabled = false; }
+  } finally { if (btn) btn.disabled = false; }
 }
 
-// ================= FLEXIBLE PAYMENT MODAL (SITE CARD) =================
-async function openPaymentModal(accessToken) {
-  const token = String(accessToken || state.activePayToken || localStorage.getItem('cabani_active_pay_token') || '').trim();
-  if (!token) return;
-  state.activePayToken = token;
-  state.payStep = 'info';
-  state.payReceiptFile = null;
-  try {
-    const { data, error } = await db.rpc('customer_get_order_group_by_token', { p_access_token: token });
-    if (error || !data) {
-      localStorage.removeItem('cabani_active_pay_token');
-      state.activePayToken = null;
-      showToast('❌ ' + (error?.message || 'Order not found'));
-      return;
-    }
-    const rows = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : [data]);
-    const totalSum = Number(data.total_amount) || rows.reduce((s, r) => s + (Number(r.price) || 0) * Math.max(1, Number(r.qty) || 1), 0);
-    state.activePayOrderGroup = {
-      accessToken: token, rows, totalSum,
-      status: data.status || rows[0]?.status || 'awaiting_payment',
-      paymentStatus: data.payment_status || rows[0]?.payment_status || 'unpaid',
-      cardNumber: data.payment_card_number || state.settings?.payment_card_number || '',
-      cardHolder: data.payment_card_holder || state.settings?.payment_card_holder || '',
-      adminNote: data.payment_note || state.settings?.payment_note || ''
-    };
-  } catch (e) { showToast('❌ ' + (e.message || 'Error')); return; }
-
-  state.payStep = 'info'; state.payReceiptFile = null;
-  const oldBody = document.getElementById('payModalBody'); if (oldBody) oldBody.innerHTML = '';
-  document.getElementById('overlay')?.classList.add('open');
-  document.getElementById('cabaniPaymentModal')?.classList.add('open');
-  renderPaymentModalUI();
-}
-
-function renderPaymentModalUI() {
-  const g = state.activePayOrderGroup, body = document.getElementById('payModalBody');
-  if (!g || !body) return;
-  const l = state.lang || 'ru', tx = (uz, ru, en) => l === 'uz' ? uz : l === 'en' ? en : ru;
-  const note = document.getElementById('payCustomerNote')?.value || '';
-  const acc = String(g.cardNumber || '').replace(/\s+/g, '');
-  const tel = String(state.settings?.payment_phone || '').replace(/[^\d+]/g, '');
-  const receipt = state.payStep === 'receipt', file = state.payReceiptFile;
-  const accLabel = acc.length === 20 ? tx('Bank hisob raqami', 'Расчётный счёт', 'Bank account') : tx('Karta raqami', 'Номер карты', 'Card number');
-  body.innerHTML = `
-    <div class="form-group"><div class="form-label">${accLabel}</div><strong id="payCardNumber">${escapeHtml(g.cardNumber || '—')}</strong>
-      <button type="button" class="btn-mini" onclick="copyPaymentField('card')">📋 ${tx('Nusxalash', 'Копировать', 'Copy')}</button></div>
-    ${g.cardHolder ? `<div id="payCardHolder">👤 ${escapeHtml(g.cardHolder)}</div>` : ''}
-    <div class="form-group"><div class="form-label">${tx('To‘lov summasi', 'Сумма к оплате', 'Amount due')}</div><strong id="payExactAmount">${escapeHtml(formatPrice(g.totalSum))}</strong>
-      <button type="button" class="btn-mini" onclick="copyPaymentField('amount')">📋</button></div>
-    ${g.adminNote ? `<div id="payAdminNote" class="form-hint">${escapeHtml(g.adminNote)}</div>` : ''}
-    <ol class="form-hint"><li>${tx('Summani yuqoridagi raqamga o‘tkazing.', 'Переведите сумму на реквизиты выше.', 'Transfer the amount to the details above.')}</li>
-      <li>${tx('Chek rasmi yoki PDF faylini yuklang.', 'Загрузите скриншот или PDF чека.', 'Upload a receipt screenshot or PDF.')}</li>
-      <li>${tx('Admin tekshirib tasdiqlaydi.', 'Админ проверит и подтвердит.', 'An admin will verify it.')}</li></ol>
-    ${receipt ? `<div id="payReceiptZone" class="form-group">
-      <input type="file" id="payReceiptInput" class="form-input" accept="image/jpeg,image/png,image/webp,application/pdf" onchange="handleReceiptFileSelected(this.files[0])">
-      <div class="form-hint" id="payFileName">${file ? '📎 ' + escapeHtml(file.name) : ''}</div>
-      <textarea id="payCustomerNote" class="form-textarea" maxlength="500" placeholder="${tx('Izoh (ixtiyoriy)', 'Комментарий (необязательно)', 'Note (optional)')}">${escapeHtml(note)}</textarea>
-      <button type="button" id="paySendBtn" class="btn-primary" onclick="submitPaymentReceipt()">${tx('Chekni yuborish', 'Отправить чек', 'Send receipt')}</button></div>`
-    : `<button type="button" id="payPaidConfirmBtn" class="btn-primary" onclick="showReceiptUploadStep()">${tx('To‘lov qildim', 'Я оплатил', 'I have paid')}</button>`}
-    <div class="order-cta-bar">
-      <button type="button" class="btn-outline" onclick="openChatWithOrderContext(state.activePayToken)">💬 ${tx('Adminga yozish', 'Написать админу', 'Message admin')}</button>
-      ${tel ? `<a class="btn-outline" href="tel:${tel}">📞 ${tx('Qo‘ng‘iroq qilish', 'Позвонить', 'Call')}</a>` : ''}</div>`;
-}
-
-async function copyPaymentField(field) {
-  const g = state.activePayOrderGroup; if (!g) return;
-  const val = field === 'amount' ? String(Math.round(g.totalSum)) : String(g.cardNumber || '').replace(/\s+/g, '');
-  if (!val) return;
-  try { await navigator.clipboard.writeText(val); } catch (_) {}
-  const l = state.lang || 'ru';
-  showToast(l === 'uz' ? `✅ Nusxalandi: ${val}` : l === 'en' ? `✅ Copied: ${val}` : `✅ Скопировано: ${val}`);
-}
-
-function showReceiptUploadStep() {
-  state.payStep = 'receipt';
-  renderPaymentModalUI();
-  document.getElementById('payReceiptInput')?.focus?.();
-}
-
-function handleReceiptFileSelected(file) {
-  if (!file) return;
-  const l = state.lang || 'ru';
-  const okType = /^(image\/(jpeg|png|webp)|application\/pdf)$/.test(file.type) || /\.(jpe?g|png|webp|pdf)$/i.test(file.name || '');
-  if (!okType || file.size > 10 * 1024 * 1024) {
-    showToast(l === 'uz' ? '❌ Faqat JPG, PNG, WEBP yoki PDF, 10 MB gacha' : l === 'en' ? '❌ JPG, PNG, WEBP or PDF up to 10 MB' : '❌ Только JPG, PNG, WEBP или PDF до 10 МБ');
-    return;
-  }
-  state.payReceiptFile = file;
-  const el = document.getElementById('payFileName'); if (el) el.textContent = '📎 ' + file.name;
-}
-
-async function submitPaymentReceipt() {
-  const file = state.payReceiptFile, token = state.activePayToken, l = state.lang || 'ru';
-  if (state.sendingReceipt || !token) return;
-  if (!file) { showToast(l === 'uz' ? 'Avval chek faylini tanlang' : l === 'en' ? 'Choose a receipt file first' : 'Сначала выберите файл чека'); return; }
-  state.sendingReceipt = true;
-  const btn = document.getElementById('paySendBtn'); if (btn) btn.disabled = true;
-  const note = (document.getElementById('payCustomerNote')?.value || '').trim();
-  showToast(l === 'uz' ? '⏳ Chek yuklanmoqda...' : l === 'en' ? '⏳ Uploading receipt...' : '⏳ Загрузка чека...');
-  try {
-    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
-    const blob = isPdf ? file : await compressImageFile(file);
-    const url = await uploadMediaSmart(blob, 'receipts', isPdf ? 'application/pdf' : (blob.type || file.type));
-    const { data, error } = await db.rpc('customer_submit_receipt', { p_access_token: token, p_receipt_url: url });
-    if (error || data?.ok === false) throw new Error(error?.message || data?.error || 'Submit failed');
-    if (note) {
-      try { await pushAutomatedChatNotice(getCustomerCanonicalThreadId(), 'customer', state.customerProfile?.name || 'Mijoz', `📝 Mijoz talabi (to‘lov): ${note}`, { type: 'order_inquiry', orderToken: token, title: 'Mijoz talabi (to‘lov)' }); }
-      catch (e) { console.warn('Payment note:', e); }
-    }
-    localStorage.removeItem('cabani_active_pay_token');
-    state.activePayToken = null; state.activePayOrderGroup = null; state.payReceiptFile = null;
-    const body = document.getElementById('payModalBody'); if (body) body.innerHTML = '';
-    document.getElementById('cabaniPaymentModal')?.classList.remove('open');
-    document.getElementById('overlay')?.classList.remove('open');
-    showToast(l === 'uz' ? '✅ Chek yuborildi! Admin tekshiradi.' : l === 'en' ? '✅ Receipt sent! Admin will check it.' : '✅ Чек отправлен! Админ проверит.');
-    openMyOrdersModal();
-  } catch (e) {
-    console.error(e);
-    showToast(l === 'uz' ? '❌ Yuborilmadi, qayta urinib ko‘ring' : l === 'en' ? '❌ Not sent, please retry' : '❌ Не отправлено, повторите');
-  } finally { state.sendingReceipt = false; if (btn) btn.disabled = false; }
-}
-
-async function cancelUnpaidOrder(accessToken) {
-  const token = String(accessToken || state.activePayToken || '');
-  if (!token) return;
-  const l = state.lang || 'ru';
-  if (!confirm(l === 'uz' ? 'To‘lanmagan buyurtmani bekor qilib mahsulotlarni savatga qaytarasizmi?' : l === 'en' ? 'Cancel unpaid order and return items to cart?' : 'Отменить неоплаченный заказ и вернуть товары в корзину?')) return;
-  try {
-    const { data, error } = await db.rpc('customer_cancel_unpaid_order', { p_access_token: token });
-    if (error || (data && data.ok === false)) throw new Error(error?.message || data?.error || 'Cancel failed');
-    const returned = Array.isArray(data?.items) ? data.items : (state.activePayOrderGroup?.rows || []);
-    returned.forEach(it => {
-      const pId = it.product_id || it.productId;
-      const p = getSourceProducts().find(x => x.id === pId) || (state.allProducts || []).find(x => x.id === pId);
-      const sz = String(it.selected_size || it.size || ONE_SIZE_TOKEN).split('|')[0].trim();
-      const key = `${pId}__${it.color_id || it.color_name || 'default'}__${sz}`;
-      if (!state.cart.some(c => c.key === key)) {
-        state.cart.unshift({
-          key, productId: pId, productType: p ? getProductMeta(p).product_type : (isNoSizeToken(sz) ? 'accessory' : 'shoes'),
-          title: it.product_name || (p ? getLoc(p, 'name') : 'CABANI'), article: it.article || p?.article || '',
-          price: Number(it.price) || Number(p?.price) || 0, image: getExactColorPhotoUrl(p, it.color_id, it.color_name),
-          colorId: it.color_id || null, colorName: it.color_name || '', colorHex: '#111111',
-          size: sz, qty: Math.max(1, Number(it.qty) || 1), maxQty: 50, checked: true, addedAt: Date.now()
-        });
-      }
-    });
-    saveCartToStorage();
-    localStorage.removeItem('cabani_active_pay_token');
-    state.activePayToken = null; state.activePayOrderGroup = null;
-    document.getElementById('cabaniPaymentModal')?.classList.remove('open');
-    document.getElementById('overlay')?.classList.remove('open');
-    showToast(l === 'uz' ? 'Buyurtma bekor qilindi — mahsulotlar savatga qaytarildi' : l === 'en' ? 'Order cancelled — items restored to cart' : 'Заказ отменён — товары возвращены в корзину');
-  } catch (e) { showToast('❌ ' + (e.message || 'Error')); }
-}
-
-function openChatWithOrderContext(orderToken) {
-  const grp = groupOrdersForCustomer(state.myOrders).find(g => String(g.accessToken) === String(orderToken));
-  const l = state.lang || 'ru';
-  closeMyOrdersModal();
-  document.getElementById('cabaniPaymentModal')?.classList.remove('open');
-  if (grp) {
-    const st = getMyOrderStatusMeta(grp.status, grp.paymentStatus);
-    const first = grp.items[0] || {};
-    const p = getSourceProducts().find(x => x.id === first.product_id) || (state.allProducts || []).find(x => x.id === first.product_id);
-    openCustomerChatModal({
-      type: 'order_inquiry',
-      orderToken: grp.accessToken,
-      statusText: st.txt,
-      totalSum: grp.totalSum,
-      title: l === 'uz' ? `Buyurtma (${grp.items.length} ta) • ${st.txt}` : l === 'en' ? `Order (${grp.items.length} items) • ${st.txt}` : `Заказ (${grp.items.length} поз.) • ${st.txt}`,
-      title_uz: `Buyurtma (${grp.items.length} ta) • ${st.txt}`,
-      price: grp.totalSum,
-      photo: getExactColorPhotoUrl(p, first.color_id, first.color_name)
-    });
-  } else {
-    openCustomerChatModal(null);
-  }
-}
-
-// ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 13-BLOK)
-// ============================================================================
-
-// ================= «TRY THE LOOK» (OUTFIT BUILDER) =================
-function getActiveTryLooks() {
-  return (Array.isArray(state.tryLooks) ? state.tryLooks : []).filter(lk => lk && lk.is_active !== false);
-}
-
-function renderTryLookEntry() {
-  const sec = document.getElementById('tryLookEntrySection');
-  if (!sec) return;
-  const enabled = FEATURES.tryon && state.settings?.try_look_enabled === true;
-  sec.style.display = enabled ? 'flex' : 'none';
-}
-
-function normalizeTryLookSlot(rawItem, slotFallback) {
-  if (!rawItem) return null;
-  const pid = typeof rawItem === 'string' ? rawItem : (rawItem.product_id || rawItem.productId || rawItem.id || '');
-  const p = pid ? (getSourceProducts().find(x => x.id === pid) || (state.allProducts || []).find(x => x.id === pid)) : null;
-  const rawSlot = String((typeof rawItem === 'object' ? (rawItem.slot || rawItem.role || rawItem.type) : '') || slotFallback || 'accessory').toLowerCase();
-  let slot = 'accessory';
-  if (/shoe|foot|boot|sneak|tufl|kross|poyab/.test(rawSlot)) slot = 'shoes';
-  else if (/cloth|wear|coat|shirt|suit|pant|jean|jacket|kiyim|kurtka|shim|ko‘ylak|koylak/.test(rawSlot)) slot = 'clothing';
-  else if (/belt|kamar|ремен/.test(rawSlot)) slot = 'belt';
-  else if (/bag|sumka|рюкзак|портфел/.test(rawSlot)) slot = 'bag';
-  else if (/wallet|hamyon|кошел|портмоне/.test(rawSlot)) slot = 'wallet';
-  else if (/perfum|parf|atir|духи/.test(rawSlot)) slot = 'perfume';
-
-  const colorId = typeof rawItem === 'object' ? (rawItem.color_id || rawItem.colorId || null) : null;
-  const colorName = typeof rawItem === 'object' ? (rawItem.color_name || rawItem.colorName || '') : '';
-  const size = typeof rawItem === 'object' ? (rawItem.size || '') : '';
-  const image = (typeof rawItem === 'object' ? (rawItem.image || rawItem.image_url || rawItem.photo) : '') || (p ? getExactColorPhotoUrl(p, colorId, colorName) : '');
-  const title = (p ? getLoc(p, 'name') : '') || (typeof rawItem === 'object' ? (rawItem[`title_${state.lang}`] || rawItem.title || rawItem.name || '') : 'CABANI');
-  const price = Number(p?.price ?? (typeof rawItem === 'object' ? rawItem.price : 0)) || 0;
-  const isClothing = slot === 'clothing';
-  const isCustomOnly = !p && (typeof rawItem === 'object' && (rawItem.image || rawItem.image_url || rawItem.title));
-  if (!p && !isCustomOnly) return null;
-
-  return {
-    productId: p ? p.id : (pid || `custom_${slot}_${Math.random().toString(36).slice(2, 6)}`),
-    isCustomOnly,
-    product: p || null,
-    slot,
-    colorId,
-    colorName,
-    size,
-    image,
-    title,
-    price,
-    article: p?.article || (typeof rawItem === 'object' ? rawItem.article || '' : ''),
-    productType: p ? getProductMeta(p).product_type : (isClothing ? 'clothing' : (slot === 'shoes' ? 'shoes' : 'accessory'))
-  };
-}
-
-function normalizeTryLookRecord(look) {
-  if (!look) return null;
-  const items = [];
-  if (Array.isArray(look.items) && look.items.length) {
-    look.items.forEach(it => { const n = normalizeTryLookSlot(it); if (n) items.push(n); });
-  } else {
-    const colPairs = [
-      ['shoe_id', 'shoes'], ['shoes_id', 'shoes'], ['belt_id', 'belt'],
-      ['bag_id', 'bag'], ['wallet_id', 'wallet'], ['perfume_id', 'perfume'], ['clothing_id', 'clothing']
-    ];
-    colPairs.forEach(([key, sl]) => { if (look[key]) { const n = normalizeTryLookSlot(look[key], sl); if (n) items.push(n); } });
-    if (look.clothing_image && !items.some(i => i.slot === 'clothing')) {
-      items.push({
-        productId: look.clothing_id || `cloth_${look.id}`, isCustomOnly: !look.clothing_id,
-        product: null, slot: 'clothing', colorId: null, colorName: '', size: '',
-        image: look.clothing_image, title: look.clothing_title || (state.lang === 'uz' ? 'Kiyim' : state.lang === 'en' ? 'Apparel' : 'Одежда'),
-        price: Number(look.clothing_price) || 0, article: '', productType: 'clothing'
-      });
-    }
-    if (Array.isArray(look.product_ids)) {
-      look.product_ids.forEach(pid => {
-        if (!items.some(x => x.productId === pid)) { const n = normalizeTryLookSlot(pid); if (n) items.push(n); }
-      });
-    }
-  }
-  return {
-    id: look.id,
-    gender: String(look.gender || 'men').toLowerCase(),
-    categoryId: look.category_id || look.categoryId || 'all',
-    title: getLoc(look, 'title') || getLoc(look, 'name') || look.title || look.name || 'CABANI Look',
-    desc: getLoc(look, 'desc') || look.description || '',
-    coverImage: look.cover_image || look.image_url || items[0]?.image || '',
-    discountPct: Number(look.discount_percent ?? state.settings?.bundle_discount_percent ?? 0) || 0,
-    items
-  };
-}
-
-function getFilteredNormalizedLooks() {
-  const g = state.tryLookState.gender || 'all';
-  const cat = state.tryLookState.categoryId || 'all';
-  let list = getActiveTryLooks().map(normalizeTryLookRecord).filter(Boolean);
-  if (g !== 'all') {
-    const byG = list.filter(lk => lk.gender === g || lk.gender === 'unisex' || !lk.gender);
-    if (byG.length) list = byG;
-  }
-  if (cat !== 'all') {
-    const byC = list.filter(lk => String(lk.categoryId) === String(cat));
-    if (byC.length) list = byC;
-  }
-  return list;
-}
-
-function openTryLookModal() {
-  if (!FEATURES.tryon || state.settings?.try_look_enabled !== true) { renderTryLookEntry(); return; }
-  closeAllOverlays();
-  const list = getFilteredNormalizedLooks();
-  if (!state.tryLookState.outfitId || !list.some(x => x.id === state.tryLookState.outfitId)) {
-    state.tryLookState.outfitId = list[0]?.id || null;
-  }
-  document.getElementById('overlay')?.classList.add('open');
-  document.getElementById('cabaniTryLookModal')?.classList.add('open');
-  document.body.classList.add('no-scroll');
-  renderTryLookModal();
-}
-
-function closeTryLookModal() {
-  document.getElementById('cabaniTryLookModal')?.classList.remove('open');
-  document.getElementById('overlay')?.classList.remove('open');
-  if (!document.getElementById('productDetailModal')?.classList.contains('open') && !document.getElementById('adminPanel')?.classList.contains('open')) {
-    document.body.classList.remove('no-scroll');
-  }
-}
-
-function selectTryLookGender(g) {
-  state.tryLookState.gender = g || 'men';
-  state.tryLookState.outfitId = null;
-  renderTryLookModal();
-}
-
-function selectTryLookCategory(catId) {
-  state.tryLookState.categoryId = catId || 'all';
-  state.tryLookState.outfitId = null;
-  renderTryLookModal();
-}
-
-function selectTryLookOutfit(id) {
-  state.tryLookState.outfitId = id;
-  renderTryLookModal();
-}
-
-function renderTryLookModal() {
-  const modal = document.getElementById('cabaniTryLookModal');
-  if (!modal) return;
-  const l = state.lang || 'ru', cur = t('currency');
-
-  document.querySelectorAll('[data-tl-gender]').forEach(btn => {
-    btn.classList.toggle('active', btn.getAttribute('data-tl-gender') === state.tryLookState.gender);
-  });
-
-  const catStrip = document.getElementById('tlCategoryStrip');
-  if (catStrip) {
-    const usedCats = new Set(getActiveTryLooks().map(x => x.category_id).filter(Boolean));
-    const cats = state.categories.filter(c => usedCats.has(c.id));
-    catStrip.innerHTML = `<button type="button" class="cat-pill ${state.tryLookState.categoryId === 'all' ? 'active' : ''}" onclick="selectTryLookCategory('all')">${t('all')}</button>` +
-      cats.map(c => `<button type="button" class="cat-pill ${state.tryLookState.categoryId === c.id ? 'active' : ''}" onclick="selectTryLookCategory('${c.id}')">${escapeHtml(getLoc(c, 'name'))}</button>`).join('');
-  }
-
-  const list = getFilteredNormalizedLooks();
-  const outfitStrip = document.getElementById('tlOutfitsStrip');
-  if (outfitStrip) {
-    outfitStrip.innerHTML = list.map(lk => `<button type="button" class="tl-outfit-pill ${lk.id === state.tryLookState.outfitId ? 'active' : ''}" onclick="selectTryLookOutfit('${escapeHtml(lk.id)}')">${lk.coverImage ? `<img src="${escapeHtml(lk.coverImage)}" alt="" />` : ''}<span>${escapeHtml(lk.title)}</span></button>`).join('');
-  }
-
-  let active = list.find(x => x.id === state.tryLookState.outfitId) || list[0] || null;
-  if (active) state.tryLookState.outfitId = active.id;
-  state.tryLookState.selectedItems = active ? active.items : [];
-
-  const podium = document.getElementById('tryLookPodium');
-  const clothSlot = document.getElementById('tlSlotClothing');
-  const itemsList = document.getElementById('tlItemsList');
-  const discBadge = document.getElementById('tlDiscountBadge');
-  const totalEl = document.getElementById('tlTotalPrice');
-
-  if (!active || !active.items.length) {
-    if (podium) { podium.classList.remove('studio-mode'); podium.classList.add('solo-mode'); podium.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:32px 14px;">${l === 'uz' ? 'Hozircha obrazlar qo‘shilmagan.' : l === 'en' ? 'No outfits available yet.' : 'Образы пока не добавлены.'}</div>`; }
-    if (clothSlot) clothSlot.style.display = 'none';
-    if (itemsList) itemsList.innerHTML = '';
-    if (discBadge) discBadge.style.display = 'none';
-    if (totalEl) totalEl.textContent = '0 ' + cur;
-    return;
-  }
-
-  const shoesItems = active.items.filter(i => i.slot === 'shoes');
-  const clothItems = active.items.filter(i => i.slot === 'clothing');
-  const accItems = active.items.filter(i => !['shoes', 'clothing'].includes(i.slot));
-  const isSolo = shoesItems.length <= 1 && accItems.length === 0 && clothItems.length === 0;
-
-  if (podium) {
-    podium.classList.toggle('solo-mode', isSolo);
-    podium.classList.toggle('studio-mode', !isSolo);
-    const renderSlotCards = (arr, cls) => arr.map(it => `<div class="tl-podium-slot ${cls}">${it.image ? `<img src="${escapeHtml(it.image)}" alt="${escapeHtml(it.title)}" />` : ''}<span class="tl-slot-cap">${escapeHtml(it.title)}</span></div>`).join('');
-    if (clothSlot) {
-      clothSlot.style.display = clothItems.length > 0 ? 'flex' : 'none';
-      clothSlot.innerHTML = clothItems.length > 0 ? renderSlotCards(clothItems, 'slot-clothing') : '';
-    }
-    const stageMount = document.getElementById('tlPodiumStage') || podium;
-    stageMount.innerHTML = `${!clothSlot && clothItems.length > 0 ? `<div id="tlSlotClothing" class="tl-slot-clothing">${renderSlotCards(clothItems, 'slot-clothing')}</div>` : ''}${renderSlotCards(shoesItems, 'slot-shoes')}${renderSlotCards(accItems, 'slot-acc')}`;
-  }
-
-  if (itemsList) {
-    itemsList.innerHTML = active.items.map(it => `<div class="tl-item-row" onclick="${it.product ? `closeTryLookModal();openProductDetail('${escapeHtml(it.product.id)}')` : ''}">${it.image ? `<img src="${escapeHtml(it.image)}" alt="" />` : ''}<div style="min-width:0;flex:1;"><div style="font-weight:700;font-size:13px;">${escapeHtml(it.title)}</div><div style="font-size:12px;color:var(--accent-gold);font-weight:800;">${it.price > 0 ? formatPrice(it.price) : ''}</div></div></div>`).join('');
-  }
-
-  const rawSum = active.items.reduce((s, it) => s + (Number(it.price) || 0), 0);
-  const discPct = Math.max(0, Math.min(90, Number(active.discountPct ?? state.settings?.bundle_discount_percent ?? 0) || 0));
-  const finalSum = discPct > 0 ? Math.round(rawSum * (1 - discPct / 100)) : rawSum;
-  if (discBadge) {
-    discBadge.style.display = discPct > 0 ? 'inline-flex' : 'none';
-    discBadge.textContent = `-${discPct}%`;
-  }
-  if (totalEl) {
-    totalEl.innerHTML = discPct > 0
-      ? `<span style="text-decoration:line-through;opacity:.6;font-size:12px;margin-right:6px;">${rawSum.toLocaleString('ru-RU')}</span>${finalSum.toLocaleString('ru-RU')} ${cur}`
-      : `${finalSum.toLocaleString('ru-RU')} ${cur}`;
-  }
-}
-
-function addTryLookBundleToCart() {
-  const items = state.tryLookState.selectedItems || [];
-  const buyable = items.filter(it => it.product || (!it.isCustomOnly && it.price > 0));
-  const l = state.lang || 'ru';
-  if (!buyable.length) {
-    showToast(l === 'uz' ? 'Savatga qo‘shish uchun mahsulot topilmadi' : l === 'en' ? 'No buyable items in this look' : 'В этом образе нет товаров для покупки');
-    return;
-  }
-  const activeLook = getFilteredNormalizedLooks().find(x => x.id === state.tryLookState.outfitId);
-  const discPct = Math.max(0, Math.min(90, Number(activeLook?.discountPct ?? state.settings?.bundle_discount_percent ?? 0) || 0));
-  const now = Date.now();
-  buyable.forEach(it => {
-    const p = it.product;
-    const cols = p ? getProductColorsFor(p) : [];
-    const col = (it.colorId ? cols.find(c => c.id === it.colorId) : cols[0]) || null;
-    const unsized = !p || isUnsizedAccessory(p);
-    const sz = unsized ? ONE_SIZE_TOKEN : String(it.size || p?.sizes?.[0] || '41');
-    const unitPrice = discPct > 0 ? Math.round((Number(it.price) || 0) * (1 - discPct / 100)) : (Number(it.price) || 0);
-    const key = `${it.productId}__${col?.id || 'default'}__${sz}`;
-    const ex = state.cart.find(c => c.key === key);
-    if (ex) { ex.qty += 1; ex.checked = true; ex.addedAt = now; }
-    else {
-      state.cart.unshift({
-        key, productId: it.productId, productType: it.productType, title: it.title,
-        article: it.article || '', price: unitPrice, image: it.image,
-        colorId: col?.id || null, colorName: col ? getColorName(col) : (it.colorName || ''),
-        colorHex: col?.hex || '#111111', size: sz, qty: 1, maxQty: 50, checked: true, addedAt: now
-      });
-    }
-  });
-  saveCartToStorage();
-  const srcImg = document.querySelector('#tryLookPodium img');
-  closeTryLookModal();
-  playFlyToBagAnimation(srcImg);
-  showToast(l === 'uz' ? '✅ Obraz savatga qo‘shildi!' : l === 'en' ? '✅ Full look added to cart!' : '✅ Образ добавлен в корзину!');
-}
-
-function askTryLookInChat() {
-  const activeLook = getFilteredNormalizedLooks().find(x => x.id === state.tryLookState.outfitId);
-  const items = state.tryLookState.selectedItems || [];
-  if (!items.length) return;
-  const l = state.lang || 'ru';
-  const rawSum = items.reduce((s, x) => s + (Number(x.price) || 0), 0);
-  const discPct = Math.max(0, Math.min(90, Number(activeLook?.discountPct ?? state.settings?.bundle_discount_percent ?? 0) || 0));
-  const finalSum = discPct > 0 ? Math.round(rawSum * (1 - discPct / 100)) : rawSum;
-  closeTryLookModal();
-  openCustomerChatModal({
-    type: 'try_look_inquiry',
-    badge: l === 'uz' ? '✨ Obraz bo‘yicha savol' : l === 'en' ? '✨ Question about this look' : '✨ Вопрос по образу',
-    title: activeLook?.title || 'CABANI Look',
-    title_uz: activeLook?.title || 'CABANI Look',
-    price: finalSum,
-    discountPct: discPct,
-    photo: activeLook?.coverImage || items[0]?.image || '',
-    lookItems: items.map(it => ({ title: it.title, price: it.price, image: it.image, slot: it.slot }))
-  });
-}
-
-// ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 14-BLOK)
-// ============================================================================
-
-// ================= IN-APP CUSTOMER CHAT (v5 + ORDER & LOOK CARDS) =================
+// ================= IN-APP CUSTOMER CHAT (SOFT-DELETE, ARCHIVE & FULL DATE/TIME) =================
 let lastKnownUnreadByCust = 0;
 
 function getChatLocale() {
@@ -5158,17 +3811,15 @@ async function renderCustomerChatMessages(boxEl, messages, viewerRole = 'custome
       htmlParts.push(`<div class="chat-archive-sep"><span>${L.archiveSep}</span></div>`);
     }
     const dayStr = formatDateDayOnly(m.created_at);
-    if (dayStr && dayStr !== lastDay) { lastDay = dayStr; htmlParts.push(`<div class="chat-day-sep"><span>${dayStr}</span></div>`); }
+    if (dayStr && dayStr !== lastDay) {
+      lastDay = dayStr;
+      htmlParts.push(`<div class="chat-day-sep"><span>${dayStr}</span></div>`);
+    }
 
     const isMine = m.sender_role === viewerRole, pc = m.product_card, isSoftDel = isAdm && !!m.deleted_by_customer;
     let attachHtml = '';
     if (pc?.type === 'purchase_offer') attachHtml = buildOfferCardHtml(m, isAdm);
-    else if (pc?.type === 'try_look_inquiry') {
-      const itemsHtml = Array.isArray(pc.lookItems) ? pc.lookItems.map(li => `<div style="font-size:11.5px;opacity:.9;">• ${escapeHtml(li.title || '')}${li.price > 0 ? ` — ${Number(li.price).toLocaleString('ru-RU')} ${t('currency')}` : ''}</div>`).join('') : '';
-      attachHtml = `<div class="chat-offer-box"><div class="chat-offer-head"><span>${escapeHtml(pc.badge || '✨ Obraz bo‘yicha savol')}</span>${pc.discountPct > 0 ? `<span>-${pc.discountPct}%</span>` : ''}</div><div class="chat-offer-prod">${pc.photo ? `<img src="${escapeHtml(pc.photo)}" alt="" />` : ''}<div style="min-width:0;flex:1;"><div style="font-weight:800;font-size:13px;">${escapeHtml(pc.title || 'CABANI Look')}</div>${itemsHtml}<div style="font-weight:800;color:var(--accent-gold);margin-top:3px;">${Number(pc.price || 0).toLocaleString('ru-RU')} ${t('currency')}</div></div></div></div>`;
-    } else if (pc?.type === 'order_inquiry') {
-      attachHtml = `<div class="chat-prod-card">${pc.photo ? `<img src="${escapeHtml(pc.photo)}" alt="" />` : ''}<div style="min-width:0;font-size:12px;"><div style="font-weight:800;">📦 ${escapeHtml(pc.title || '')}</div>${pc.statusText ? `<div>${escapeHtml(pc.statusText)}</div>` : ''}<div style="font-weight:700;color:var(--accent-gold);">${Number(pc.price || 0).toLocaleString('ru-RU')} ${t('currency')}</div></div></div>`;
-    } else if (pc && (pc.type === 'chat_image' || (!pc.title && pc.image_url))) {
+    else if (pc && (pc.type === 'chat_image' || (!pc.title && pc.image_url))) {
       const u = escapeHtml(pc.image_url || pc.photo || '');
       attachHtml = `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" class="chat-uploaded-img" alt="Chat photo" /></a>`;
     } else if (pc && (pc.title || pc.photo)) {
@@ -5191,6 +3842,7 @@ async function renderCustomerChatMessages(boxEl, messages, viewerRole = 'custome
         ${buildCompactReactionHtml(m, isAdm)}
       </div>`);
   });
+
   boxEl.innerHTML = htmlParts.join('');
   boxEl.scrollTop = boxEl.scrollHeight;
 }
@@ -5213,18 +3865,10 @@ async function openCustomerChatModal(productCard = null) {
   const devId = await syncUnifiedThreadWithDb();
 
   if (productCard) {
-    const l = state.lang || 'ru';
-    let autoQ = '';
-    if (productCard.type === 'try_look_inquiry') {
-      autoQ = l === 'uz' ? `✨ Obraz bo‘yicha savol: ${productCard.title}` : l === 'en' ? `✨ Question about look: ${productCard.title}` : `✨ Вопрос по образу: ${productCard.title}`;
-    } else if (productCard.type === 'order_inquiry') {
-      autoQ = l === 'uz' ? `Assalomu alaykum! Buyurtmam bo‘yicha savolim bor (${productCard.statusText || ''}).` : l === 'en' ? `Hello! I have a question about my order (${productCard.statusText || ''}).` : `Здравствуйте! Вопрос по моему заказу (${productCard.statusText || ''}).`;
-    } else {
-      const sz = productCard.size && !isNoSizeToken(productCard.size) ? productCard.size : '';
-      autoQ = l === 'uz' ? `Assalomu alaykum! Shu model haqida so‘ramoqchi edim: ${productCard.title_uz || productCard.title}${sz ? ` (${sz}-razmer)` : ''}`
-        : l === 'en' ? `Hello! I would like to ask about: ${productCard.title}${sz ? ` (size ${sz})` : ''}`
-        : `Здравствуйте! Вопрос по модели: ${productCard.title}${sz ? ` (размер ${sz})` : ''}`;
-    }
+    const l = state.lang || 'ru', sz = productCard.size && !isNoSizeToken(productCard.size) ? productCard.size : '';
+    const autoQ = l === 'uz' ? `Assalomu alaykum! Shu model haqida so‘ramoqchi edim: ${productCard.title_uz || productCard.title}${sz ? ` (${sz}-razmer)` : ''}`
+      : l === 'en' ? `Hello! I would like to ask about: ${productCard.title}${sz ? ` (size ${sz})` : ''}`
+      : `Здравствуйте! Вопрос по модели: ${productCard.title}${sz ? ` (размер ${sz})` : ''}`;
     await pushAutomatedChatNotice(devId, 'customer', state.customerProfile?.name || 'Mijoz', autoQ, productCard);
   }
   await loadCustomerChatMessages();
@@ -5257,7 +3901,10 @@ async function handleCustomerChatPhotoSelected(file) {
   try {
     const fmt = await detectRealMediaFormat(file), isStatic = !fmt.isVideo && fmt.ext !== 'gif';
     const blob = isStatic ? await compressImageFile(file) : new Blob([file], { type: fmt.mime });
-    const imgUrl = await uploadMediaSmart(blob, 'chat', isStatic ? 'image/webp' : fmt.mime);
+    const path = `chat/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${isStatic ? 'webp' : fmt.ext}`;
+    const { error } = await db.storage.from(STORAGE_BUCKET).upload(path, blob, { contentType: isStatic ? 'image/webp' : fmt.mime });
+    if (error) throw error;
+    const imgUrl = db.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
     const capEl = document.getElementById('custChatInput'), cap = (capEl?.value || '').trim(); if (capEl) capEl.value = '';
     await pushAutomatedChatNotice(getCustomerCanonicalThreadId(), 'customer', state.customerProfile?.name || 'Mijoz', cap || '📷 Фото', { type: 'chat_image', image_url: imgUrl });
     await loadCustomerChatMessages();
@@ -5269,7 +3916,9 @@ function clearCustomerOwnChatHistory() {
   const l = state.lang || 'ru';
   if (!confirm(l === 'uz' ? 'Chat tarixini o‘zingiz uchun tozalaysizmi?' : l === 'en' ? 'Clear chat history on your device?' : 'Очистить историю чата у себя?')) return;
   localStorage.setItem('cabani_customer_cleared_chat_at', new Date().toISOString());
-  state.chatMessages = []; loadCustomerChatMessages(); showToast(t('deletedSuccess'));
+  state.chatMessages = [];
+  loadCustomerChatMessages();
+  showToast(t('deletedSuccess'));
 }
 
 async function editChatMsg(msgId, isAdminView) {
@@ -5352,7 +4001,8 @@ async function respondToPurchaseOffer(msgId, decision) {
     });
     persistCartAndSaved90d();
     await pushAutomatedChatNotice(devId, 'customer', state.customerProfile?.name || 'Mijoz', L.custClickedLaterMsg, null);
-    showToast(L.savedToCartToast); await loadCustomerChatMessages();
+    showToast(L.savedToCartToast);
+    await loadCustomerChatMessages();
   }
 }
 
@@ -5374,11 +4024,7 @@ async function pollCustomerUnreadMessagesV31() {
   } catch (_) {}
 }
 
-// ============================================================================
-// CABANI SHOES — 3_mijoz_client.js (v5 Clean Architecture — 15-BLOK / YAKUNIY)
-// ============================================================================
-
-// ================= FULLSCREEN LIGHTBOX, OVERLAYS & PRELOADER =================
+// ================= FULLSCREEN LIGHTBOX, OVERLAYS & INIT =================
 const lbState = { open: false, images: [], index: 0, scale: 1, tx: 0, ty: 0, dragging: false, sx: 0, sy: 0, stx: 0, sty: 0, pDist: 0, pScale: 1, swX: 0, swY: 0, lastTap: 0 };
 let lightboxBound = false;
 
@@ -5457,26 +4103,11 @@ function initLightboxEvents() {
   });
 }
 
-let preloaderHidden = false;
-function hidePreloader() {
-  if (preloaderHidden) return;
-  preloaderHidden = true;
-  const el = document.getElementById('cabaniPreloader');
-  if (!el) return;
-  el.classList.add('hidden');
-  setTimeout(() => { try { el.remove(); } catch (_) {} }, 750);
-}
-
 function openSidebar() { ensureWhatsAppAlwaysVisible(); closeAllOverlays(); document.getElementById('overlay')?.classList.add('open'); document.getElementById('sidebar')?.classList.add('open'); }
 function closeAllOverlays() {
-  const payModal = document.getElementById('cabaniPaymentModal');
-  const payLocked = payModal?.classList.contains('open') && payModal.getAttribute('data-locked') === 'true';
+  document.getElementById('overlay')?.classList.remove('open');
   document.getElementById('sidebar')?.classList.remove('open');
-  document.querySelectorAll('.modal-sheet').forEach(m => {
-    if (payLocked && m.id === 'cabaniPaymentModal') return;
-    m.classList.remove('open');
-  });
-  if (!payLocked) document.getElementById('overlay')?.classList.remove('open');
+  document.querySelectorAll('.modal-sheet').forEach(m => m.classList.remove('open'));
 }
 
 document.addEventListener('click', (e) => {
@@ -5492,392 +4123,19 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') { stepLightbox(1); return; }
   }
   if (e.key === 'Escape') {
-    const payModal = document.getElementById('cabaniPaymentModal');
-    if (payModal?.classList.contains('open') && payModal.getAttribute('data-locked') === 'true') return;
     if (document.getElementById('cabaniCustomerChatModal')?.classList.contains('open')) closeCustomerChatModal();
     else if (document.getElementById('cabaniCheckoutModal')?.classList.contains('open')) closeCheckoutModal();
     else if (document.getElementById('cabaniCartModal')?.classList.contains('open')) closeCabaniCartModal();
+    else if (document.getElementById('cabaniOfferModal')?.classList.contains('open')) closePublicOfferModal();
+    else if (document.getElementById('cabaniOrderSuccessModal')?.classList.contains('open')) closeOrderSuccessModal();
+    else if (document.getElementById('cabaniPaymentModal')?.classList.contains('open')) closePaymentModal();
     else if (document.getElementById('cabaniMyOrdersModal')?.classList.contains('open')) closeMyOrdersModal();
-    else if (document.getElementById('cabaniTryLookModal')?.classList.contains('open')) closeTryLookModal();
-    else if (document.getElementById('cabaniSavedModal')?.classList.contains('open')) closeSavedModal();
     else if (document.getElementById('sizeChartModal')?.classList.contains('open')) closeSizeChartModal();
     else if (document.getElementById('productFormModal')?.classList.contains('open') && typeof window.closeProductFormModal === 'function') window.closeProductFormModal();
     else if (document.getElementById('productDetailModal')?.classList.contains('open')) closeProductDetail();
     else closeAllOverlays();
   }
 });
-
-
-// ============================================================================
-// CABANI SHOES v6 — 3D ROTATING VITRINE & COMPLETE THE SET CAROUSEL
-// ============================================================================
-const showcase3dState = {
-  index: 0,
-  colorIndex: 0,
-  items: [],
-  bound: false
-};
-
-const homeSetState = {
-  index: 0,
-  sets: [],
-  bound: false
-};
-
-function getShowcase3DProducts() {
-  const real = (state.products || []).filter(p => p && p.is_active !== false);
-  const pool = real.length > 0 ? real : DEMO_PRODUCTS;
-  const featured = pool.filter(p => p.featured_3d === true);
-  return (featured.length >= 3 ? featured : pool).slice(0, 12);
-}
-
-function getHomeSetsSource() {
-  const realLooks = getActiveTryLooks();
-  const raw = realLooks.length > 0 ? realLooks : DEMO_TRY_LOOKS;
-  const allProdPool = [...(state.allProducts || []), ...DEMO_PRODUCTS];
-  return raw.map(lk => {
-    const items = (Array.isArray(lk.items) ? lk.items : []).map(it => {
-      const pid = typeof it === 'string' ? it : (it.product_id || it.productId || it.id);
-      const p = allProdPool.find(x => x.id === pid) || null;
-      if (!p) return null;
-      return {
-        product: p,
-        productId: p.id,
-        slot: it.slot || 'accessory',
-        cat: getCategoryLabel(p),
-        title: getLoc(p, 'name'),
-        price: Number(p.price) || 0,
-        image: getExactColorPhotoUrl(p, null, null)
-      };
-    }).filter(Boolean);
-    return {
-      id: lk.id,
-      title: getLoc(lk, 'title') || lk.title_ru || 'CABANI Set',
-      coverImage: lk.cover_image || items[0]?.image || '',
-      discountPct: Number(lk.discount_percent || 0),
-      items
-    };
-  }).filter(s => s.items.length > 0);
-}
-
-function renderHero3DShowcase() {
-  const sec = document.getElementById('showcase3dSection');
-  const stage = document.getElementById('showcase3dStage');
-  const rail = document.getElementById('verticalColorRail');
-  const mediaBox = document.getElementById('showcase3dMedia');
-  const slider = document.getElementById('rulerSlider');
-  const prevBtn = document.getElementById('sc3dPrevBtn');
-  const nextBtn = document.getElementById('sc3dNextBtn');
-  if (!sec || !stage || !rail || !mediaBox) return;
-
-  const items = getShowcase3DProducts();
-  showcase3dState.items = items;
-  if (!items.length) { sec.style.display = 'none'; return; }
-  sec.style.display = 'flex';
-
-  if (showcase3dState.index >= items.length) showcase3dState.index = 0;
-  if (showcase3dState.index < 0) showcase3dState.index = 0;
-
-  // Build slides once per item list refresh
-  stage.innerHTML = items.map((p, i) => {
-    const imgUrl = getExactColorPhotoUrl(p, null, null);
-    const hasDisc = p.old_price && Number(p.old_price) > Number(p.price);
-    const discTxt = hasDisc ? `-${p.discount_percent || Math.round(((p.old_price - p.price) / p.old_price) * 100)}%` : '';
-    return `
-      <div class="sc3d-item" data-sc3d-idx="${i}">
-        ${discTxt ? `<span class="sc3d-badge">${discTxt}</span>` : ''}
-        <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(getLoc(p, 'name'))}" draggable="false" />
-      </div>`;
-  }).join('');
-
-  if (slider) {
-    slider.min = 0;
-    slider.max = Math.max(0, items.length - 1);
-    slider.value = showcase3dState.index;
-  }
-
-  function updateShowcaseView() {
-    const total = items.length;
-    const activeIdx = showcase3dState.index;
-    const isMobile = window.innerWidth < 640;
-    const stepX = isMobile ? 165 : 235;
-
-    stage.querySelectorAll('.sc3d-item').forEach((el, i) => {
-      const offset = i - activeIdx; // Forward-backward (non-infinite, natural stops)
-      const abs = Math.abs(offset);
-      const tx = offset * stepX;
-      const tz = -abs * 130;
-      const ry = Math.max(-34, Math.min(34, -offset * 18));
-      const scale = Math.max(0.56, 1 - abs * 0.18);
-      const blur = abs === 0 ? 0 : Math.min(8, abs * 3.2);
-      const opacity = abs > 2 ? 0 : Math.max(0.28, 1 - abs * 0.28);
-
-      el.classList.toggle('is-active', offset === 0);
-      el.style.transform = `translate3d(${tx}px, 0, ${tz}px) scale(${scale}) rotateY(${ry}deg)`;
-      el.style.filter = `blur(${blur}px)`;
-      el.style.opacity = String(opacity);
-      el.style.zIndex = String(20 - abs);
-      el.style.pointerEvents = abs > 2 ? 'none' : 'auto';
-    });
-
-    if (slider) slider.value = activeIdx;
-    if (prevBtn) prevBtn.disabled = activeIdx <= 0;
-    if (nextBtn) nextBtn.disabled = activeIdx >= total - 1;
-
-    const activeProd = items[activeIdx];
-    const cols = getProductColorsFor(activeProd);
-    if (showcase3dState.colorIndex >= cols.length) showcase3dState.colorIndex = 0;
-    const activeCol = cols[showcase3dState.colorIndex] || null;
-
-    // Update centered item image if a specific color is selected
-    const activeSlideEl = stage.querySelector(`.sc3d-item[data-sc3d-idx="${activeIdx}"]`);
-    if (activeSlideEl && activeCol) {
-      const colImg = getExactColorPhotoUrl(activeProd, activeCol.id, null);
-      const imgEl = activeSlideEl.querySelector('img');
-      if (imgEl && colImg && imgEl.getAttribute('src') !== colImg) {
-        activeSlideEl.classList.add('is-switching');
-        setTimeout(() => {
-          imgEl.src = colImg;
-          activeSlideEl.classList.remove('is-switching');
-        }, 160);
-      }
-    }
-
-    // Vertical Color Rail
-    if (cols.length > 0) {
-      rail.style.display = 'flex';
-      rail.innerHTML = cols.map((c, cIdx) => {
-        const cImg = getExactColorPhotoUrl(activeProd, c.id, null);
-        const cName = getColorName(c);
-        return `
-          <button type="button" class="vcr-item ${cIdx === showcase3dState.colorIndex ? 'active' : ''}" data-vcr-idx="${cIdx}" title="${escapeHtml(cName)}">
-            ${cImg ? `<img class="vcr-thumb" src="${escapeHtml(cImg)}" alt="${escapeHtml(cName)}" />` : `<span class="vcr-dot" style="background:${escapeHtml(c.hex || '#111')};"></span>`}
-            <span class="vcr-label">${escapeHtml(cName)}</span>
-          </button>`;
-      }).join('');
-      rail.querySelectorAll('.vcr-item').forEach(btn => {
-        btn.onclick = () => {
-          showcase3dState.colorIndex = parseInt(btn.dataset.vcrIdx, 10) || 0;
-          updateShowcaseView();
-        };
-      });
-    } else {
-      rail.style.display = 'none';
-      rail.innerHTML = '';
-    }
-
-    // Media & Info Card (with optional Video)
-    const l = state.lang || 'ru';
-    const hasDisc = activeProd.old_price && Number(activeProd.old_price) > Number(activeProd.price);
-    const vids = getAllProductVideos(activeProd);
-    const vidUrl = activeProd.video_url || vids[0] || '';
-    const viewLbl = l === 'uz' ? 'Batafsil' : l === 'en' ? 'Details' : 'Подробнее';
-    const addLbl = l === 'uz' ? 'Savatga +' : l === 'en' ? 'Add to Bag' : 'В корзину';
-
-    mediaBox.innerHTML = `
-      <div class="sc3d-cat-row">
-        <span class="sc3d-cat-pill">${escapeHtml(getCategoryLabel(activeProd))}</span>
-        <span class="sc3d-counter-pill">0${activeIdx + 1} / ${total < 10 ? '0' + total : total}</span>
-      </div>
-      <div class="sc3d-title">${escapeHtml(getLoc(activeProd, 'name'))}</div>
-      <div class="sc3d-desc">${escapeHtml(getLoc(activeProd, 'desc') || t('noDescription'))}</div>
-      <div class="sc3d-price-row">
-        <span class="sc3d-price">${formatPrice(activeProd.price)}</span>
-        ${hasDisc ? `<span class="sc3d-old-price">${formatPrice(activeProd.old_price)}</span>` : ''}
-      </div>
-      ${vidUrl ? `
-        <div class="sc3d-video-wrap">
-          <video src="${escapeHtml(vidUrl)}" autoplay muted loop playsinline preload="metadata"></video>
-          <span class="sc3d-video-badge">▶ VIDEO</span>
-        </div>` : ''}
-      <div class="sc3d-actions">
-        <button type="button" class="btn-outline" onclick="openProductDetail('${escapeHtml(activeProd.id)}')">${viewLbl}</button>
-        <button type="button" class="btn-primary" id="sc3dQuickAddBtn">${addLbl}</button>
-      </div>`;
-
-    const quickAddBtn = document.getElementById('sc3dQuickAddBtn');
-    if (quickAddBtn) {
-      quickAddBtn.onclick = () => {
-        const unsized = isUnsizedAccessory(activeProd);
-        const sz = unsized ? ONE_SIZE_TOKEN : String(activeProd.sizes?.[0] || '41');
-        const col = activeCol || cols[0] || null;
-        const img = getExactColorPhotoUrl(activeProd, col?.id, null);
-        const key = `${activeProd.id}__${col?.id || 'default'}__${sz}`;
-        const ex = state.cart.find(c => c.key === key);
-        if (ex) { ex.qty += 1; ex.checked = true; ex.addedAt = Date.now(); }
-        else {
-          state.cart.unshift({
-            key, productId: activeProd.id, productType: getProductMeta(activeProd).product_type,
-            title: getLoc(activeProd, 'name'), article: activeProd.article || '',
-            price: Number(activeProd.price) || 0, image: img,
-            colorId: col?.id || null, colorName: col ? getColorName(col) : '',
-            colorHex: col?.hex || '#111111', size: sz, qty: 1, maxQty: 50, checked: true, addedAt: Date.now()
-          });
-        }
-        saveCartToStorage();
-        playFlyToBagAnimation(activeSlideEl, img);
-        showToast(getCartText().addedToCart);
-      };
-    }
-  }
-
-  stage.querySelectorAll('.sc3d-item').forEach(el => {
-    el.onclick = () => {
-      const idx = parseInt(el.dataset.sc3dIdx, 10);
-      if (idx === showcase3dState.index) openProductDetail(items[idx].id);
-      else { showcase3dState.index = idx; showcase3dState.colorIndex = 0; updateShowcaseView(); }
-    };
-  });
-
-  if (prevBtn) prevBtn.onclick = () => { if (showcase3dState.index > 0) { showcase3dState.index--; showcase3dState.colorIndex = 0; updateShowcaseView(); } };
-  if (nextBtn) nextBtn.onclick = () => { if (showcase3dState.index < items.length - 1) { showcase3dState.index++; showcase3dState.colorIndex = 0; updateShowcaseView(); } };
-  if (slider) slider.oninput = (e) => { showcase3dState.index = parseInt(e.target.value, 10) || 0; showcase3dState.colorIndex = 0; updateShowcaseView(); };
-
-  if (!showcase3dState.bound) {
-    showcase3dState.bound = true;
-    let startX = 0;
-    stage.addEventListener('pointerdown', e => { startX = e.clientX; });
-    stage.addEventListener('pointerup', e => {
-      const dx = e.clientX - startX;
-      if (dx > 45 && showcase3dState.index > 0) { showcase3dState.index--; showcase3dState.colorIndex = 0; updateShowcaseView(); }
-      else if (dx < -45 && showcase3dState.index < showcase3dState.items.length - 1) { showcase3dState.index++; showcase3dState.colorIndex = 0; updateShowcaseView(); }
-    });
-  }
-
-  updateShowcaseView();
-}
-
-function renderHomeTryLookCarousel() {
-  const sec = document.getElementById('homeTryLookSection');
-  const stage = document.getElementById('setCarouselStage');
-  const listEl = document.getElementById('setItemsList');
-  const totalEl = document.getElementById('setTotalPrice');
-  const addBtn = document.getElementById('setAddBundleBtn');
-  const prevBtn = document.getElementById('setPrevBtn');
-  const nextBtn = document.getElementById('setNextBtn');
-  const counterEl = document.getElementById('setCounter');
-  if (!sec || !stage || !listEl || !totalEl) return;
-
-  const sets = getHomeSetsSource();
-  homeSetState.sets = sets;
-  if (!sets.length) { sec.style.display = 'none'; return; }
-  sec.style.display = 'grid';
-
-  if (homeSetState.index >= sets.length) homeSetState.index = 0;
-  if (homeSetState.index < 0) homeSetState.index = 0;
-
-  stage.innerHTML = sets.map((s, i) => `
-    <div class="set-slide" data-set-idx="${i}">
-      <img src="${escapeHtml(s.coverImage)}" alt="${escapeHtml(s.title)}" draggable="false" />
-      <div class="set-slide-caption">${escapeHtml(s.title)}</div>
-    </div>`).join('') + `<button type="button" class="set-view-btn" id="setCenterViewBtn">VIEW</button>`;
-
-  function updateSetView() {
-    const total = sets.length;
-    const activeIdx = homeSetState.index;
-    const isMobile = window.innerWidth < 640;
-    const stepX = isMobile ? 165 : 225;
-
-    stage.querySelectorAll('.set-slide').forEach((el, i) => {
-      const offset = i - activeIdx;
-      const abs = Math.abs(offset);
-      const tx = offset * stepX;
-      const scale = Math.max(0.62, 1 - abs * 0.17);
-      const blur = abs === 0 ? 0 : Math.min(8, abs * 3.4);
-      const opacity = abs > 2 ? 0 : Math.max(0.28, 1 - abs * 0.25);
-
-      el.classList.toggle('is-active', offset === 0);
-      el.style.transform = `translate3d(${tx}px, 0, ${-abs * 100}px) scale(${scale})`;
-      el.style.filter = `blur(${blur}px)`;
-      el.style.opacity = String(opacity);
-      el.style.zIndex = String(15 - abs);
-      el.style.pointerEvents = abs > 2 ? 'none' : 'auto';
-    });
-
-    if (prevBtn) prevBtn.disabled = activeIdx <= 0;
-    if (nextBtn) nextBtn.disabled = activeIdx >= total - 1;
-
-    if (counterEl) {
-      counterEl.innerHTML = sets.map((_, i) =>
-        `<span class="${i === activeIdx ? 'active' : ''}" data-set-dot="${i}">0${i + 1}</span>`
-      ).join('');
-      counterEl.querySelectorAll('[data-set-dot]').forEach(sp => {
-        sp.onclick = () => { homeSetState.index = parseInt(sp.dataset.setDot, 10) || 0; updateSetView(); };
-      });
-    }
-
-    const activeSet = sets[activeIdx];
-    listEl.innerHTML = activeSet.items.map(it => `
-      <div class="set-item-row" onclick="openProductDetail('${escapeHtml(it.productId)}')">
-        <img src="${escapeHtml(it.image)}" alt="${escapeHtml(it.title)}" />
-        <div class="set-item-meta">
-          <span class="set-item-cat">${escapeHtml(it.cat)}</span>
-          <span class="set-item-name">${escapeHtml(it.title)}</span>
-          <span class="set-item-price">${formatPrice(it.price)}</span>
-        </div>
-      </div>`).join('');
-
-    const rawSum = activeSet.items.reduce((s, it) => s + it.price, 0);
-    const finalSum = activeSet.discountPct > 0 ? Math.round(rawSum * (1 - activeSet.discountPct / 100)) : rawSum;
-    totalEl.textContent = formatPrice(finalSum);
-
-    const viewBtn = document.getElementById('setCenterViewBtn');
-    if (viewBtn) viewBtn.onclick = () => { if (activeSet.items[0]) openProductDetail(activeSet.items[0].productId); };
-
-    if (addBtn) {
-      addBtn.onclick = () => {
-        const now = Date.now();
-        activeSet.items.forEach(it => {
-          const p = it.product;
-          const cols = getProductColorsFor(p);
-          const col = cols[0] || null;
-          const unsized = isUnsizedAccessory(p);
-          const sz = unsized ? ONE_SIZE_TOKEN : String(p.sizes?.[0] || '41');
-          const unitPrice = activeSet.discountPct > 0 ? Math.round(it.price * (1 - activeSet.discountPct / 100)) : it.price;
-          const key = `${p.id}__${col?.id || 'default'}__${sz}`;
-          const ex = state.cart.find(c => c.key === key);
-          if (ex) { ex.qty += 1; ex.checked = true; ex.addedAt = now; }
-          else {
-            state.cart.unshift({
-              key, productId: p.id, productType: getProductMeta(p).product_type,
-              title: it.title, article: p.article || '', price: unitPrice, image: it.image,
-              colorId: col?.id || null, colorName: col ? getColorName(col) : '',
-              colorHex: col?.hex || '#111111', size: sz, qty: 1, maxQty: 50, checked: true, addedAt: now
-            });
-          }
-        });
-        saveCartToStorage();
-        const activeSlide = stage.querySelector(`.set-slide[data-set-idx="${activeIdx}"]`);
-        playFlyToBagAnimation(activeSlide, activeSet.coverImage);
-        const l = state.lang || 'ru';
-        showToast(l === 'uz' ? '✅ To‘plam savatga qo‘shildi!' : l === 'en' ? '✅ Full set added to bag!' : '✅ Комплект добавлен в корзину!');
-      };
-    }
-  }
-
-  stage.querySelectorAll('.set-slide').forEach(el => {
-    el.onclick = () => {
-      const idx = parseInt(el.dataset.setIdx, 10);
-      if (idx !== homeSetState.index) { homeSetState.index = idx; updateSetView(); }
-    };
-  });
-
-  if (prevBtn) prevBtn.onclick = () => { if (homeSetState.index > 0) { homeSetState.index--; updateSetView(); } };
-  if (nextBtn) nextBtn.onclick = () => { if (homeSetState.index < sets.length - 1) { homeSetState.index++; updateSetView(); } };
-
-  if (!homeSetState.bound) {
-    homeSetState.bound = true;
-    let startX = 0;
-    stage.addEventListener('pointerdown', e => { startX = e.clientX; });
-    stage.addEventListener('pointerup', e => {
-      const dx = e.clientX - startX;
-      if (dx > 45 && homeSetState.index > 0) { homeSetState.index--; updateSetView(); }
-      else if (dx < -45 && homeSetState.index < homeSetState.sets.length - 1) { homeSetState.index++; updateSetView(); }
-    });
-  }
-
-  updateSetView();
-}
 
 Object.assign(window, {
   db, STORAGE_BUCKET, ALL_SIZES, ACC_SIZES_PRESET, CHAT_REACTIONS, NINETY_DAYS_MS, ONE_SIZE_TOKEN, SAMARKAND_BRANCHES,
@@ -5886,7 +4144,7 @@ Object.assign(window, {
   t, getLoc, getColorName, formatDateTimeFull, formatDateDayOnly, formatPrice, escapeHtml, showToast, detectAutoSpecIcon,
   getRussianColorName, getExactColorPhotoUrl, isNoSizeToken, getVisibleProductSpecs, getProductMeta, isAccessoryProduct, isUnsizedAccessory,
   getProductDimText, getUnitLabel, getMixedUnitLabel, formatSizeDisplay, getAccessoryColorStock,
-  translateSmart, autoTranslateTriplet, uploadMediaSmart, compressImageFile, deleteMediaFromStorage, detectRealMediaFormat, healBannerElement, renderSmartBannerMedia,
+  translateSmart, autoTranslateTriplet, compressImageFile, deleteMediaFromStorage, detectRealMediaFormat, healBannerElement, renderSmartBannerMedia,
   syncVariantsFromProductsJson, fetchStorefrontData, getSourceProducts, getProductCatIds, getCategoryLabel, getProductColorsFor, getVariantsFor, getProductTotalAvailable, getLowStockInfo,
   applyBrandDesign, applyEffectiveDesign, setTheme, toggleLangMenu, applyLanguageUI, setLanguage, applySiteSettingsLinks,
   handleBrandTap, clearAdminState, restoreAdminSession, openAdminLoginModal, attemptAdminLogin,
@@ -5894,79 +4152,1364 @@ Object.assign(window, {
   getEffectiveDiscountPct, getStoreDiscountMinPct, renderCategories, selectCategory, openPersonalModal, savePersonalization, disablePersonalization, renderPersonalBar,
   openFilterModal, toggleFilterSize, applyFilters, resetFilters, toggleSearch, onSearchInput, clearSearch,
   renderProducts, onCardScroll, toggleDiscountDisplay, clearRecentlyViewed, renderRecentlyViewed, shareProduct, toggleDemoMode, resetAllToHome,
-  renderDetail3DStage, selectDepthColor, openDetailVideoPreview, openDetailLightboxCurrent,
   openProductDetail, closeProductDetail, renderProductDetailContent, stepAccessoryDetailQty, onDetailGalleryScroll, goToDetailSlide, scrollDetailGallery,
   selectDetailColor, selectDetailSize, stepDetailComboQty, removeDetailCombo, toggleDetailDiscountDisplay, toggleDetailSave, shareDetailProduct, toggleCabaniAcc,
   openSizeChartModal, closeSizeChartModal, onFootCmInput, applyRecommendedSize,
   editSavedCommentAuthor, previewCommentImage, submitProductComment, editCommentItem, deleteCommentItem,
   toggleSave, openSavedModal, closeSavedModal, openSavedFromSidebar, clearSavedItems,
-  openMyOrdersModal, closeMyOrdersModal, openMyOrdersFromSidebar, renderMyOrdersModal, restoreMyOrdersByPhone, hideMyOrderGroup, resumePaymentForOrder, fetchMyOrdersByDevice, updateMyOrdersBadges,
-  DEMO_PRODUCTS, DEMO_TRY_LOOKS, renderHero3DShowcase, renderHomeTryLookCarousel, playFlyToBagAnimation, playAddToBagAnimation,
   addSelectedCombosToCart, openCabaniCartModal, closeCabaniCartModal, toggleCartItemCheck, toggleCartSelectAll, stepCartItemQty, removeCartItem, clearCabaniCart,
   openCheckoutForItems, closeCheckoutModal, setCheckoutDelivery, selectCheckoutBranch, enableCheckoutProfileEdit, checkTypedAddressOnMap, detectGpsLocationForCheckout, checkoutCheckedCartItems, submitTelegramOrder, finalizeCheckoutOrder,
-  openPaymentModal, renderPaymentModalUI, copyPaymentField, showReceiptUploadStep, handleReceiptFileSelected, cancelUnpaidOrder, openChatWithOrderContext,
-  renderTryLookEntry, openTryLookModal, closeTryLookModal, selectTryLookGender, selectTryLookCategory, selectTryLookOutfit, renderTryLookModal, addTryLookBundleToCart, askTryLookInChat,
   askProductInTelegram, openCustomerChatModal, closeCustomerChatModal, submitChatIntroGate, toggleReactionPopover, toggleChatReaction,
   renderCustomerChatMessages, sendCustomerChatMessage, handleCustomerChatPhotoSelected, clearCustomerOwnChatHistory, editChatMsg, deleteChatMsg, pushAutomatedChatNotice, respondToPurchaseOffer,
-  hidePreloader, openSidebar, closeAllOverlays
+  openSidebar, closeAllOverlays
 });
 
 async function initApp() {
-  const startMs = Date.now();
-  const safetyTimer = setTimeout(hidePreloader, 6500);
+  renderSkeleton();
+  applyLanguageUI();
+  buildFilterSizesGrid();
+  if (typeof window.buildPfColorPalette === 'function') window.buildPfColorPalette();
+  updateSavedBadges();
+  await restoreCartAndSaved90d();
+  loadCustomerProfileFromDb();
+  if (typeof window.purgeExpiredTrash === 'function') window.purgeExpiredTrash(false);
+  await restoreAdminSession();
+  await fetchStorefrontData();
+
+  setTheme(state.theme || state.settings.default_theme || 'light', false);
+  applyEffectiveDesign();
+  applySiteSettingsLinks();
+  if (state.personal?.enabled) applyPersonalToFilters();
+
+  const deepId = new URLSearchParams(window.location.search).get('product');
+  if (deepId?.startsWith('demo-') && state.products.length === 0) state.demoMode = true;
+
+  renderPromoBanner(); renderHeroSlider(); renderCategories(); renderPersonalBar();
+  renderProducts(); renderRecentlyViewed(); renderCabaniSizeChart(); updateCartBadges();
+
+  if (deepId) { const f = getSourceProducts().find(x => x.id === deepId); if (f) openProductDetail(f.id); }
+  syncCartWithOrderStatuses();
+  pollCustomerUnreadMessagesV31();
+  registerV31Interval('customerUnreadPoll', pollCustomerUnreadMessagesV31, 4000);
+  initLightboxEvents();
+}
+
+window.addEventListener('DOMContentLoaded', () => initApp());
+
+// ============================================================================
+// CABANI SHOES — v5 CLIENT ENGINE
+// Splash + Cache, Payment Mode UI, Phone Auto-Lookup, Public Offer (3 Lang),
+// Online Payment / QR / Receipt Upload, Branch Cash Pickup (Bron), My Orders
+// ============================================================================
+
+if (window.I18N) {
+  Object.assign(window.I18N.ru, {
+    myOrdersTitle: 'Мои заказы',
+    myOrdersModalTitle: '📦 Мои заказы',
+    myOrdersLookupPh: 'Код заказа (CB-XXXXX) или телефон (+998...)',
+    findOrderBtn: '🔍 Найти',
+    payModalTitle: '💳 Оплата заказа',
+    payProblemChat: 'Проблема? Написать админу',
+    payProblemCall: 'Позвонить',
+    payLaterBtn: 'Позже',
+    paySubmitBtn: '✅ Отправить чек на проверку',
+    offerTitle: '📄 Публичная оферта',
+    offerAgreeBtn: '✅ Ознакомлен и согласен',
+    admOrdersSearchPh: '🔍 Код заказа (CB-XXXXX), телефон, имя, товар или артикул...',
+    whReservesTitle: '🔒 Забронировано (Не в выручке до подтверждения)',
+    admPayTitle: '💳 Система оплаты (Управление заказами)',
+    admPayHint: 'Выберите приоритетный способ оформления заказов. Все реквизиты сохраняются в Supabase и не теряются при обновлении.',
+    admPayModeOnlineLbl: '💳 Онлайн оплата приоритетна',
+    admPayModeOnlineDesc: 'Оплата и загрузка чека прямо на сайте. Связь заказа с Telegram полностью отключается, иконка Telegram убирается.',
+    admPayModeTgLbl: '✈️ Telegram приоритетен',
+    admPayModeTgDesc: 'Как раньше: заказ сохраняется в базе и отправляется менеджеру в Telegram.',
+    admPayCardLbl: '💳 Номер карты или банковского счёта',
+    admPayCardPh: '8600 0000 0000 0000 или расчётный счёт',
+    admPayCardNoteLbl: '📝 Примечание для клиента (необязательно)',
+    admPayCardNotePh: 'Например: Получатель Dilmurod Xamroqulov (Uzcard / Humo)',
+    admPayQrLbl: '📲 QR-код для оплаты (Фото или PDF, необязательно)',
+    admPayQrUploadTxt: '📷 Загрузить QR-код (PNG, JPG, WebP или PDF)',
+    admPaySupportPhoneLbl: '📞 Номер для связи при проблемах с оплатой',
+    admPaySaveBtn: '💾 Сохранить настройки оплаты'
+  });
+  Object.assign(window.I18N.uz, {
+    myOrdersTitle: 'Buyurtmalarim',
+    myOrdersModalTitle: '📦 Buyurtmalarim',
+    myOrdersLookupPh: 'Buyurtma kodi (CB-XXXXX) yoki telefon (+998...)',
+    findOrderBtn: '🔍 Qidirish',
+    payModalTitle: '💳 Buyurtmani to‘lash',
+    payProblemChat: 'Muammomi? Adminga yozish',
+    payProblemCall: 'Qo‘ng‘iroq qilish',
+    payLaterBtn: 'Keyinroq',
+    paySubmitBtn: '✅ Chekni tekshiruvga yuborish',
+    offerTitle: '📄 Ommaviy oferta',
+    offerAgreeBtn: '✅ O‘qib chiqdim va roziman',
+    admOrdersSearchPh: '🔍 Buyurtma kodi (CB-XXXXX), telefon, ism, mahsulot yoki artikul...',
+    whReservesTitle: '🔒 Bron qilinganlar (Tasdiqlanmaguncha tushumga kirmaydi)',
+    admPayTitle: '💳 To‘lov tizimi (Buyurtmalarni boshqarish)',
+    admPayHint: 'Buyurtma berishning ustun usulini tanlang. Barcha ma’lumotlar Supabase bazasida saqlanadi va o‘chib ketmaydi.',
+    admPayModeOnlineLbl: '💳 Onlayn to‘lov ustun',
+    admPayModeOnlineDesc: 'To‘lov va chek yuklash saytning o‘zida bo‘ladi. Buyurtma Telegramga bog‘lanmaydi, Telegram belgisi olib tashlanadi.',
+    admPayModeTgLbl: '✈️ Telegram ustun',
+    admPayModeTgDesc: 'Hozirgi tizimdek: buyurtma bazaga yoziladi va Telegramga yuboriladi.',
+    admPayCardLbl: '💳 Karta raqami yoki bank hisob raqami',
+    admPayCardPh: '8600 0000 0000 0000 yoki hisob raqam',
+    admPayCardNoteLbl: '📝 Mijozga izoh (ixtiyoriy)',
+    admPayCardNotePh: 'Masalan: Dilmurod Xamroqulov nomiga chiqadi (Uzcard / Humo)',
+    admPayQrLbl: '📲 To‘lov uchun QR-kod (Rasm yoki PDF, ixtiyoriy)',
+    admPayQrUploadTxt: '📷 QR-kod yuklash (PNG, JPG, WebP yoki PDF)',
+    admPaySupportPhoneLbl: '📞 To‘lov muammolari uchun aloqa raqami',
+    admPaySaveBtn: '💾 To‘lov sozlamalarini saqlash'
+  });
+  Object.assign(window.I18N.en, {
+    myOrdersTitle: 'My Orders',
+    myOrdersModalTitle: '📦 My Orders',
+    myOrdersLookupPh: 'Order code (CB-XXXXX) or phone (+998...)',
+    findOrderBtn: '🔍 Find',
+    payModalTitle: '💳 Order Payment',
+    payProblemChat: 'Problem? Message Admin',
+    payProblemCall: 'Call Support',
+    payLaterBtn: 'Later',
+    paySubmitBtn: '✅ Submit Receipt for Review',
+    offerTitle: '📄 Public Offer',
+    offerAgreeBtn: '✅ Read & Agreed',
+    admOrdersSearchPh: '🔍 Order code (CB-XXXXX), phone, name, item or article...',
+    whReservesTitle: '🔒 Reserved Stock (Excluded from revenue until confirmed)',
+    admPayTitle: '💳 Payment System (Order Mode)',
+    admPayHint: 'Choose priority order method. All credentials are safely saved in Supabase.',
+    admPayModeOnlineLbl: '💳 Online Payment Priority',
+    admPayModeOnlineDesc: 'Payment & receipt upload directly on site. Telegram order link and icon are removed.',
+    admPayModeTgLbl: '✈️ Telegram Priority',
+    admPayModeTgDesc: 'Classic flow: order saves to database and opens Telegram chat.',
+    admPayCardLbl: '💳 Card Number or Bank Account',
+    admPayCardPh: '8600 0000 0000 0000 or account number',
+    admPayCardNoteLbl: '📝 Note for Customer (optional)',
+    admPayCardNotePh: 'E.g.: Recipient Dilmurod Xamroqulov (Uzcard / Humo)',
+    admPayQrLbl: '📲 Payment QR Code (Image or PDF, optional)',
+    admPayQrUploadTxt: '📷 Upload QR Code (PNG, JPG, WebP or PDF)',
+    admPaySupportPhoneLbl: '📞 Support Phone for Payment Issues',
+    admPaySaveBtn: '💾 Save Payment Settings'
+  });
+}
+
+function cMsg(ru, uz, en) {
+  return state.lang === 'uz' ? uz : state.lang === 'en' ? en : ru;
+}
+
+function isOnlinePaymentMode() {
+  return (state.settings?.payment_mode || 'telegram') === 'online';
+}
+
+function getSupportPhoneRaw() {
+  return (state.settings?.payment_support_phone || '+998 97 395 55 15').trim();
+}
+
+function getSupportPhoneTel() {
+  const digits = getSupportPhoneRaw().replace(/[^\d+]/g, '');
+  return digits ? `tel:${digits}` : 'tel:+998973955515';
+}
+
+function syncPaymentModeUI() {
+  const online = isOnlinePaymentMode();
+  document.documentElement.setAttribute('data-payment-mode', online ? 'online' : 'telegram');
+  const tgIc = document.getElementById('orderBtnIconTg');
+  const onIc = document.getElementById('orderBtnIconOnline');
+  if (tgIc) tgIc.style.display = online ? 'none' : 'inline-flex';
+  if (onIc) onIc.style.display = online ? 'inline-flex' : 'none';
+  const ordBtn = document.getElementById('orderTgBtn');
+  if (ordBtn) ordBtn.classList.toggle('online-mode', online);
+  const supLink = document.getElementById('paySupportCallLink');
+  if (supLink) supLink.href = getSupportPhoneTel();
+}
+
+// ================= SPLASH SCREEN & FAST CATALOG CACHE =================
+const CATALOG_CACHE_KEY = 'cabani_catalog_cache_v5';
+
+function saveCatalogCache() {
   try {
-    renderSkeleton();
-    applyLanguageUI();
-    buildFilterSizesGrid();
-    if (typeof window.buildPfColorPalette === 'function') window.buildPfColorPalette();
-    updateSavedBadges();
-    await restoreCartAndSaved90d();
-    loadCustomerProfileFromDb();
-    if (typeof window.purgeExpiredTrash === 'function') window.purgeExpiredTrash(false);
-    await restoreAdminSession();
-    await fetchStorefrontData();
+    if (!state.products || !state.products.length) return;
+    const payload = {
+      ts: Date.now(),
+      categories: state.categories || [],
+      products: state.allProducts || [],
+      banners: state.allBanners || [],
+      settings: state.settings || {},
+      variants: state._dbVariantsRaw || []
+    };
+    localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(payload));
+  } catch (_) {}
+}
 
-    setTheme(state.theme || state.settings.default_theme || 'light', false);
-    applyEffectiveDesign();
-    applySiteSettingsLinks();
-    if (state.personal?.enabled) applyPersonalToFilters();
+function hydrateCatalogFromCache() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CATALOG_CACHE_KEY) || 'null');
+    if (!raw || !raw.ts || (Date.now() - raw.ts) > 6 * 3600 * 1000) return false;
+    if (!Array.isArray(raw.products) || !raw.products.length) return false;
+    state.categories = raw.categories || [];
+    state.allProducts = raw.products || [];
+    state.products = state.allProducts.filter(p => p.is_active !== false);
+    state.allBanners = raw.banners || [];
+    state.banners = state.allBanners.filter(b => b.is_active !== false);
+    if (raw.settings) state.settings = { ...state.settings, ...raw.settings };
+    state._dbVariantsRaw = raw.variants || [];
+    syncVariantsFromProductsJson();
+    return true;
+  } catch (_) { return false; }
+}
 
-    const deepId = new URLSearchParams(window.location.search).get('product');
-    if (state.products.length === 0) state.demoMode = true;
+function hideSplashScreen(immediate = false) {
+  const el = document.getElementById('cabaniSplash');
+  if (!el) return;
+  if (immediate) { el.classList.add('skip-splash'); return; }
+  el.classList.add('splash-hide');
+  setTimeout(() => { el.classList.add('skip-splash'); }, 520);
+}
 
-    renderPromoBanner(); renderHeroSlider(); renderHero3DShowcase(); renderHomeTryLookCarousel(); renderTryLookEntry(); renderCategories(); renderPersonalBar();
-    renderProducts(); renderRecentlyViewed(); renderCabaniSizeChart(); updateCartBadges();
-
-    if (deepId) { const f = getSourceProducts().find(x => x.id === deepId); if (f) openProductDetail(f.id); }
-    syncCartWithOrderStatuses();
-    fetchMyOrdersByDevice();
-    pollCustomerUnreadMessagesV31();
-    registerV31Interval('customerUnreadPoll', pollCustomerUnreadMessagesV31, 4000);
-    initLightboxEvents();
-
-    const activePayTok = localStorage.getItem('cabani_active_pay_token');
-    if (activePayTok) {
-      try {
-        const { data, error } = await db.rpc('customer_get_order_group_by_token', { p_access_token: activePayTok });
-        const rows = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : (data ? [data] : []));
-        const st = data?.status || rows[0]?.status || '';
-        const pst = data?.payment_status || rows[0]?.payment_status || '';
-        if (!error && data && st === 'awaiting_payment' && pst === 'unpaid') {
-          setTimeout(() => openPaymentModal(activePayTok), 800);
-        } else {
-          localStorage.removeItem('cabani_active_pay_token');
-          state.activePayToken = null;
-        }
-      } catch (_) {}
+// ================= QUICK CARD CART ACTION (Replaces Bookmark) =================
+function quickCardCartAction(productId) {
+  const p = getSourceProducts().find(x => x.id === productId);
+  if (!p) return;
+  if (isUnsizedAccessory(p)) {
+    const cols = getProductColorsFor(p);
+    const activeCol = cols.find(c => c.in_stock !== false) || cols[0] || null;
+    const stock = getAccessoryColorStock(p, activeCol ? activeCol.id : null);
+    if (stock === 0) { showToast(t('outOfStock')); return; }
+    const key = `${p.id}__${activeCol ? activeCol.id : 'default'}__${ONE_SIZE_TOKEN}`;
+    const ex = state.cart.find(c => c.key === key);
+    const maxQty = stock !== null ? stock : 20;
+    if (ex) {
+      if (ex.qty + 1 > maxQty) { showToast(getCartText().maxStockToast(maxQty)); return; }
+      ex.qty += 1; ex.checked = true; ex.addedAt = Date.now();
+    } else {
+      state.cart.unshift({
+        key, productId: p.id, productType: 'accessory', title: getLoc(p, 'name'),
+        article: p.article || '', price: Number(p.price) || 0,
+        image: getExactColorPhotoUrl(p, activeCol?.id, null),
+        colorId: activeCol ? activeCol.id : null, colorName: activeCol ? getColorName(activeCol) : '',
+        colorHex: activeCol ? (activeCol.hex || '#111111') : '#111111',
+        size: ONE_SIZE_TOKEN, qty: 1, maxQty, checked: true, addedAt: Date.now()
+      });
     }
-  } catch (err) {
-    console.error('initApp error:', err);
-  } finally {
-    clearTimeout(safetyTimer);
-    const waitMs = Math.max(0, 650 - (Date.now() - startMs));
-    setTimeout(hidePreloader, waitMs);
+    saveCartToStorage();
+    renderProducts();
+    showToast(getCartText().addedToCart);
+    return;
+  }
+  openProductDetail(productId);
+  showToast(cMsg('Выберите размер и добавьте в корзину', 'Razmerni tanlang va savatchaga qo‘shing', 'Select a size and add to cart'));
+}
+
+// ================= COPY HELPER =================
+async function copyToClipboardText(text, successMsg) {
+  const val = String(text || '').trim();
+  if (!val) return;
+  try {
+    await navigator.clipboard.writeText(val);
+    showToast(successMsg || cMsg('📋 Скопировано!', '📋 Nusxalandi!', '📋 Copied!'));
+  } catch (_) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showToast(successMsg || cMsg('📋 Скопировано!', '📋 Nusxalandi!', '📋 Copied!'));
+    } catch (__) { showToast(val); }
   }
 }
 
-window.addEventListener('DOMContentLoaded', initApp);
+// ================= PUBLIC OFFER (OMMAVIY OFERTA — 3 LANG) =================
+function renderPublicOfferContent() {
+  const body = document.getElementById('publicOfferBody');
+  if (!body) return;
+  const l = state.lang || 'ru';
+  if (l === 'uz') {
+    body.innerHTML = `
+      <div class="offer-section offer-highlight">
+        <h4>1. Umumiy qoidalar</h4>
+        <p>Ushbu Ommaviy oferta <b>CABANI SHOES</b> (Samarqand) onlayn do‘koni orqali buyurtma berayotgan mijoz bilan tuziladigan rasmiy kelishuv hisoblanadi. «O‘qib chiqdim va roziman» belgisini qo‘yish orqali siz quyidagi shartlarni to‘liq qabul qilasiz.</p>
+      </div>
+      <div class="offer-section">
+        <h4>2. Shaxsiy ma’lumotlar va joylashuv (GPS)</h4>
+        <p>Siz kiritgan ism-familiya, telefon raqami va yetkazib berish manzili (jumladan GPS lokatsiya) <b>faqat buyurtmani yetkazib berish, rasmiylashtirish va siz bilan bog‘lanish</b> maqsadida ishlatiladi. Ma’lumotlaringiz uchinchi shaxslarga berilmaydi. Keyingi xaridlaringizda qulaylik uchun telefon raqamingizga bog‘langan holda saqlanadi va istalgan payt tahrirlanishi mumkin.</p>
+      </div>
+      <div class="offer-section">
+        <h4>3. Buyurtmalar va yozishmalar tarixi (Nizolarni hal qilish)</h4>
+        <p>Xizmat sifatini ta’minlash, mijoz va do‘kon o‘rtasidagi tushunmovchilik yoki nizolarni adolatli hal qilish maqsadida <b>barcha buyurtmalar, to‘lov cheklari va chat yozishmalari</b> mijoz tomonidan o‘z qurilmasidan o‘chirilsa (yashirilsa) ham do‘kon ma’muriyati bazasida saqlanib qoladi va zarur hollarda administrator tomonidan ko‘rib chiqilishi mumkin.</p>
+      </div>
+      <div class="offer-section">
+        <h4>4. Zaxira (bron), to‘lov va chek tekshiruvi</h4>
+        <p>Buyurtma rasmiylashtirilganda tanlangan mahsulot vaqtincha zaxiraga (bronga) olinadi. Onlayn to‘lovda haqiqiy to‘lov cheki yuklangach administrator tomonidan tekshiriladi. Noto‘g‘ri yoki tasdiqlanmagan chek taqdim etilganda do‘kon buyurtmani rad etish va zaxirani bekor qilish huquqiga ega. Filialda naqd to‘lov tanlanganda belgilangan sana va vaqtda olib ketilmasa, bron bekor qilinishi mumkin.</p>
+      </div>`;
+  } else if (l === 'en') {
+    body.innerHTML = `
+      <div class="offer-section offer-highlight">
+        <h4>1. General Terms</h4>
+        <p>This Public Offer is an official agreement between <b>CABANI SHOES</b> (Samarkand) and the customer placing an order. By checking "Read & Agreed", you fully accept the terms below.</p>
+      </div>
+      <div class="offer-section">
+        <h4>2. Personal Data & Location Privacy</h4>
+        <p>Your name, phone number, and delivery address (including GPS location) are used <b>strictly for order processing, delivery, and customer support</b>. Your data is never shared with third parties and is linked to your phone number for faster future checkouts (editable anytime).</p>
+      </div>
+      <div class="offer-section">
+        <h4>3. Order & Chat Records Retention</h4>
+        <p>To ensure service quality and fairly resolve any disputes, <b>all order records, payment receipts, and chat messages</b> remain securely stored in the store administration database even if hidden or cleared by the customer on their device, and may be referenced by administrators when needed.</p>
+      </div>
+      <div class="offer-section">
+        <h4>4. Stock Reservation, Payment & Verification</h4>
+        <p>Placing an order temporarily reserves the selected items. Online payments are verified by an administrator upon receipt upload. If a receipt is invalid or unverified, the store reserves the right to decline the order and release the reservation. For in-store cash pickup, unclaimed reservations past the selected pickup time may be released.</p>
+      </div>`;
+  } else {
+    body.innerHTML = `
+      <div class="offer-section offer-highlight">
+        <h4>1. Общие положения</h4>
+        <p>Настоящая Публичная оферта является официальным соглашением между интернет-магазином <b>CABANI SHOES</b> (Самарканд) и покупателем. Отмечая пункт «Ознакомлен и согласен», вы полностью принимаете условия ниже.</p>
+      </div>
+      <div class="offer-section">
+        <h4>2. Персональные данные и геолокация</h4>
+        <p>Указанные вами имя, номер телефона и адрес доставки (включая GPS-локацию) используются <b>исключительно для оформления, доставки заказа и связи с вами</b>. Данные не передаются третьим лицам и сохраняются по вашему номеру телефона для удобства повторных заказов (с возможностью редактирования).</p>
+      </div>
+      <div class="offer-section">
+        <h4>3. Хранение истории заказов и переписки</h4>
+        <p>Для контроля качества обслуживания и справедливого разрешения возможных спорных ситуаций <b>все заказы, загруженные чеки и переписка в чате</b> сохраняются в базе администрации магазина даже в случае их удаления/скрытия покупателем на своём устройстве и могут использоваться администратором для проверки.</p>
+      </div>
+      <div class="offer-section">
+        <h4>4. Бронирование товара, оплата и проверка чека</h4>
+        <p>При оформлении заказа выбранные позиции временно бронируются на складе. При онлайн-оплате администратор проверяет загруженный чек. В случае недействительного или неподтверждённого чека магазин вправе отклонить заказ и снять бронь. При выборе оплаты наличными в филиале неполученная в указанное время бронь может быть снята.</p>
+      </div>`;
+  }
+}
 
+function openPublicOfferModal(e) {
+  if (e) { e.preventDefault(); e.stopPropagation(); }
+  renderPublicOfferContent();
+  document.getElementById('cabaniOfferModal')?.classList.add('open');
+}
+
+function closePublicOfferModal() {
+  document.getElementById('cabaniOfferModal')?.classList.remove('open');
+}
+
+function agreePublicOfferAndClose() {
+  state.checkoutOfferAccepted = true;
+  const chk = document.getElementById('chkOfferCheckbox');
+  if (chk) chk.checked = true;
+  const row = document.getElementById('chkOfferRow');
+  if (row) { row.classList.add('checked'); row.classList.remove('invalid'); }
+  closePublicOfferModal();
+}
+
+// ================= CHECKOUT v5 (Auto-Lookup by Phone, Editable, Cash Pickup, Offer) =================
+let phoneLookupTimer = null;
+let lastLookedUpPhone = '';
+
+function onCheckoutPhoneInput(val) {
+  state.customerProfile.phone = val;
+  const digits = String(val || '').replace(/\D/g, '');
+  const norm = digits.length === 9 ? '998' + digits : digits;
+  if (norm.length < 12 || norm === lastLookedUpPhone) return;
+  clearTimeout(phoneLookupTimer);
+  phoneLookupTimer = setTimeout(async () => {
+    try {
+      const { data } = await db.rpc('lookup_customer_by_phone_v5', { p_phone: val });
+      if (data && data.found) {
+        lastLookedUpPhone = norm;
+        const nameInp = document.getElementById('chkNameInp');
+        const addrInp = document.getElementById('chkAddrInp');
+        if (data.name && nameInp && !nameInp.value.trim()) {
+          nameInp.value = data.name;
+          state.customerProfile.name = data.name;
+        }
+        if (data.address && addrInp && !addrInp.value.trim()) {
+          addrInp.value = data.address;
+          state.customerProfile.address = data.address;
+        }
+        if (data.branch_id && SAMARKAND_BRANCHES.some(b => b.id === data.branch_id)) {
+          state.customerProfile.branchId = data.branch_id;
+          state.customerProfile.branchName = data.branch_name || SAMARKAND_BRANCHES.find(b => b.id === data.branch_id).name;
+        }
+        const badge = document.getElementById('chkLookupStatus');
+        if (badge) {
+          badge.style.display = 'inline-flex';
+          badge.textContent = cMsg('✅ Данные найдены по номеру (можно изменить)', '✅ Raqamingiz bo‘yicha ma’lumotlar topildi (tahrirlashingiz mumkin)', '✅ Details loaded by phone (editable)');
+        }
+      }
+    } catch (_) {}
+  }, 450);
+}
+
+function setCheckoutPayMethod(method) {
+  state.checkoutPayMethod = method === 'cash_pickup' ? 'cash_pickup' : 'online';
+  renderCheckoutModalBody();
+}
+
+function toggleCheckoutOffer(checked) {
+  state.checkoutOfferAccepted = !!checked;
+  const row = document.getElementById('chkOfferRow');
+  if (row) { row.classList.toggle('checked', state.checkoutOfferAccepted); row.classList.remove('invalid'); }
+}
+
+function defaultPickupDateStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+openCheckoutForItems = function(items, fromCart) {
+  state.pendingCheckoutItems = items || [];
+  state.pendingCheckoutFromCart = !!fromCart;
+  state.checkoutEditingProfile = !hasValidCustomerProfile();
+  state.checkoutPayMethod = 'online';
+  state.checkoutOfferAccepted = false;
+  if (!state.checkoutPickupDate) state.checkoutPickupDate = defaultPickupDateStr();
+  if (!state.checkoutPickupTime) state.checkoutPickupTime = '14:00';
+  lastLookedUpPhone = '';
+  renderCheckoutModalBody();
+  document.getElementById('cabaniCheckoutModal')?.classList.add('open');
+};
+
+renderCheckoutModalBody = function() {
+  const l = state.lang || 'ru', cur = t('currency'), items = state.pendingCheckoutItems || [];
+  const totalQty = items.reduce((s, x) => s + Math.max(1, Number(x.qty) || 1), 0);
+  const totalSum = items.reduce((s, x) => s + (Number(x.price) || 0) * Math.max(1, Number(x.qty) || 1), 0);
+  const unit = getMixedUnitLabel(items, l), prof = state.customerProfile;
+  if (!prof.branchId || !SAMARKAND_BRANCHES.some(b => b.id === prof.branchId)) {
+    prof.branchId = SAMARKAND_BRANCHES[0].id; prof.branchName = SAMARKAND_BRANCHES[0].name;
+  }
+  const onlineMode = isOnlinePaymentMode();
+  const showSaved = hasValidCustomerProfile() && !state.checkoutEditingProfile;
+  const isDeliv = (prof.delivery || 'delivery') !== 'pickup';
+  if (isDeliv && state.checkoutPayMethod === 'cash_pickup') state.checkoutPayMethod = 'online';
+  const isCashPickup = onlineMode && !isDeliv && state.checkoutPayMethod === 'cash_pickup';
+
+  const L = {
+    ru: {
+      summary: `Итого: ${totalQty} ${unit} = ${totalSum.toLocaleString('ru-RU')} ${cur}`,
+      savedTitle: 'Ваши сохранённые данные:', editBtn: '✏️ Изменить',
+      nameLbl: 'Имя и фамилия *', namePh: 'Иван Иванов', phoneLbl: 'Телефон *',
+      delivLbl: 'Способ получения', deliv: '🚚 Доставка', pickup: '🏪 Самовывоз (Филиал)',
+      pickBranchLbl: 'Выберите филиал (Самарканд) *', checkMap: '🗺 На карте ↗', gpsBtn: '📍 Моя локация',
+      addrLbl: 'Адрес доставки *', addrPh: 'Район, улица, дом, ориентир...',
+      payMethodLbl: 'Способ оплаты в филиале',
+      payOnlineTitle: '💳 Онлайн оплата', payOnlineSub: 'Карта / QR + чек',
+      payCashTitle: '💵 Наличными в филиале', payCashSub: 'Товар бронируется для вас',
+      pickupWhenLbl: '📅 Когда планируете забрать заказ? *',
+      pickupDateLbl: 'Дата', pickupTimeLbl: 'Время',
+      noteLbl: 'Комментарий к заказу (необязательно)', notePh: 'Например: позвонить перед доставкой или заберу в 12:00',
+      offerPre: 'Я ознакомился и согласен с ', offerLink: 'Публичной офертой',
+      btnTg: '✈️ Подтвердить и отправить',
+      btnOnline: '💳 Подтвердить и перейти к оплате',
+      btnCash: '✅ Забронировать в филиале'
+    },
+    uz: {
+      summary: `Jami: ${totalQty} ${unit} = ${totalSum.toLocaleString('ru-RU')} ${cur}`,
+      savedTitle: 'Saqlangan ma’lumotlaringiz:', editBtn: '✏️ Tahrirlash',
+      nameLbl: 'Ism va familiya *', namePh: 'Ali Valiyev', phoneLbl: 'Telefon raqami *',
+      delivLbl: 'Olish usuli', deliv: '🚚 Yetkazib berish', pickup: '🏪 Filialdan olib ketish',
+      pickBranchLbl: 'Filialni tanlang (Samarqand) *', checkMap: '🗺 Kartadan tekshirish ↗', gpsBtn: '📍 Mening lokatsiyam',
+      addrLbl: 'Yetkazib berish manzili *', addrPh: 'Tuman, ko‘cha, uy, mo‘ljal...',
+      payMethodLbl: 'Filialda to‘lov usuli',
+      payOnlineTitle: '💳 Onlayn to‘lov', payOnlineSub: 'Karta / QR + chek',
+      payCashTitle: '💵 Filialda naqd to‘lash', payCashSub: 'Mahsulot siz uchun bron qilinadi',
+      pickupWhenLbl: '📅 Qachon olib ketishga kelasiz? *',
+      pickupDateLbl: 'Sana', pickupTimeLbl: 'Soat',
+      noteLbl: 'Buyurtma uchun izoh (ixtiyoriy)', notePh: 'Masalan: yetkazishdan oldin qo‘ng‘iroq qiling yoki 12:00 da boraman',
+      offerPre: 'Men ', offerLink: 'Ommaviy oferta', offerPost: ' shartlari bilan tanishdim va roziman',
+      btnTg: '✈️ Tasdiqlash va yuborish',
+      btnOnline: '💳 Tasdiqlash va to‘lovga o‘tish',
+      btnCash: '✅ Filialda bron qilish'
+    },
+    en: {
+      summary: `Total: ${totalQty} ${unit} = ${totalSum.toLocaleString('ru-RU')} ${cur}`,
+      savedTitle: 'Your saved contact details:', editBtn: '✏️ Edit',
+      nameLbl: 'Full Name *', namePh: 'John Doe', phoneLbl: 'Phone Number *',
+      delivLbl: 'Delivery Method', deliv: '🚚 Delivery', pickup: '🏪 Store Pickup',
+      pickBranchLbl: 'Select Store Branch (Samarkand) *', checkMap: '🗺 Check on Map ↗', gpsBtn: '📍 My GPS',
+      addrLbl: 'Delivery Address *', addrPh: 'District, street, house, landmark...',
+      payMethodLbl: 'Branch Payment Method',
+      payOnlineTitle: '💳 Online Payment', payOnlineSub: 'Card / QR + receipt',
+      payCashTitle: '💵 Cash at Branch', payCashSub: 'Items reserved for you',
+      pickupWhenLbl: '📅 When will you pick up? *',
+      pickupDateLbl: 'Date', pickupTimeLbl: 'Time',
+      noteLbl: 'Order Note (optional)', notePh: 'E.g.: call before delivery or pickup at 12:00',
+      offerPre: 'I have read and agree to the ', offerLink: 'Public Offer',
+      btnTg: '✈️ Confirm & Send Order',
+      btnOnline: '💳 Confirm & Proceed to Payment',
+      btnCash: '✅ Reserve for Branch Pickup'
+    }
+  }[l];
+
+  const itemsHtml = items.map(it => {
+    const p = it.product || getSourceProducts().find(x => x.id === it.productId) || (state.allProducts || []).find(x => x.id === it.productId);
+    const title = p ? getLoc(p, 'name') : (it.title || 'CABANI');
+    const img = it.image || (p ? getExactColorPhotoUrl(p, it.colorId, it.colorName) : '');
+    const cleanSz = formatSizeDisplay(it.size, p);
+    const qty = Math.max(1, Number(it.qty) || 1);
+    const lineSum = (Number(it.price) || 0) * qty;
+    return `
+      <div class="chk-item-mini">
+        ${img ? `<img class="chk-item-mini-img" src="${escapeHtml(img)}" alt="" />` : ''}
+        <div class="chk-item-mini-info">
+          <div class="chk-item-mini-title">${escapeHtml(title)}</div>
+          <div class="chk-item-mini-meta">${it.colorName ? `${escapeHtml(it.colorName)} • ` : ''}${cleanSz ? `${cleanSz} • ` : ''}${qty} × ${Number(it.price || 0).toLocaleString('ru-RU')}</div>
+        </div>
+        <div class="chk-item-mini-sum">${lineSum.toLocaleString('ru-RU')} ${cur}</div>
+      </div>`;
+  }).join('');
+
+  const bodyEl = document.getElementById('chkModalBody');
+  if (!bodyEl) return;
+  bodyEl.innerHTML = `
+    <div class="chk-item-breakdown">${itemsHtml}</div>
+    <div style="padding:10px 12px;border-radius:12px;background:var(--bg-surface-alt);font-size:13.5px;font-weight:800;color:var(--accent-gold);">🛍 ${L.summary}</div>
+    ${showSaved ? `
+      <div class="chk-saved-card">
+        <div style="font-size:13px;line-height:1.45;">
+          <div style="font-size:11px;color:var(--text-muted);font-weight:600;">${L.savedTitle}</div>
+          <div><strong>👤 ${escapeHtml(prof.name)}</strong></div>
+          <div>📞 ${escapeHtml(prof.phone)}</div>
+        </div>
+        <button type="button" class="btn-mini" onclick="enableCheckoutProfileEdit()">${L.editBtn}</button>
+      </div>` : `
+      <div class="form-group">
+        <label class="form-label">${L.phoneLbl}</label>
+        <input type="tel" id="chkPhoneInp" class="form-input" value="${escapeHtml(prof.phone || '+998 ')}" placeholder="+998 90 123 45 67" oninput="onCheckoutPhoneInput(this.value)" />
+        <div id="chkLookupStatus" class="chk-lookup-status" style="display:none;"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">${L.nameLbl}</label>
+        <input type="text" id="chkNameInp" class="form-input" value="${escapeHtml(prof.name || '')}" placeholder="${L.namePh}" />
+      </div>`}
+    <div class="form-group">
+      <label class="form-label">${L.delivLbl}</label>
+      <div class="chk-delivery-tabs">
+        <button type="button" class="chk-deliv-btn ${isDeliv ? 'active' : ''}" onclick="setCheckoutDelivery('delivery')">${L.deliv}</button>
+        <button type="button" class="chk-deliv-btn ${!isDeliv ? 'active' : ''}" onclick="setCheckoutDelivery('pickup')">${L.pickup}</button>
+      </div>
+    </div>
+    ${isDeliv ? `
+      <div class="form-group">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+          <label class="form-label">${L.addrLbl}</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="chk-map-btn" onclick="detectGpsLocationForCheckout()">${L.gpsBtn}</button>
+            <button type="button" class="chk-map-btn" onclick="checkTypedAddressOnMap()">${L.checkMap}</button>
+          </div>
+        </div>
+        <input type="text" id="chkAddrInp" class="form-input" value="${escapeHtml(prof.address || '')}" placeholder="${L.addrPh}" />
+      </div>` : `
+      <div class="form-group">
+        <label class="form-label">${L.pickBranchLbl}</label>
+        <div class="chk-branch-list">${SAMARKAND_BRANCHES.map(br => `
+          <div class="chk-branch-card ${prof.branchId === br.id ? 'active' : ''}" onclick="selectCheckoutBranch('${br.id}')">
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;"><span>${prof.branchId === br.id ? '🔘' : '⚪'}</span><span>📍 ${escapeHtml(br.name)}</span></div>
+            <a href="${br.mapUrl}" target="_blank" class="chk-map-btn" onclick="event.stopPropagation();">${L.checkMap}</a>
+          </div>`).join('')}
+        </div>
+      </div>
+      ${onlineMode ? `
+        <div class="form-group">
+          <label class="form-label">${L.payMethodLbl}</label>
+          <div class="chk-pay-choice-grid">
+            <button type="button" class="chk-pay-choice-card ${!isCashPickup ? 'active' : ''}" onclick="setCheckoutPayMethod('online')">
+              <strong>${L.payOnlineTitle}</strong><span>${L.payOnlineSub}</span>
+            </button>
+            <button type="button" class="chk-pay-choice-card ${isCashPickup ? 'active' : ''}" onclick="setCheckoutPayMethod('cash_pickup')">
+              <strong>${L.payCashTitle}</strong><span>${L.payCashSub}</span>
+            </button>
+          </div>
+        </div>
+        ${isCashPickup ? `
+          <div class="chk-pickup-dt-box">
+            <strong style="font-size:12.5px;">${L.pickupWhenLbl}</strong>
+            <div class="two-col">
+              <div class="form-group"><label class="form-label">${L.pickupDateLbl}</label><input type="date" id="chkPickupDateInp" class="form-input" min="${defaultPickupDateStr()}" value="${escapeHtml(state.checkoutPickupDate || defaultPickupDateStr())}" onchange="state.checkoutPickupDate=this.value" /></div>
+              <div class="form-group"><label class="form-label">${L.pickupTimeLbl}</label><input type="time" id="chkPickupTimeInp" class="form-input" value="${escapeHtml(state.checkoutPickupTime || '14:00')}" onchange="state.checkoutPickupTime=this.value" /></div>
+            </div>
+          </div>` : ''}
+      ` : ''}`}
+    <div class="form-group">
+      <label class="form-label">${L.noteLbl}</label>
+      <input type="text" id="chkNoteInp" class="form-input" placeholder="${L.notePh}" />
+    </div>
+    <label id="chkOfferRow" class="chk-offer-row ${state.checkoutOfferAccepted ? 'checked' : ''}">
+      <input type="checkbox" id="chkOfferCheckbox" ${state.checkoutOfferAccepted ? 'checked' : ''} onchange="toggleCheckoutOffer(this.checked)" />
+      <span>${L.offerPre}<a href="#" class="chk-offer-link" onclick="openPublicOfferModal(event)">${L.offerLink}</a>${L.offerPost || ''}</span>
+    </label>
+    <div id="chkErrMsg" style="color:var(--danger);font-size:12.5px;font-weight:700;display:none;"></div>`;
+
+  const subBtn = document.getElementById('chkSubmitBtn');
+  if (subBtn) {
+    subBtn.classList.toggle('online-mode', onlineMode);
+    subBtn.textContent = !onlineMode ? L.btnTg : (isCashPickup ? L.btnCash : L.btnOnline);
+  }
+};
+
+finalizeCheckoutOrder = async function() {
+  const l = state.lang || 'ru', prof = { ...state.customerProfile };
+  const nameInp = document.getElementById('chkNameInp'), phoneInp = document.getElementById('chkPhoneInp');
+  const addrInp = document.getElementById('chkAddrInp'), noteInp = document.getElementById('chkNoteInp');
+  if (nameInp) prof.name = nameInp.value.trim();
+  if (phoneInp) prof.phone = phoneInp.value.trim();
+  if (addrInp) prof.address = addrInp.value.trim();
+  const custNote = noteInp ? noteInp.value.trim() : '';
+
+  const onlineMode = isOnlinePaymentMode();
+  const isDeliv = (prof.delivery || 'delivery') !== 'pickup';
+  const br = SAMARKAND_BRANCHES.find(b => b.id === prof.branchId) || SAMARKAND_BRANCHES[0];
+  const finalAddr = isDeliv ? prof.address : `Филиал: ${br.name}`;
+  const delivRu = isDeliv ? 'Доставка' : `Самовывоз (${br.name})`;
+  const payMethod = !onlineMode ? 'telegram' : (!isDeliv && state.checkoutPayMethod === 'cash_pickup' ? 'cash_pickup' : 'online');
+  const errEl = document.getElementById('chkErrMsg');
+
+  if (!prof.name || (prof.phone || '').replace(/\D/g, '').length < 9) {
+    if (errEl) { errEl.style.display = 'block'; errEl.textContent = cMsg('Введите имя, фамилию и телефон (+998...)!', 'Ism familiya va telefon raqamini (+998...) kiriting!', 'Enter full name and phone (+998...)!'); }
+    return;
+  }
+  if (isDeliv && !prof.address) {
+    if (errEl) { errEl.style.display = 'block'; errEl.textContent = cMsg('Укажите адрес доставки!', 'Yetkazib berish manzilini kiriting!', 'Enter delivery address!'); }
+    return;
+  }
+
+  let pickupAtStr = '';
+  if (payMethod === 'cash_pickup') {
+    const pDate = (document.getElementById('chkPickupDateInp')?.value || state.checkoutPickupDate || '').trim();
+    const pTime = (document.getElementById('chkPickupTimeInp')?.value || state.checkoutPickupTime || '').trim();
+    if (!pDate || !pTime) {
+      if (errEl) { errEl.style.display = 'block'; errEl.textContent = cMsg('Укажите дату и время самовывоза!', 'Olib ketish sanasi va vaqtini tanlang!', 'Select pickup date and time!'); }
+      return;
+    }
+    const todayStr = defaultPickupDateStr();
+    const selDt = new Date(`${pDate}T${pTime}:00`);
+    if (pDate < todayStr || isNaN(selDt.getTime()) || selDt.getTime() < Date.now() - 5 * 60000) {
+      if (errEl) {
+        errEl.style.display = 'block';
+        errEl.textContent = cMsg(
+          'Нельзя выбрать прошедшую дату или время! Укажите актуальное время.',
+          'O‘tgan sana yoki vaqtni tanlab bo‘lmaydi! Hozirgi yoki kelajakdagi vaqtni tanlang.',
+          'Past date or time is not allowed! Please choose a current or future time.'
+        );
+      }
+      return;
+    }
+    pickupAtStr = `${pDate} ${pTime}`;
+  }
+
+  const offerOk = !!document.getElementById('chkOfferCheckbox')?.checked || state.checkoutOfferAccepted;
+  if (!offerOk) {
+    document.getElementById('chkOfferRow')?.classList.add('invalid');
+    if (errEl) { errEl.style.display = 'block'; errEl.textContent = cMsg('Пожалуйста, ознакомьтесь и согласитесь с Публичной офертой!', 'Davom etish uchun Ommaviy oferta bilan tanishib rozilik belgisini qo‘ying!', 'Please read and accept the Public Offer to continue!'); }
+    return;
+  }
+  if (errEl) errEl.style.display = 'none';
+
+  saveCustomerProfile(prof);
+  const items = state.pendingCheckoutItems || [], fromCart = state.pendingCheckoutFromCart;
+  if (!items.length) return;
+  const isDemo = items.every(it => String(it.productId).startsWith('demo-'));
+  const btn = document.getElementById('chkSubmitBtn'); if (btn) btn.disabled = true;
+
+  try {
+    syncVariantsFromProductsJson();
+    const orderRows = items.filter(it => !String(it.productId).startsWith('demo-')).map(it => {
+      const p = it.product || getSourceProducts().find(x => x.id === it.productId) || (state.allProducts || []).find(x => x.id === it.productId);
+      const ruTitle = p ? (p.name_ru || p.name_uz || p.name_en || 'CABANI') : 'CABANI';
+      const ruColor = getRussianColorName(p, it.colorId, it.colorName);
+      const unsized = p ? isUnsizedAccessory(p) : isNoSizeToken(it.size);
+      const vars = getVariantsFor(it.productId, it.colorId);
+      const mv = unsized ? (vars.find(v => isNoSizeToken(v.size)) || vars[0] || null) : (vars.find(v => String(v.size) === String(it.size)) || null);
+      const szTok = unsized ? ONE_SIZE_TOKEN : String(it.size || '');
+      return {
+        product_id: String(it.productId || ''), product_name: ruTitle, article: it.article || p?.article || '',
+        selected_size: ruColor ? `${szTok} | ${ruColor}` : szTok, color_id: String(it.colorId || ''),
+        variant_id: String(mv?.id || ''), color_name: ruColor || '', qty: Math.max(1, Number(it.qty) || 1),
+        price: Number(it.price) || 0, source: 'online', device_id: getCustomerCanonicalThreadId(),
+        customer_name: prof.name, customer_phone: prof.phone, customer_address: finalAddr,
+        delivery_method: isDeliv ? 'delivery' : 'pickup', customer_note: custNote || '',
+        payment_method: payMethod, branch_id: !isDeliv ? br.id : '', branch_name: !isDeliv ? br.name : '',
+        pickup_at: pickupAtStr, offer_accepted: true
+      };
+    });
+
+    let createdCode = 'CB-DEMO';
+    let createdIds = [];
+    let serverVerifiedSum = null;
+    if (!isDemo) {
+      let rpcRes = await db.rpc('create_cabani_order_v5', { p_orders: orderRows });
+      if (rpcRes.error && /create_cabani_order_v5/i.test(rpcRes.error.message || '')) {
+        rpcRes = await db.rpc('create_customer_order', { p_orders: orderRows });
+      }
+      if (rpcRes.error || !rpcRes.data?.ok) {
+        if (rpcRes.data?.code === 'INSUFFICIENT_STOCK') {
+          const av = Number(rpcRes.data.available) || 0;
+          const szInfo = rpcRes.data.size && !isNoSizeToken(rpcRes.data.size) ? ` (${rpcRes.data.size})` : '';
+          if (errEl) {
+            errEl.style.display = 'block';
+            errEl.textContent = cMsg(
+              `❌ Извините, по товару «${rpcRes.data.product_name || ''}${szInfo}» осталось ${av} шт. Закажите пока ${av} или свяжитесь с админом.`,
+              `❌ Kechirasiz, «${rpcRes.data.product_name || ''}${szInfo}» bo‘yicha omborda ${av} ta qolgan. Hozircha ${av} ta oling yoki admin bilan bog‘laning.`,
+              `❌ Sorry, only ${av} left for "${rpcRes.data.product_name || ''}${szInfo}". Please adjust qty or contact admin.`
+            );
+          }
+          fetchStorefrontData().then(() => renderProducts());
+          return;
+        }
+        if (rpcRes.data?.code === 'PAST_DATE') {
+          if (errEl) {
+            errEl.style.display = 'block';
+            errEl.textContent = cMsg('❌ Нельзя выбрать прошедшую дату самовывоза!', '❌ O‘tgan sanaga bron qilib bo‘lmaydi!', '❌ Pickup date cannot be in the past!');
+          }
+          return;
+        }
+        if (rpcRes.data?.code === 'PRODUCT_UNAVAILABLE') {
+          if (errEl) {
+            errEl.style.display = 'block';
+            errEl.textContent = cMsg('❌ Один из товаров больше недоступен. Обновите страницу.', '❌ Mahsulotlardan biri hozir mavjud emas. Sahifani yangilang.', '❌ One of the items is no longer available.');
+          }
+          return;
+        }
+        if (errEl) { errEl.style.display = 'block'; errEl.textContent = `❌ ${rpcRes.error?.message || rpcRes.data?.error || 'DB error'}`; }
+        return;
+      }
+      createdCode = rpcRes.data.order_code || 'CB-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+      createdIds = rpcRes.data.ids || [];
+      if (rpcRes.data.total_sum != null && !isNaN(Number(rpcRes.data.total_sum))) {
+        serverVerifiedSum = Number(rpcRes.data.total_sum);
+      }
+    }
+
+    // Clear ordered items from cart if checked out from cart
+    if (fromCart) {
+      const orderedKeys = new Set(items.map(x => x.key).filter(Boolean));
+      state.cart = (state.cart || []).filter(c => !orderedKeys.has(c.key));
+      persistCartAndSaved90d();
+      renderProducts();
+    }
+
+    // Build order object for Step 2 / Success / Bot
+    const totalQty = items.reduce((s, x) => s + Math.max(1, Number(x.qty) || 1), 0);
+    const totalSum = serverVerifiedSum !== null ? serverVerifiedSum : items.reduce((s, x) => s + (Number(x.price) || 0) * Math.max(1, Number(x.qty) || 1), 0);
+    const orderSummary = {
+      order_code: createdCode,
+      ids: createdIds,
+      payment_method: payMethod,
+      items: items.map(it => {
+        const p = it.product || getSourceProducts().find(x => x.id === it.productId) || (state.allProducts || []).find(x => x.id === it.productId);
+        return {
+          productId: it.productId,
+          title: p ? getLoc(p, 'name') : (it.title || 'CABANI'),
+          title_ru: p ? (p.name_ru || p.name_uz || 'CABANI') : (it.title || 'CABANI'),
+          article: it.article || p?.article || '',
+          colorName: it.colorName || '',
+          size: formatSizeDisplay(it.size, p),
+          qty: Math.max(1, Number(it.qty) || 1),
+          price: Number(it.price) || 0,
+          image: it.image || (p ? getExactColorPhotoUrl(p, it.colorId, it.colorName) : '')
+        };
+      }),
+      totalQty, totalSum,
+      customer_name: prof.name, customer_phone: prof.phone,
+      customer_address: finalAddr, delivery_method: isDeliv ? 'delivery' : 'pickup',
+      branch_name: !isDeliv ? br.name : '', pickup_at: pickupAtStr, customer_note: custNote
+    };
+
+    closeCheckoutModal();
+    if (fromCart) closeCabaniCartModal();
+
+    // Refresh stock & My Orders badge in background
+    fetchStorefrontData().then(() => { renderProducts(); if (state.activeDetailProduct) renderProductDetailContent(); });
+    loadMyOrdersFromDb(true);
+
+    // BRANCH 1: ONLINE PAYMENT -> Open Step 2 Payment Modal (NO Telegram!)
+    if (payMethod === 'online') {
+      openPaymentModalForOrder(orderSummary);
+      return;
+    }
+
+    // BRANCH 2: CASH PICKUP AT BRANCH -> Reserve confirmed, notify admin bot, open Success Modal (NO Telegram redirect!)
+    if (payMethod === 'cash_pickup') {
+      if (!isDemo) {
+        const botHtml = `💵 <b>Бронь в филиале (Наличные): ${escapeHtml(createdCode)}</b>\n👤 ${escapeHtml(prof.name)} (${escapeHtml(prof.phone)})\n📍 ${escapeHtml(br.name)}\n📅 Ожидается: <b>${escapeHtml(pickupAtStr)}</b>\n🛍 ${orderSummary.items.map(i => `${escapeHtml(i.title_ru)}${i.size ? ' (' + escapeHtml(i.size) + ')' : ''} ×${i.qty}`).join(', ')}\n💰 Сумма: <b>${totalSum.toLocaleString('ru-RU')} сум</b>${custNote ? `\n📝 ${escapeHtml(custNote)}` : ''}`;
+        db.rpc('send_telegram_order', { p_text: botHtml }).then(() => {}, () => {});
+      }
+      openOrderSuccessModal(orderSummary, 'cash_pickup');
+      return;
+    }
+
+    // BRANCH 3: TELEGRAM PRIORITY MODE (classic flow preserved!)
+    const groupMap = new Map();
+    let grandQty = 0, grandSum = 0;
+    items.forEach(it => {
+      const p = it.product || getSourceProducts().find(x => x.id === it.productId) || (state.allProducts || []).find(x => x.id === it.productId);
+      const ruTitle = p ? (p.name_ru || p.name_uz || p.name_en || 'CABANI SHOES') : 'CABANI SHOES';
+      const ruColor = getRussianColorName(p, it.colorId, it.colorName);
+      const photoUrl = getExactColorPhotoUrl(p, it.colorId, it.colorName) || it.image || '';
+      const unitPrice = Number(it.price) || 0, qty = Math.max(1, Number(it.qty) || 1);
+      const unsized = p ? isUnsizedAccessory(p) : isNoSizeToken(it.size), ruUnit = getUnitLabel(p || it.productType, 'ru');
+      const gk = `${it.productId}__${(it.colorId || ruColor || 'def').toLowerCase()}`;
+      if (!groupMap.has(gk)) groupMap.set(gk, { ruTitle, article: it.article || p?.article || '', ruColor, photoUrl, unitPrice, isUnsized: unsized, ruUnit, sizes: {}, groupQty: 0, groupSum: 0 });
+      const g = groupMap.get(gk);
+      if (!unsized) g.sizes[String(it.size)] = (g.sizes[String(it.size)] || 0) + qty;
+      g.groupQty += qty; g.groupSum += unitPrice * qty; grandQty += qty; grandSum += unitPrice * qty;
+    });
+
+    const groups = Array.from(groupMap.values()).map((g, idx) => ({
+      ...g, index: idx + 1,
+      specLine: g.isUnsized ? `Кол-во: ${g.groupQty} ${g.ruUnit}` : `Разм: ${Object.entries(g.sizes).sort((a, b) => Number(a[0]) - Number(b[0])).map(([s, q]) => `${s} (${q}x)`).join(', ')}`
+    }));
+
+    const clientLang = l === 'uz' ? "O'zbekcha (UZ)" : l === 'en' ? 'English (EN)' : 'Русский (RU)';
+    const footer = [
+      `Код заказа: ${createdCode}`, `Язык клиента: ${clientLang}`, `Клиент: ${prof.name}`, `Тел: ${prof.phone}`,
+      `Получение: ${delivRu}`, `Адрес: ${finalAddr}`, custNote ? `Комментарий: ${custNote}` : '',
+      `ИТОГО К ОПЛАТЕ: ${grandQty} ${getMixedUnitLabel(items, 'ru')} = ${grandSum.toLocaleString('ru-RU')} сум`
+    ].filter(Boolean).join('\n');
+
+    if (!isDemo) {
+      const botHtml = `<b>Заказ CABANI SHOES (${escapeHtml(createdCode)}):</b>\n\n` + groups.map(g => `<b>${g.index}) ${escapeHtml(g.ruTitle)}</b>${g.article ? ` (${escapeHtml(g.article)})` : ''}\n${g.ruColor ? `Цвет: <b>${escapeHtml(g.ruColor)}</b>\n` : ''}<b>${escapeHtml(g.specLine)}</b>\nЦена: ${g.unitPrice.toLocaleString('ru-RU')} x ${g.groupQty} = <b>${g.groupSum.toLocaleString('ru-RU')} сум</b>`).join('\n\n') + `\n\n` + escapeHtml(footer);
+      db.rpc('send_telegram_order_album', { p_photos: groups.map(g => g.photoUrl).filter(Boolean), p_caption: botHtml }).then(() => {}, () => {});
+    }
+
+    const buildMsg = (maxL) => `Заказ CABANI SHOES (${createdCode}):\n\n` + groups.map(g => [
+      `${g.index}) ${maxL && g.ruTitle.length > maxL ? g.ruTitle.slice(0, maxL) + '..' : g.ruTitle}${g.article ? ` (${g.article})` : ''}`,
+      g.photoUrl ? `Фото: ${g.photoUrl}` : '', g.ruColor ? `Цвет: ${g.ruColor}` : '', g.specLine,
+      `Цена: ${g.unitPrice.toLocaleString('ru-RU')} x ${g.groupQty} = ${g.groupSum.toLocaleString('ru-RU')} сум`
+    ].filter(Boolean).join('\n')).join('\n\n') + `\n\n${footer}`;
+
+    let msg = buildMsg(40);
+    if (encodeURIComponent(msg).length > 1880) msg = buildMsg(18);
+    showToast(cMsg('✅ Заказ сохранён! Открываем Telegram...', '✅ Buyurtma saqlandi! Telegram ochilmoqda...', '✅ Order saved! Opening Telegram...'));
+    const tgUrl = `https://t.me/${(state.settings.admin_telegram || 'cabanishoesuz').replace(/^@+/, '').trim() || 'cabanishoesuz'}?text=${encodeURIComponent(msg)}`;
+    const w = window.open(tgUrl, '_blank'); if (!w) window.location.href = tgUrl;
+  } finally { if (btn) btn.disabled = false; }
+};
+
+// ================= STEP 2: ONLINE PAYMENT & RECEIPT UPLOAD MODAL =================
+function openPaymentModalForOrder(orderSummary) {
+  state.activePaymentOrder = orderSummary;
+  state.pendingReceiptFile = null;
+  renderPaymentModalBody();
+  syncPaymentModeUI();
+  document.getElementById('overlay')?.classList.add('open');
+  document.getElementById('cabaniPaymentModal')?.classList.add('open');
+}
+
+function closePaymentModal() {
+  document.getElementById('cabaniPaymentModal')?.classList.remove('open');
+  if (!document.getElementById('productDetailModal')?.classList.contains('open')) {
+    document.getElementById('overlay')?.classList.remove('open');
+  }
+}
+
+function renderPaymentModalBody() {
+  const ord = state.activePaymentOrder;
+  const body = document.getElementById('payModalBody');
+  if (!ord || !body) return;
+  const cur = t('currency');
+  const cardNum = (state.settings?.payment_card_number || '').trim();
+  const cardNote = (state.settings?.payment_card_note || '').trim();
+  const qrUrl = (state.settings?.payment_qr_url || '').trim();
+  const qrMime = (state.settings?.payment_qr_mime || '').trim();
+  const isQrPdf = qrMime.includes('pdf') || /\.pdf(\?|$)/i.test(qrUrl);
+
+  const itemsHtml = (ord.items || []).map(it => {
+    const lineSum = (Number(it.price) || 0) * Math.max(1, Number(it.qty) || 1);
+    return `<div class="pay-sum-row"><span>${escapeHtml(it.title)}${it.colorName ? ` (${escapeHtml(it.colorName)})` : ''}${it.size ? `, ${escapeHtml(it.size)}` : ''} × ${it.qty}</span><strong>${lineSum.toLocaleString('ru-RU')} ${cur}</strong></div>`;
+  }).join('');
+
+  body.innerHTML = `
+    <div class="pay-order-code-box">
+      <div>
+        <div style="font-size:11px;color:var(--text-muted);font-weight:600;">${cMsg('Код вашего заказа', 'Buyurtma kodingiz', 'Your Order Code')}</div>
+        <div class="pay-code-badge">${escapeHtml(ord.order_code)}</div>
+      </div>
+      <button type="button" class="pay-copy-btn" onclick="copyToClipboardText('${escapeHtml(ord.order_code)}')">📋 ${cMsg('Копировать', 'Nusxalash', 'Copy')}</button>
+    </div>
+
+    ${ord.admin_note ? `<div class="pay-admin-comment-box"><strong>💬 ${cMsg('Сообщение администратора:', 'Admin izohi:', 'Admin note:')}</strong> ${escapeHtml(ord.admin_note)}</div>` : ''}
+
+    <div class="pay-summary-card">
+      ${itemsHtml}
+      <div class="pay-sum-total">
+        <span>${cMsg('К оплате:', 'To‘lov summasi:', 'Amount due:')}</span>
+        <span>${Number(ord.totalSum || 0).toLocaleString('ru-RU')} ${cur}</span>
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" class="btn-mini" onclick="copyToClipboardText('${Number(ord.totalSum || 0)}')">📋 ${cMsg('Копировать сумму', 'Summani nusxalash', 'Copy amount')}</button>
+      </div>
+    </div>
+
+    ${cardNum ? `
+      <div class="pay-card-box">
+        <div class="pay-card-top">
+          <span>💳 ${cMsg('Реквизиты для перевода', 'To‘lov rekvizitlari', 'Payment Details')}</span>
+          <button type="button" class="pay-copy-btn" onclick="copyToClipboardText('${escapeHtml(cardNum)}')">📋 ${cMsg('Копировать', 'Nusxalash', 'Copy')}</button>
+        </div>
+        <div class="pay-card-number">${escapeHtml(cardNum)}</div>
+        ${cardNote ? `<div class="pay-card-note">ℹ️ ${escapeHtml(cardNote)}</div>` : ''}
+      </div>` : ''}
+
+    ${qrUrl ? `
+      <div class="pay-qr-box">
+        <strong style="font-size:13px;">📲 ${cMsg('Оплата по QR-коду', 'QR-kod orqali to‘lov', 'Pay via QR Code')}</strong>
+        ${isQrPdf
+          ? `<a href="${escapeHtml(qrUrl)}" target="_blank" rel="noopener" class="pay-qr-pdf">📄 ${cMsg('Открыть QR (PDF)', 'QR-kodni ochish (PDF)', 'Open QR (PDF)')} ↗</a>`
+          : `<img src="${escapeHtml(qrUrl)}" class="pay-qr-img" alt="QR" onclick="openLightbox(['${escapeHtml(qrUrl)}'], 0)" />`}
+        <a href="${escapeHtml(qrUrl)}" download target="_blank" rel="noopener" class="btn-mini gold">⬇️ ${cMsg('Скачать QR-код', 'QR-kodni yuklab olish', 'Download QR Code')}</a>
+      </div>` : ''}
+
+    ${!cardNum && !qrUrl ? `<div class="pay-admin-comment-box">${cMsg('Реквизиты ещё не настроены. Свяжитесь с администратором ниже.', 'To‘lov rekvizitlari hali kiritilmagan. Pastdan admin bilan bog‘laning.', 'Payment details not configured yet. Contact admin below.')}</div>` : ''}
+
+    <div class="form-group">
+      <label class="form-label">📷 ${cMsg('Оплатил — загрузить чек (фото или PDF) *', 'To‘ladim — chek yuklash (rasm yoki PDF) *', 'Paid — Upload Receipt (image or PDF) *')}</label>
+      <div class="pay-receipt-zone" onclick="document.getElementById('payReceiptFileInput').click()">
+        <div id="payReceiptDropText" style="font-size:13.5px;font-weight:700;">📤 ${cMsg('Нажмите, чтобы выбрать чек', 'Chekni tanlash uchun bosing', 'Tap to upload receipt')}</div>
+        <div class="form-hint">${cMsg('PNG, JPG, WebP или PDF', 'PNG, JPG, WebP yoki PDF', 'PNG, JPG, WebP or PDF')}</div>
+        <input type="file" id="payReceiptFileInput" accept="image/*,application/pdf,.pdf" style="display:none;" onchange="handleReceiptFileSelected(this.files[0])" />
+      </div>
+      <div id="payReceiptPreviewWrap" style="display:none;"></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">📝 ${cMsg('Ваше пожелание админу (необязательно)', 'Adminga talabingiz / izoh (ixtiyoriy)', 'Your note to admin (optional)')}</label>
+      <input type="text" id="payExtraNoteInp" class="form-input" placeholder="${cMsg('Например: заберу сегодня в 12:00 или доставьте аккуратно', 'Masalan: bugun 12:00 da olib ketaman yoki ziyon yetkazmay chiqaring', 'E.g.: will pick up at 12:00 today')}" />
+    </div>
+    <div id="payErrMsg" style="color:var(--danger);font-size:12.5px;font-weight:700;display:none;"></div>`;
+}
+
+function handleReceiptFileSelected(file) {
+  if (!file) return;
+  state.pendingReceiptFile = file;
+  const wrap = document.getElementById('payReceiptPreviewWrap');
+  const txt = document.getElementById('payReceiptDropText');
+  if (txt) txt.textContent = `✅ ${file.name}`;
+  if (!wrap) return;
+  wrap.style.display = 'block';
+  if (file.type && file.type.startsWith('image/')) {
+    const url = URL.createObjectURL(file);
+    wrap.innerHTML = `<div class="pay-receipt-preview"><img src="${url}" alt="Receipt" /><div style="flex:1;min-width:0;"><div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(file.name)}</div><div class="form-hint">${(file.size / 1024).toFixed(0)} KB</div></div></div>`;
+  } else {
+    wrap.innerHTML = `<div class="pay-receipt-preview"><div style="font-size:26px;">📄</div><div style="flex:1;min-width:0;"><div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(file.name)}</div><div class="form-hint">${(file.size / 1024).toFixed(0)} KB</div></div></div>`;
+  }
+}
+
+async function submitPaymentReceipt() {
+  const ord = state.activePaymentOrder;
+  const errEl = document.getElementById('payErrMsg');
+  if (!ord) return;
+  if (!state.pendingReceiptFile) {
+    if (errEl) { errEl.style.display = 'block'; errEl.textContent = cMsg('Пожалуйста, сначала загрузите чек оплаты!', 'Iltimos, avval to‘lov chekini yuklang!', 'Please upload your payment receipt first!'); }
+    return;
+  }
+  if (errEl) errEl.style.display = 'none';
+  const btn = document.getElementById('paySubmitReceiptBtn');
+  if (btn) btn.disabled = true;
+
+  try {
+    const file = state.pendingReceiptFile;
+    const isImg = file.type && file.type.startsWith('image/');
+    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+    const uploadBlob = isImg ? await compressImageFile(file) : file;
+    const ext = isImg ? 'webp' : (isPdf ? 'pdf' : (file.name.split('.').pop() || 'bin'));
+    const mime = isImg ? 'image/webp' : (file.type || 'application/pdf');
+    const path = `receipts/${ord.order_code}_${Date.now()}.${ext}`;
+
+    showToast(cMsg('⏳ Загрузка чека...', '⏳ Chek yuklanmoqda...', '⏳ Uploading receipt...'));
+    const { error: upErr } = await db.storage.from(STORAGE_BUCKET).upload(path, uploadBlob, { contentType: mime });
+    if (upErr) throw upErr;
+    const receiptUrl = db.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
+    const extraNote = (document.getElementById('payExtraNoteInp')?.value || '').trim();
+
+    const { data, error } = await db.rpc('submit_order_receipt_v5', {
+      p_order_code: ord.order_code,
+      p_device_id: getCustomerCanonicalThreadId(),
+      p_phone: ord.customer_phone || state.customerProfile?.phone || '',
+      p_receipt_url: receiptUrl,
+      p_receipt_mime: mime,
+      p_customer_note: extraNote
+    });
+    if (error || !data?.ok) throw new Error(error?.message || data?.error || 'Receipt save failed');
+
+    // Notify admin Telegram bot (silent background)
+    const botHtml = `🧾 <b>Чек загружен: ${escapeHtml(ord.order_code)}</b>\n👤 ${escapeHtml(ord.customer_name || '')} (${escapeHtml(ord.customer_phone || '')})\n💰 Сумма: <b>${Number(ord.totalSum || 0).toLocaleString('ru-RU')} сум</b>${extraNote ? `\n📝 ${escapeHtml(extraNote)}` : ''}\n🔗 Чек: ${escapeHtml(receiptUrl)}`;
+    db.rpc('send_telegram_order', { p_text: botHtml }).then(() => {}, () => {});
+
+    state.pendingReceiptFile = null;
+    closePaymentModal();
+    loadMyOrdersFromDb(true);
+    openOrderSuccessModal({ ...ord, receipt_url: receiptUrl, extra_note: extraNote }, 'receipt_uploaded');
+  } catch (err) {
+    if (errEl) { errEl.style.display = 'block'; errEl.textContent = '❌ ' + (err.message || err); }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function openChatAboutOrder(orderCode, summaryText) {
+  const msgText = cMsg(
+    `Здравствуйте! Вопрос по заказу ${orderCode}.${summaryText ? ' ' + summaryText : ''}`,
+    `Assalomu alaykum! ${orderCode} raqamli buyurtma bo‘yicha savolim bor.${summaryText ? ' ' + summaryText : ''}`,
+    `Hello! I have a question regarding order ${orderCode}.${summaryText ? ' ' + summaryText : ''}`
+  );
+  openCustomerChatModal(null).then(async () => {
+    if (hasValidCustomerProfile()) {
+      const inp = document.getElementById('custChatInput');
+      if (inp && !inp.value.trim()) inp.value = msgText;
+      inp?.focus();
+    }
+  });
+}
+
+function openChatFromPaymentModal() {
+  const code = state.activePaymentOrder?.order_code || '';
+  closePaymentModal();
+  openChatAboutOrder(code, cMsg('(Проблема с оплатой)', '(To‘lov bo‘yicha yordam kerak)', '(Payment issue)'));
+}
+
+// ================= ORDER SUCCESS MODAL =================
+function openOrderSuccessModal(ord, kind) {
+  state.lastSuccessOrder = ord;
+  const titleEl = document.getElementById('ordSuccTitle');
+  const bodyEl = document.getElementById('ordSuccBody');
+  if (!titleEl || !bodyEl) return;
+
+  if (kind === 'cash_pickup') {
+    titleEl.textContent = cMsg('✅ Бронь в филиале оформлена!', '✅ Filialda bron qilindi!', '✅ Branch Reservation Confirmed!');
+    bodyEl.innerHTML = `
+      <div class="ord-succ-hero">
+        <div style="font-size:38px;">🏪</div>
+        <div class="ord-succ-code">${escapeHtml(ord.order_code)} <button type="button" class="btn-mini" onclick="copyToClipboardText('${escapeHtml(ord.order_code)}')">📋</button></div>
+        <p class="form-hint">${cMsg('Сохраните этот код. Товар забронирован для вас.', 'Ushbu kodni saqlab qo‘ying. Mahsulot siz uchun bron qilindi.', 'Save this code. Items are reserved for you.')}</p>
+      </div>
+      <div class="ord-succ-details">
+        <div>📍 <strong>${escapeHtml(ord.branch_name || '')}</strong></div>
+        <div>📅 <strong>${escapeHtml(ord.pickup_at || '')}</strong></div>
+        <div>💰 <strong>${Number(ord.totalSum || 0).toLocaleString('ru-RU')} ${t('currency')}</strong> (${cMsg('наличными в филиале', 'filialda naqd', 'cash at branch')})</div>
+      </div>`;
+  } else {
+    titleEl.textContent = cMsg('✅ Чек отправлен на проверку!', '✅ Chek tekshiruvga yuborildi!', '✅ Receipt Sent for Review!');
+    bodyEl.innerHTML = `
+      <div class="ord-succ-hero">
+        <div style="font-size:38px;">🧾</div>
+        <div class="ord-succ-code">${escapeHtml(ord.order_code)} <button type="button" class="btn-mini" onclick="copyToClipboardText('${escapeHtml(ord.order_code)}')">📋</button></div>
+        <p class="form-hint">${cMsg('Администратор проверит чек и обновит статус в разделе «Мои заказы».', 'Admin chekni tekshirib «Buyurtmalarim» bo‘limida holatni yangilaydi.', 'Admin will verify your receipt and update status in "My Orders".')}</p>
+      </div>
+      <div class="ord-succ-details">
+        <div>💰 <strong>${Number(ord.totalSum || 0).toLocaleString('ru-RU')} ${t('currency')}</strong></div>
+        <div>👤 ${escapeHtml(ord.customer_name || '')} • ${escapeHtml(ord.customer_phone || '')}</div>
+        <div>📞 <a href="${getSupportPhoneTel()}" style="color:var(--accent-gold);font-weight:700;">${escapeHtml(getSupportPhoneRaw())}</a></div>
+      </div>`;
+  }
+  document.getElementById('overlay')?.classList.add('open');
+  document.getElementById('cabaniOrderSuccessModal')?.classList.add('open');
+}
+
+function closeOrderSuccessModal() {
+  document.getElementById('cabaniOrderSuccessModal')?.classList.remove('open');
+  if (!document.getElementById('productDetailModal')?.classList.contains('open')) {
+    document.getElementById('overlay')?.classList.remove('open');
+  }
+}
+
+function openChatFromSuccessModal() {
+  const code = state.lastSuccessOrder?.order_code || '';
+  closeOrderSuccessModal();
+  openChatAboutOrder(code, '');
+}
+
+// ================= MY ORDERS MODAL (HISTORY, STATUS, CONTINUATION & RECOVERY) =================
+function updateMyOrdersBadge() {
+  const rows = state.myOrders || [];
+  const activeCodes = new Set(rows.filter(r => !['delivered', 'cancelled'].includes(r.status)).map(r => r.order_code || r.id));
+  const cnt = activeCodes.size;
+  const badge = document.getElementById('ordersHeaderBadge');
+  if (badge) { badge.textContent = cnt; badge.classList.toggle('show', cnt > 0); }
+  const sb = document.getElementById('sidebarOrdersCount');
+  if (sb) sb.textContent = cnt;
+}
+
+async function loadMyOrdersFromDb(silent = false, customQuery = null) {
+  try {
+    const q = (customQuery !== null ? customQuery : (state.myOrdersLookupQuery || '')).trim();
+    const params = { p_device_id: getCustomerCanonicalThreadId(), p_order_code: null, p_phone: null };
+    if (q) {
+      if (/^cb-/i.test(q) || /[a-z]/i.test(q)) params.p_order_code = q.toUpperCase();
+      else params.p_phone = q;
+    }
+    const { data, error } = await db.rpc('get_customer_orders_v5', params);
+    if (!error && Array.isArray(data)) {
+      state.myOrders = data;
+      updateMyOrdersBadge();
+      if (!silent && document.getElementById('cabaniMyOrdersModal')?.classList.contains('open')) {
+        renderMyOrdersModal();
+      }
+    }
+  } catch (_) {}
+}
+
+async function openMyOrdersModal() {
+  closeAllOverlays();
+  document.getElementById('overlay')?.classList.add('open');
+  document.getElementById('cabaniMyOrdersModal')?.classList.add('open');
+  const body = document.getElementById('myOrdersModalBody');
+  if (body) body.innerHTML = `<p class="form-hint" style="text-align:center;padding:24px;">⏳ ${cMsg('Загрузка...', 'Yuklanmoqda...', 'Loading...')}</p>`;
+  await loadMyOrdersFromDb(false);
+  renderMyOrdersModal();
+}
+
+function closeMyOrdersModal() {
+  document.getElementById('cabaniMyOrdersModal')?.classList.remove('open');
+  if (!document.getElementById('productDetailModal')?.classList.contains('open')) {
+    document.getElementById('overlay')?.classList.remove('open');
+  }
+}
+
+function openMyOrdersFromSidebar() { openMyOrdersModal(); }
+
+async function refreshMyOrdersModal() {
+  await loadMyOrdersFromDb(false);
+  renderMyOrdersModal();
+  showToast(cMsg('↻ Обновлено', '↻ Yangilandi', '↻ Refreshed'));
+}
+
+async function lookupMyOrdersByQuery() {
+  const inp = document.getElementById('myOrdersLookupInp');
+  state.myOrdersLookupQuery = (inp?.value || '').trim();
+  await loadMyOrdersFromDb(false, state.myOrdersLookupQuery);
+  renderMyOrdersModal();
+}
+
+function setMyOrdersFilter(flt) {
+  state.myOrdersFilter = flt;
+  renderMyOrdersModal();
+}
+
+function groupOrdersByCode(rows) {
+  const map = new Map();
+  (rows || []).forEach(r => {
+    const code = r.order_code || String(r.id).slice(0, 8).toUpperCase();
+    if (!map.has(code)) map.set(code, { code, rows: [], head: r });
+    map.get(code).rows.push(r);
+  });
+  const rank = { awaiting_payment: 1, new: 2, contacted: 3, sold: 4, shipping: 5, delivered: 6, cancelled: 7 };
+  return Array.from(map.values()).sort((a, b) => {
+    const ra = rank[a.head.status] || 9, rb = rank[b.head.status] || 9;
+    if (ra !== rb) return ra - rb;
+    return new Date(b.head.created_at || 0) - new Date(a.head.created_at || 0);
+  });
+}
+
+function getOrderStatusLabelV5(st, payMethod, payStatus) {
+  if (st === 'awaiting_payment') return cMsg('⏳ Ожидает оплаты', '⏳ To‘lov kutilmoqda', '⏳ Awaiting Payment');
+  if (st === 'new' && payMethod === 'cash_pickup') return cMsg('🏪 Бронь в филиале (Наличные)', '🏪 Filialda bron (Naqd)', '🏪 Branch Reservation (Cash)');
+  if (st === 'new' && payStatus === 'receipt_uploaded') return cMsg('🧾 Чек на проверке', '🧾 Chek tekshirilmoqda', '🧾 Receipt Under Review');
+  if (st === 'new') return cMsg('🟡 Новый / Ожидает', '🟡 Yangi / Kutilmoqda', '🟡 Pending');
+  if (st === 'contacted') return cMsg('🔵 В обработке', '🔵 Ko‘rib chiqilmoqda', '🔵 Processing');
+  if (st === 'sold') return cMsg('✅ Подтверждён', '✅ Tasdiqlandi', '✅ Confirmed');
+  if (st === 'shipping') return cMsg('🚚 В пути', '🚚 Yo‘lda', '🚚 On the Way');
+  if (st === 'delivered') return cMsg('🏁 Доставлен', '🏁 Yetkazib berildi', '🏁 Delivered');
+  if (st === 'cancelled') return cMsg('❌ Отклонён / Отменён', '❌ Rad etildi / Bekor', '❌ Declined / Cancelled');
+  return st;
+}
+
+function renderMyOrdersModal() {
+  const body = document.getElementById('myOrdersModalBody');
+  const strip = document.getElementById('myOrdersFilterStrip');
+  if (!body) return;
+  const cur = t('currency');
+
+  if (strip) {
+    const flts = [
+      { id: 'all', lbl: cMsg('Все', 'Barchasi', 'All') },
+      { id: 'active', lbl: cMsg('⏳ Активные', '⏳ Jarayonda', '⏳ Active') },
+      { id: 'done', lbl: cMsg('✅ Завершённые', '✅ Yakunlangan', '✅ Completed') }
+    ];
+    strip.innerHTML = flts.map(f => `<button type="button" class="my-ord-filter-btn ${state.myOrdersFilter === f.id ? 'active' : ''}" onclick="setMyOrdersFilter('${f.id}')">${f.lbl}</button>`).join('');
+  }
+
+  let groups = groupOrdersByCode(state.myOrders || []);
+  if (state.myOrdersFilter === 'active') groups = groups.filter(g => !['delivered', 'cancelled'].includes(g.head.status));
+  else if (state.myOrdersFilter === 'done') groups = groups.filter(g => ['delivered', 'cancelled'].includes(g.head.status));
+
+  if (!groups.length) {
+    body.innerHTML = `<div style="text-align:center;padding:30px 14px;color:var(--text-muted);">
+      <div style="font-size:34px;margin-bottom:8px;">📦</div>
+      <div>${cMsg('Заказов пока нет. Если вы очищали кэш, введите код заказа (CB-XXXXX) или номер телефона выше.', 'Hozircha buyurtmalar yo‘q. Kesh tozalangan bo‘lsa, yuqorida buyurtma kodi (CB-XXXXX) yoki telefon raqamingizni kiriting.', 'No orders yet. If cache was cleared, enter your order code (CB-XXXXX) or phone above.')}</div>
+    </div>`;
+    return;
+  }
+
+  body.innerHTML = groups.map(g => {
+    const h = g.head, st = h.status || 'new';
+    const pm = h.payment_method || 'telegram';
+    const totalSum = g.rows.reduce((s, r) => s + (Number(r.price) || 0) * Math.max(1, Number(r.qty) || 1), 0);
+    const totalQty = g.rows.reduce((s, r) => s + Math.max(1, Number(r.qty) || 1), 0);
+    const cardCls = st === 'awaiting_payment' ? 'is-awaiting' : (st === 'cancelled' ? 'is-cancelled' : (st === 'delivered' || st === 'sold' ? 'is-done' : 'is-active'));
+    const pmLbl = pm === 'online' ? cMsg('💳 Онлайн', '💳 Onlayn', '💳 Online') : pm === 'cash_pickup' ? cMsg('💵 Наличные (Филиал)', '💵 Naqd (Filial)', '💵 Cash (Branch)') : '✈️ Telegram';
+    const stLbl = getOrderStatusLabelV5(st, pm, h.payment_status);
+
+    const itemsHtml = g.rows.map(r => {
+      const p = (state.allProducts || []).find(x => x.id === r.product_id) || getSourceProducts().find(x => x.id === r.product_id);
+      const img = p ? getExactColorPhotoUrl(p, r.color_id, r.color_name) : '';
+      const cleanSpec = String(r.selected_size || '').replace(/ONE_SIZE\s*\|\s*/i, '').replace(/ONE_SIZE/i, '').trim();
+      return `<div class="my-ord-item-row">
+        ${img ? `<img src="${escapeHtml(img)}" alt="" />` : ''}
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p ? getLoc(p, 'name') : (r.product_name || 'CABANI'))}</div>
+          <div style="font-size:11.5px;color:var(--text-secondary);">${cleanSpec ? `${escapeHtml(cleanSpec)} • ` : ''}${r.qty || 1} × ${Number(r.price || 0).toLocaleString('ru-RU')} ${cur}</div>
+        </div>
+      </div>`;
+    }).join('');
+
+    const custMsgs = Array.isArray(h.customer_messages) ? h.customer_messages : [];
+    const rejectDefault = cMsg('Чек/заказ отклонён. Чтобы узнать причину, напишите админу или позвоните.', 'Chek/buyurtma rad etildi. Sababini bilish uchun adminga yozing yoki qo‘ng‘iroq qiling.', 'Order/receipt declined. Contact admin or call for details.');
+    const adminReplyHtml = (st === 'cancelled' || h.admin_note)
+      ? `<div class="my-ord-admin-reply ${st === 'cancelled' ? 'rejected' : ''}">💬 <strong>${cMsg('Админ:', 'Admin:', 'Admin:')}</strong> ${escapeHtml(h.admin_note || rejectDefault)}</div>`
+      : '';
+
+    const canContinuePay = pm === 'online' && (st === 'awaiting_payment' || (st === 'cancelled' && h.payment_status === 'rejected'));
+
+    return `
+      <div class="my-ord-card ${cardCls}">
+        <div class="my-ord-head">
+          <div class="my-ord-code">${escapeHtml(g.code)} <span class="my-ord-pay-badge pm-${escapeHtml(pm)}">${pmLbl}</span></div>
+          <span class="my-ord-status-pill st-${escapeHtml(st)}">${stLbl}</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-muted);">🕒 ${formatDateTimeFull(h.created_at)}${h.pickup_at ? ` • 📅 ${escapeHtml(h.pickup_at)}` : ''}${h.branch_name ? ` • 📍 ${escapeHtml(h.branch_name)}` : ''}</div>
+        <div class="my-ord-items">${itemsHtml}</div>
+        <div class="my-ord-total">
+          <span>${cMsg('Итого', 'Jami', 'Total')} (${totalQty})</span>
+          <span>${totalSum.toLocaleString('ru-RU')} ${cur}</span>
+        </div>
+        ${adminReplyHtml}
+        ${custMsgs.length ? `<div class="my-ord-note-box">${custMsgs.slice(-3).map(m => `<div>📝 ${escapeHtml(m.text || '')} <span style="opacity:.65;font-size:10.5px;">(${formatDateTimeFull(m.at)})</span></div>`).join('')}</div>` : ''}
+        <div class="my-ord-note-form">
+          <input type="text" id="myOrdNoteInp-${escapeHtml(g.code)}" class="form-input" placeholder="${cMsg('Добавить комментарий админу...', 'Adminga izoh qoldirish...', 'Add note to admin...')}" onkeydown="if(event.key==='Enter') submitMyOrderNote('${escapeHtml(g.code)}')" />
+          <button type="button" class="btn-mini gold" onclick="submitMyOrderNote('${escapeHtml(g.code)}')">➤</button>
+        </div>
+        <div class="my-ord-actions">
+          ${canContinuePay ? `<button type="button" class="btn-mini gold" onclick="continuePaymentForOrder('${escapeHtml(g.code)}')">💳 ${cMsg('Загрузить чек / Оплатить', 'Chek yuklab davom ettirish', 'Upload Receipt / Pay')}</button>` : ''}
+          ${h.receipt_url ? `<a href="${escapeHtml(h.receipt_url)}" target="_blank" rel="noopener" class="btn-mini">🧾 ${cMsg('Мой чек', 'Chekim', 'Receipt')} ↗</a>` : ''}
+          <button type="button" class="btn-mini" onclick="closeMyOrdersModal();openChatAboutOrder('${escapeHtml(g.code)}','')">💬 ${cMsg('Чат', 'Chat', 'Chat')}</button>
+          <a href="${getSupportPhoneTel()}" class="btn-mini">📞 ${cMsg('Позвонить', 'Qo‘ng‘iroq', 'Call')}</a>
+          <button type="button" class="btn-mini danger" style="margin-left:auto;" onclick="hideMyOrderByCode('${escapeHtml(g.code)}')">🗑</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function continuePaymentForOrder(orderCode) {
+  const rows = (state.myOrders || []).filter(r => r.order_code === orderCode);
+  if (!rows.length) return;
+  const h = rows[0];
+  const totalSum = rows.reduce((s, r) => s + (Number(r.price) || 0) * Math.max(1, Number(r.qty) || 1), 0);
+  const totalQty = rows.reduce((s, r) => s + Math.max(1, Number(r.qty) || 1), 0);
+  closeMyOrdersModal();
+  openPaymentModalForOrder({
+    order_code: orderCode,
+    payment_method: 'online',
+    totalSum, totalQty,
+    customer_name: h.customer_name || '', customer_phone: h.customer_phone || '',
+    admin_note: h.admin_note || '',
+    items: rows.map(r => ({
+      productId: r.product_id, title: r.product_name || 'CABANI',
+      colorName: r.color_name || '', size: formatSizeDisplay(String(r.selected_size || '').split('|')[0], null),
+      qty: Math.max(1, Number(r.qty) || 1), price: Number(r.price) || 0
+    }))
+  });
+}
+
+async function submitMyOrderNote(orderCode) {
+  const inp = document.getElementById(`myOrdNoteInp-${orderCode}`);
+  const txt = (inp?.value || '').trim();
+  if (!txt) return;
+  const { data, error } = await db.rpc('add_customer_order_note_v5', {
+    p_order_code: orderCode,
+    p_device_id: getCustomerCanonicalThreadId(),
+    p_phone: state.customerProfile?.phone || '',
+    p_note: txt
+  });
+  if (error || !data?.ok) { showToast('❌ ' + (error?.message || 'Error')); return; }
+  if (inp) inp.value = '';
+  showToast(t('savedSuccess'));
+  await loadMyOrdersFromDb(false);
+  renderMyOrdersModal();
+}
+
+async function hideMyOrderByCode(orderCode) {
+  if (!confirm(cMsg(`Скрыть заказ ${orderCode} из вашего списка?`, `${orderCode} buyurtmani ro‘yxatingizdan o‘chirasizmi?`, `Remove order ${orderCode} from your list?`))) return;
+  await db.rpc('hide_customer_order_v5', {
+    p_order_code: orderCode,
+    p_device_id: getCustomerCanonicalThreadId(),
+    p_phone: state.customerProfile?.phone || ''
+  });
+  state.myOrders = (state.myOrders || []).filter(r => r.order_code !== orderCode);
+  updateMyOrdersBadge();
+  renderMyOrdersModal();
+  showToast(t('deletedSuccess'));
+}
+
+// Override initApp to support instant cache hydration + smooth Logo Splash
+const _origInitApp = initApp;
+initApp = async function() {
+  const hadFreshCache = hydrateCatalogFromCache();
+  applyLanguageUI();
+  buildFilterSizesGrid();
+  if (typeof window.buildPfColorPalette === 'function') window.buildPfColorPalette();
+
+  if (hadFreshCache) {
+    setTheme(state.theme || state.settings.default_theme || 'light', false);
+    applyEffectiveDesign();
+    applySiteSettingsLinks();
+    syncPaymentModeUI();
+    if (state.personal?.enabled) applyPersonalToFilters();
+    renderPromoBanner(); renderHeroSlider(); renderCategories(); renderPersonalBar();
+    renderProducts(); renderRecentlyViewed(); renderCabaniSizeChart(); updateCartBadges();
+    hideSplashScreen(true);
+  } else {
+    renderSkeleton();
+  }
+
+  const splashStart = Date.now();
+  await restoreCartAndSaved90d();
+  loadCustomerProfileFromDb();
+  if (typeof window.purgeExpiredTrash === 'function') window.purgeExpiredTrash(false);
+  await restoreAdminSession();
+  await fetchStorefrontData();
+
+  setTheme(state.theme || state.settings.default_theme || 'light', false);
+  applyEffectiveDesign();
+  applySiteSettingsLinks();
+  syncPaymentModeUI();
+  if (state.personal?.enabled) applyPersonalToFilters();
+
+  const deepId = new URLSearchParams(window.location.search).get('product');
+  if (deepId?.startsWith('demo-') && state.products.length === 0) state.demoMode = true;
+
+  renderPromoBanner(); renderHeroSlider(); renderCategories(); renderPersonalBar();
+  renderProducts(); renderRecentlyViewed(); renderCabaniSizeChart(); updateCartBadges();
+
+  if (!hadFreshCache) {
+    const elapsed = Date.now() - splashStart;
+    const remain = Math.max(0, 900 - elapsed);
+    setTimeout(() => hideSplashScreen(false), remain);
+  }
+
+  if (deepId) { const f = getSourceProducts().find(x => x.id === deepId); if (f) openProductDetail(f.id); }
+  syncCartWithOrderStatuses();
+  loadMyOrdersFromDb(true);
+  pollCustomerUnreadMessagesV31();
+  registerV31Interval('customerUnreadPoll', pollCustomerUnreadMessagesV31, 4000);
+  registerV31Interval('myOrdersPoll', () => loadMyOrdersFromDb(true), 15000);
+  initLightboxEvents();
+};
+
+Object.assign(window, {
+  isOnlinePaymentMode, getSupportPhoneRaw, getSupportPhoneTel, syncPaymentModeUI,
+  saveCatalogCache, hydrateCatalogFromCache, hideSplashScreen, quickCardCartAction, copyToClipboardText,
+  renderPublicOfferContent, openPublicOfferModal, closePublicOfferModal, agreePublicOfferAndClose,
+  onCheckoutPhoneInput, setCheckoutPayMethod, toggleCheckoutOffer,
+  openCheckoutForItems, renderCheckoutModalBody, finalizeCheckoutOrder,
+  openPaymentModalForOrder, closePaymentModal, renderPaymentModalBody, handleReceiptFileSelected, submitPaymentReceipt,
+  openChatAboutOrder, openChatFromPaymentModal, openOrderSuccessModal, closeOrderSuccessModal, openChatFromSuccessModal,
+  updateMyOrdersBadge, loadMyOrdersFromDb, openMyOrdersModal, closeMyOrdersModal, openMyOrdersFromSidebar,
+  refreshMyOrdersModal, lookupMyOrdersByQuery, setMyOrdersFilter, renderMyOrdersModal,
+  continuePaymentForOrder, submitMyOrderNote, hideMyOrderByCode
+});
